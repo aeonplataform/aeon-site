@@ -16,7 +16,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     url: SITE_URL,
     logo: `${SITE_URL}/images/aeon-logo.png`,
     description: s.seo_description,
-    founder: { "@type": "Person", name: s.founder_name },
+    founder: [s.founder_name, s.cofounder_name].filter(Boolean).map((name) => ({ "@type": "Person", name })),
     sameAs: s.instagram ? [`https://www.instagram.com/${s.instagram.replace(/^@/, "")}/`] : undefined,
   };
   return (

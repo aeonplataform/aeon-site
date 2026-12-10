@@ -221,7 +221,9 @@ export default async function Home() {
               </p>
             </div>
             <p className="mt-8 font-semibold text-ink">{settings.founder_name}</p>
-            <p className="text-sm text-muted">Autora, comunicadora, mentora e fundadora da AEON e do movimento Amigas na Sala</p>
+            <p className="text-sm text-muted">
+              Autora, comunicadora e mentora. Fundou a AEON{settings.cofounder_name ? ` com ${settings.cofounder_name}` : ""} e criou o movimento Amigas na Sala.
+            </p>
             <Link href="/sobre" className="link-line mt-10 inline-block text-sm tracking-[0.12em] text-ink uppercase">
               Conheça a nossa história
             </Link>

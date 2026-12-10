@@ -266,6 +266,7 @@ const SETTING_KEYS = [
   "founder_name",
   "founder_bio",
   "founder_photo_url",
+  "cofounder_name",
   "hero_image_url",
   "seo_title",
   "seo_description",

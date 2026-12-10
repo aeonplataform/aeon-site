@@ -49,8 +49,11 @@ export default async function Sobre() {
             </h2>
             <div className="prose-aeon mt-8 text-lg text-cream/80">
               <p>
-                Aión é a palavra grega usada nas Escrituras para falar de eras e de gerações. Quando a encontramos, ela traduziu
-                algo que já morava no nosso coração: a certeza de que algumas mensagens foram feitas para durar.
+                Aión é a palavra grega usada nas Escrituras para falar de eras e de gerações.{" "}
+                {s.cofounder_name
+                  ? `Quando ${s.founder_name.split(" ")[0]} e ${s.cofounder_name} encontraram essa palavra, ela traduziu algo que já morava no coração dos dois:`
+                  : "Quando a encontramos, ela traduziu algo que já morava no nosso coração:"}{" "}
+                a certeza de que algumas mensagens foram feitas para durar.
               </p>
               <p>
                 O círculo do nosso símbolo é uma das formas mais antigas para falar de eternidade, de ciclos, de algo que não
@@ -134,8 +137,11 @@ export default async function Sobre() {
       <section className="paper">
         <div className="wrap grid gap-14 py-24 md:py-32 lg:grid-cols-12 lg:items-center">
           <div className="reveal lg:col-span-6">
-            <SectionLabel>Fundadora</SectionLabel>
+            <SectionLabel>{s.cofounder_name ? "Quem fundou a AEON" : "Fundadora"}</SectionLabel>
             <h2 className="display h-section mt-8">{s.founder_name}</h2>
+            <p className="eyebrow mt-3 text-muted">
+              {s.cofounder_name ? `Cofundadora da AEON, ao lado de ${s.cofounder_name}` : "Fundadora da AEON"}
+            </p>
             <div className="prose-aeon mt-8 text-muted">
               {s.founder_bio.split(/\n{2,}/).map((p, i) => (
                 <p key={i}>{p}</p>

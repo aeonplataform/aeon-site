@@ -197,8 +197,8 @@ export const DEFAULT_FRONT_STATUS: Record<FrontKey, FrontStatus> = {
   metodo: "disponivel",
   editora: "disponivel",
   consultoria: "disponivel",
-  mentorias: "em_breve",
-  plataforma: "em_breve",
+  mentorias: "oculto",
+  plataforma: "oculto",
   servicos: "disponivel",
 };
 

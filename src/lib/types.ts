@@ -10,6 +10,7 @@ export type Settings = {
   founder_name: string;
   founder_bio: string;
   founder_photo_url: string;
+  cofounder_name: string;
   hero_image_url: string;
   seo_title: string;
   seo_description: string;

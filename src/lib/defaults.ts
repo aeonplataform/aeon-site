@@ -20,6 +20,7 @@ export const DEFAULT_SETTINGS: Settings = {
   founder_name: "Larissa Juliana",
   founder_bio: FOUNDER_BIO,
   founder_photo_url: "/images/larissa-juliana.webp",
+  cofounder_name: "Thierry",
   hero_image_url: "",
   seo_title: "AEON | Aquilo que atravessa o tempo",
   seo_description:

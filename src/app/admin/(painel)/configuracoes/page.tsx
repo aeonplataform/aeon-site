@@ -27,6 +27,7 @@ export default async function Configuracoes() {
           </Section>
           <Section title="Institucional">
             <F label="Nome da fundadora" name="founder_name" defaultValue={s.founder_name} />
+            <F label="Cofundador" name="cofounder_name" defaultValue={s.cofounder_name} hint="Aparece na página Sobre ao lado da fundadora. Deixe vazio para não mostrar." />
             <F label="Texto sobre a fundadora" name="founder_bio" defaultValue={s.founder_bio} textarea rows={7} hint="Separe parágrafos com uma linha em branco. Se ficar vazio, o site usa o texto enviado em dezembro de 2026." />
             <ImageUpload name="founder_photo_url" label="Foto profissional da fundadora" defaultValue={s.founder_photo_url} folder="institucional" />
             <input type="hidden" name="hero_image_url" value={s.hero_image_url} />
