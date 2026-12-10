@@ -39,7 +39,7 @@ grant execute on function public.site_can_edit() to authenticated, anon;
 grant execute on function public.site_can_see_leads() to authenticated, anon;
 
 create or replace function public.site_touch()
-returns trigger language plpgsql as $$
+returns trigger language plpgsql set search_path = public as $$
 begin new.updated_at = now(); return new; end $$;
 
 -- Configurações gerais (linha única)
@@ -168,6 +168,11 @@ create table if not exists public.site_leads (
 );
 create index if not exists site_leads_created on public.site_leads (created_at desc);
 create index if not exists site_leads_kind on public.site_leads (kind, status);
+create index if not exists site_leads_fp on public.site_leads (client_fingerprint, created_at);
+create index if not exists site_leads_email on public.site_leads (email, created_at);
+create index if not exists site_leads_coauth on public.site_leads (coauthorship_id);
+create index if not exists site_testimonials_book on public.site_testimonials (book_id);
+create index if not exists site_book_authors_author on public.site_book_authors (author_id);
 
 -- Gatilhos de updated_at
 do $$
@@ -208,7 +213,8 @@ create policy site_coauthorship_write on public.site_coauthorship_projects for a
 create policy site_leads_read on public.site_leads for select to authenticated using (public.site_can_see_leads());
 create policy site_leads_update on public.site_leads for update to authenticated using (public.site_can_see_leads()) with check (public.site_can_see_leads());
 create policy site_leads_delete on public.site_leads for delete to authenticated using (public.site_role() = 'admin');
-revoke insert, update on public.site_leads from anon, authenticated;
+revoke all on public.site_leads from anon;
+revoke insert, update on public.site_leads from authenticated;
 grant select, delete on public.site_leads to authenticated;
 grant update (status, notes) on public.site_leads to authenticated;
 
