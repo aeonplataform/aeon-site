@@ -23,7 +23,7 @@ export function Footer({ settings }: { settings: Settings }) {
           </ul>
           <ul className="space-y-3">
             <li><Link className="hover:text-cream" href="/livros">Obras</Link></li>
-            <li><Link className="hover:text-cream" href="/publique">Comece seu projeto</Link></li>
+            <li><Link className="hover:text-cream" href="/publique">Apresentar meu projeto</Link></li>
             <li><Link className="hover:text-cream" href="/contato">Contato</Link></li>
           </ul>
         </nav>

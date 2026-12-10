@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { FinalCta, PageHero, SectionLabel } from "@/components/site/ui";
-import { WhatsAppLink } from "@/components/site/WhatsAppLink";
-import { SIGNATURE } from "@/lib/content";
+import { FoundersLetter } from "@/components/site/FoundersLetter";
+import { Reels } from "@/components/site/Reels";
+import { ClosingPaths, PageHero, SectionLabel } from "@/components/site/ui";
+import { FOUNDER_QUOTES, SIGNATURE } from "@/lib/content";
 import { getSettings } from "@/lib/data";
 
 export const revalidate = 60;
@@ -133,40 +134,96 @@ export default async function Sobre() {
         </div>
       </section>
 
-      {/* Fundadora */}
+      {/* Fundadores */}
       <section className="paper">
-        <div className="wrap grid gap-14 py-24 md:py-32 lg:grid-cols-12 lg:items-center">
-          <div className="reveal lg:col-span-6">
-            <SectionLabel>{s.cofounder_name ? "Quem fundou a AEON" : "Fundadora"}</SectionLabel>
-            <h2 className="display h-section mt-8">{s.founder_name}</h2>
-            <p className="eyebrow mt-3 text-muted">
-              {s.cofounder_name ? `Cofundadora da AEON, ao lado de ${s.cofounder_name}` : "Fundadora da AEON"}
-            </p>
-            <div className="prose-aeon mt-8 text-muted">
-              {s.founder_bio.split(/\n{2,}/).map((p, i) => (
-                <p key={i}>{p}</p>
-              ))}
+        <div className="wrap py-24 md:py-36">
+          <div className="reveal max-w-3xl">
+            <p className="eyebrow">Fundadores</p>
+            <h2 className="display h-section mt-6">
+              Quem caminha com a sua <em>mensagem.</em>
+            </h2>
+          </div>
+          <div className="mt-16 grid gap-14 lg:grid-cols-12 lg:items-start">
+            <div className="reveal lg:col-span-5">
+              <div className="relative aspect-[4/5] overflow-hidden bg-mist">
+                <Image
+                  src={s.founder_photo_url || "/images/larissa-juliana.webp"}
+                  alt={`${s.founder_name}, fundadora da AEON`}
+                  fill
+                  sizes="(min-width:1024px) 40vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
             </div>
-            <WhatsAppLink number={s.whatsapp} message={s.wa_msg_home} origin="sobre_fundadora" className="btn btn-primary mt-10">
-              Vamos conversar sobre meu projeto
-            </WhatsAppLink>
+            <div className="reveal lg:col-span-6 lg:col-start-7">
+              <h3 className="display text-[2.4rem] leading-none md:text-[3.2rem]">{s.founder_name}</h3>
+              <p className="eyebrow mt-4 text-muted">
+                {s.cofounder_name ? "Cofundadora da AEON" : "Fundadora da AEON"} · Autora · Fundadora do movimento Amigas na Sala
+              </p>
+              <blockquote className="accent mt-10 border-l-2 border-sand pl-6 text-[1.7rem] leading-snug text-ink md:text-[2rem]">
+                “{FOUNDER_QUOTES[0]}”
+              </blockquote>
+              <div className="prose-aeon mt-10 text-muted">
+                {s.founder_bio.split(/\n{2,}/).map((p, i) => (
+                  <p key={i}>{p}</p>
+                ))}
+              </div>
+            </div>
           </div>
-          <div className="reveal relative aspect-[4/5] overflow-hidden bg-mist lg:col-span-5 lg:col-start-8">
-            <Image
-              src={s.founder_photo_url || "/images/larissa-juliana.webp"}
-              alt={`${s.founder_name}, fundadora da AEON`}
-              fill
-              sizes="(min-width:1024px) 40vw, 100vw"
-              className="object-cover"
-            />
-          </div>
+
+          {s.founder_video_url && (
+            <div className="reveal mx-auto mt-24 max-w-md">
+              <p className="eyebrow text-center">Uma palavra de {s.founder_name.split(" ")[0]}</p>
+              <div className="mt-6">
+                <Reels items={[{ id: "institucional", url: s.founder_video_url, title: `${s.founder_name} apresenta a AEON` }]} />
+              </div>
+            </div>
+          )}
+
+          {s.cofounder_name && (
+            <div className="reveal mt-24 grid gap-10 border-t border-ink/15 pt-14 md:grid-cols-12 md:items-center">
+              {s.cofounder_photo_url && (
+                <div className="relative aspect-[4/5] w-56 overflow-hidden md:col-span-3 md:w-full">
+                  <Image src={s.cofounder_photo_url} alt={`${s.cofounder_name}, cofundador da AEON`} fill sizes="(min-width:768px) 25vw, 220px" className="object-cover" />
+                </div>
+              )}
+              <div className={s.cofounder_photo_url ? "md:col-span-8 md:col-start-5" : "md:col-span-8"}>
+                <h3 className="display text-[2.2rem] leading-none md:text-[2.8rem]">{s.cofounder_name}</h3>
+                <p className="eyebrow mt-4 text-muted">Cofundador da AEON</p>
+                {!s.cofounder_bio && (
+                  <p className="mt-6 max-w-xl text-muted">
+                    Fundou a AEON ao lado de {s.founder_name.split(" ")[0]} e assina com ela a carta que abre esta casa.
+                  </p>
+                )}
+                {s.cofounder_bio && (
+                  <div className="prose-aeon mt-6 text-muted">
+                    {s.cofounder_bio.split(/\n{2,}/).map((p, i) => (
+                      <p key={i}>{p}</p>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
-      <FinalCta
+      <section className="bg-ink text-cream">
+        <div className="wrap py-20 md:py-28">
+          <blockquote className="reveal accent mx-auto max-w-4xl text-center text-[2rem] leading-snug md:text-[3rem]">
+            “{FOUNDER_QUOTES[1]}”
+          </blockquote>
+        </div>
+      </section>
+
+      <FoundersLetter settings={s} full />
+
+      <ClosingPaths
+        whatsapp={s.whatsapp}
+        message={s.wa_msg_home}
+        origin="sobre_final"
         title="O que você carrega pode atravessar o tempo."
         text="Conte para a gente em que momento a sua mensagem está. A primeira conversa é para escutar."
-        cta="Quero dar forma à minha mensagem"
       />
     </>
   );

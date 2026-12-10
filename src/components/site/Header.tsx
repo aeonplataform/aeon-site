@@ -67,7 +67,7 @@ export function Header() {
             </Link>
           ))}
           <Link href="/publique" className={`btn min-h-11 px-5 text-[0.72rem] ${light ? "btn-light" : "btn-primary"}`}>
-            Quero publicar meu livro
+            Apresentar meu projeto
           </Link>
         </nav>
 
@@ -95,7 +95,7 @@ export function Header() {
       >
         <nav aria-label="Menu" className="wrap flex min-h-full flex-col justify-between pt-8 pb-10">
           <ul className="space-y-1">
-            {[{ href: "/", label: "Início" }, ...NAV, { href: "/publique", label: "Comece seu projeto" }].map((item, i) => (
+            {[{ href: "/", label: "Início" }, ...NAV, { href: "/publique", label: "Apresentar meu projeto" }].map((item, i) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
@@ -108,7 +108,7 @@ export function Header() {
             ))}
           </ul>
           <Link href="/publique" className="btn btn-primary mt-10 w-full">
-            Quero publicar meu livro
+            Apresentar meu projeto
           </Link>
         </nav>
       </div>

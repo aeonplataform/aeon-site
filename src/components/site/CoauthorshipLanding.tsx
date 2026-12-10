@@ -58,7 +58,7 @@ export function CoauthorshipLanding({ project, settings }: { project: Coauthorsh
       {/* Primeira dobra */}
       <section className="relative overflow-hidden bg-ink text-cream">
         <div className="grid lg:min-h-[calc(100svh-5.5rem)] lg:grid-cols-12">
-          <div className="rise flex flex-col justify-center px-5 pt-14 pb-16 md:px-12 lg:col-span-7 lg:py-24 xl:pl-[max(3rem,calc((100vw-1240px)/2))]">
+          <div className="rise flex flex-col justify-center px-5 pt-14 pb-16 md:px-12 lg:col-span-7 lg:py-24 xl:pl-[max(3rem,calc((100vw_-_1240px)/2))]">
             <p className="eyebrow text-pale">
               AEON · Coautoria{project.launch_forecast ? ` · ${project.launch_forecast}` : ""}
             </p>

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Book } from "@/lib/types";
 import { BOOK_STATUS_LABEL } from "@/lib/types";
+import { WhatsAppLink } from "./WhatsAppLink";
 
 export function SectionLabel({ n, children, light = false }: { n?: string; children: React.ReactNode; light?: boolean }) {
   return (
@@ -130,6 +131,60 @@ export function FinalCta({
             </Link>
             {secondary}
           </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Fechamento com os dois caminhos comerciais: conversa no WhatsApp ou apresentação do projeto. */
+export function ClosingPaths({
+  whatsapp,
+  message,
+  origin,
+  title = "O que você deseja deixar para as próximas gerações?",
+  text = "Toda obra começa com uma conversa. Escolha o caminho mais confortável para você.",
+}: {
+  whatsapp: string;
+  message: string;
+  origin: string;
+  title?: string;
+  text?: string;
+}) {
+  return (
+    <section className="relative overflow-hidden bg-deep text-cream">
+      <Image src="/images/marca/ondas-recorte.webp" alt="" fill sizes="100vw" className="object-cover opacity-25 mix-blend-luminosity" />
+      <div className="wrap relative py-24 md:py-36">
+        <div className="reveal max-w-3xl">
+          <h2 className="display h-section text-cream">{title}</h2>
+          <p className="mt-7 max-w-xl text-lg text-cream/80">{text}</p>
+        </div>
+        <div className="reveal mt-14 grid gap-px bg-cream/20 md:grid-cols-2">
+          <WhatsAppLink
+            number={whatsapp}
+            message={message}
+            origin={origin}
+            className="group flex flex-col justify-between gap-10 bg-deep p-8 transition-colors duration-500 hover:bg-ink md:p-10"
+          >
+            <span>
+              <span className="eyebrow text-sand">Caminho 1 · WhatsApp</span>
+              <span className="display mt-4 block text-[1.9rem] leading-tight text-cream md:text-[2.3rem]">Quero conversar com a AEON</span>
+              <span className="mt-3 block text-cream/75">Uma conversa direta com a nossa equipe, no seu tempo.</span>
+            </span>
+            <span className="text-sm tracking-[0.14em] text-cream uppercase transition-transform duration-500 group-hover:translate-x-1">
+              Abrir conversa →
+            </span>
+          </WhatsAppLink>
+          <Link href="/publique#formulario" className="group flex flex-col justify-between gap-10 bg-deep p-8 transition-colors duration-500 hover:bg-ink md:p-10">
+            <span>
+              <span className="eyebrow text-sand">Caminho 2 · Formulário</span>
+              <span className="display mt-4 block text-[1.9rem] leading-tight text-cream md:text-[2.3rem]">Quero apresentar meu projeto</span>
+              <span className="mt-3 block text-cream/75">Três etapas curtas para contar o que você carrega. Não precisa enviar texto.</span>
+            </span>
+            <span className="text-sm tracking-[0.14em] text-cream uppercase transition-transform duration-500 group-hover:translate-x-1">
+              Começar →
+            </span>
+          </Link>
         </div>
       </div>
     </section>

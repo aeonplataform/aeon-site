@@ -51,7 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="pt-BR" className={`${bodoni.variable} ${inter.variable}`}>
       <body>
         <noscript>
-          <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
+          <style>{`.reveal,.scatter-chip,.born,.flow-step{opacity:1!important;transform:none!important}.draw path{stroke-dashoffset:0!important}`}</style>
         </noscript>
         {children}
       </body>

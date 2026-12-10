@@ -8,7 +8,7 @@
 @theme {
   --color-ink: #173c56;
   --color-deep: #254b64;
-  --color-blue: #5989aa;
+  --color-blue: #44729a; /* #5989aa escurecido para texto com contraste AA; o azul céu original segue em --color-sky */
   --color-pale: #8eaac4;
   --color-mist: #dfe8ef;
   --color-sand: #e1ccb3;
@@ -17,7 +17,7 @@
   --color-cream: #fff6f6;
   --color-paper: #fff6f6;
   --color-text: #2b3f4d;
-  --color-muted: #5f7180;
+  --color-muted: #55677a;
   --color-line: #d9dfe3;
 
   --font-title: "Helios", var(--font-inter), "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -362,5 +362,117 @@ details > summary::-webkit-details-marker {
   .fragments li {
     transform: none;
     transition: none;
+  }
+}
+
+/* Transformação: materiais soltos, onda que se desenha e obras que surgem */
+.scatter-chip {
+  transform: translate(calc(var(--i) * 6px - 14px), 18px) rotate(calc(var(--r) * 3));
+  opacity: 0;
+  transition:
+    transform 1.3s var(--ease-editorial),
+    opacity 0.9s;
+  transition-delay: calc(var(--i) * 90ms + 150ms);
+}
+.is-visible .scatter-chip {
+  transform: rotate(var(--r));
+  opacity: 1;
+}
+.draw path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 2.2s var(--ease-editorial) 0.6s;
+}
+.is-visible .draw path {
+  stroke-dashoffset: 0;
+}
+.flow-step {
+  opacity: 0.25;
+  transition: opacity 0.8s;
+  transition-delay: calc(var(--i) * 260ms + 900ms);
+}
+.is-visible .flow-step {
+  opacity: 1;
+}
+.born {
+  opacity: 0;
+  transform: translateY(26px) scale(0.96);
+  transition:
+    opacity 1.1s,
+    transform 1.4s var(--ease-editorial);
+  transition-delay: calc(var(--i) * 200ms + 1.9s);
+}
+.is-visible .born {
+  opacity: 1;
+  transform: none;
+}
+
+/* Capas flutuando na primeira dobra */
+@keyframes float-soft {
+  from {
+    transform: translate3d(0, 0, 0) rotate(var(--r, 0deg));
+  }
+  to {
+    transform: translate3d(0, -12px, 0) rotate(var(--r, 0deg));
+  }
+}
+.float-soft {
+  animation: float-soft 7s ease-in-out infinite alternate;
+  animation-delay: var(--d, 0s);
+}
+
+/* Linha de onda entre seções */
+.wave-rule {
+  display: block;
+  width: 100%;
+  height: 28px;
+  color: var(--color-pale);
+}
+
+/* Documentos ilustrativos do método */
+.doc {
+  background: #fffdfb;
+  box-shadow:
+    0 1px 0 rgba(23, 60, 86, 0.06),
+    0 30px 60px -34px rgba(23, 60, 86, 0.4);
+  background-image: radial-gradient(rgba(115, 66, 33, 0.035) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scatter-chip,
+  .born,
+  .flow-step {
+    transform: none;
+    opacity: 1;
+    transition: none;
+  }
+  .draw path {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+  .float-soft {
+    animation: none;
+  }
+}
+
+/* Onda que se propaga a partir da mensagem */
+@keyframes ripple {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+.ripple {
+  animation: ripple 6.6s ease-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ripple {
+    animation: none;
+    opacity: 0.3;
   }
 }

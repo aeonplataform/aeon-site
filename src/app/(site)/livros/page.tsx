@@ -1,38 +1,90 @@
 import type { Metadata } from "next";
-import { BookCard, FinalCta, PageHero, SectionLabel } from "@/components/site/ui";
-import { getBooks } from "@/lib/data";
+import Image from "next/image";
+import Link from "next/link";
+import { ClosingPaths, authorsOf } from "@/components/site/ui";
+import { getBooks, getSettings } from "@/lib/data";
 import type { Book } from "@/lib/types";
 
 export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Obras",
-  description: "Obras desenvolvidas com a AEON: mensagens que ganharam forma e seguem alcançando pessoas.",
+  description: "Portfólio editorial da AEON: mensagens que ganharam forma e seguem alcançando pessoas.",
   alternates: { canonical: "/livros" },
 };
 
-const GROUPS: { key: Book["status"]; title: string }[] = [
-  { key: "lancamento", title: "Próximos lançamentos" },
-  { key: "desenvolvimento", title: "Em desenvolvimento" },
-];
+function Work({ book, size = "md", priority }: { book: Book; size?: "lg" | "md"; priority?: boolean }) {
+  const author = book.authors[0];
+  return (
+    <Link href={`/livros/${book.slug}`} className="group block">
+      <span className="relative block aspect-[4/5] overflow-hidden bg-mist">
+        {book.cover_url && (
+          <Image
+            src={book.cover_url}
+            alt={`${book.title}${book.authors.length ? `, de ${authorsOf(book)}` : ""}`}
+            fill
+            priority={priority}
+            sizes={size === "lg" ? "(min-width:1024px) 50vw, 100vw" : "(min-width:1024px) 33vw, 50vw"}
+            className="object-cover transition-transform duration-[1.6s] ease-[var(--ease-editorial)] group-hover:scale-[1.04]"
+          />
+        )}
+        <span aria-hidden className="absolute inset-0 bg-ink/0 transition-colors duration-700 group-hover:bg-ink/10" />
+      </span>
+      <span className="mt-5 flex items-center gap-4">
+        {author?.photo_url && (
+          <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full">
+            <Image src={author.photo_url} alt="" fill sizes="44px" className="object-cover" />
+          </span>
+        )}
+        <span>
+          <span className={`display block leading-tight ${size === "lg" ? "text-[2rem] md:text-[2.6rem]" : "text-[1.45rem]"}`}>
+            {book.title}
+          </span>
+          {book.authors.length > 0 && <span className="mt-1 block text-sm text-muted">{authorsOf(book)}</span>}
+        </span>
+      </span>
+    </Link>
+  );
+}
 
 export default async function Livros() {
-  const books = await getBooks();
-  const main = books.filter((b) => b.status === "publicado" || b.status === null);
+  const [books, s] = await Promise.all([getBooks(), getSettings()]);
+  const ordered = [...books].sort((a, b) => Number(b.featured) - Number(a.featured));
+  const [lead, ...rest] = ordered;
+
   return (
     <>
-      <PageHero label="Obras" title={<>Mensagens que ganharam <em>forma.</em></>}>
-        <p>Cada capa guarda uma voz, uma história e algo que Deus confiou a alguém. Estas são algumas das obras que nasceram no ecossistema AEON.</p>
-      </PageHero>
+      <section className="paper">
+        <div className="wrap pt-12 pb-16 md:pt-24 md:pb-24">
+          <p className="rise eyebrow">Portfólio editorial</p>
+          <h1 className="rise rise-delay display h-hero mt-7 max-w-5xl">
+            Mensagens que ganharam <em>forma.</em>
+          </h1>
+          <p className="rise rise-delay lead mt-8 max-w-2xl text-muted">
+            Cada capa guarda uma voz, uma história e algo que Deus confiou a alguém. Estas obras nasceram no ecossistema AEON e
+            seguem alcançando pessoas.
+          </p>
+        </div>
+      </section>
 
-      {main.length > 0 ? (
+      {lead ? (
         <section className="paper">
-          <div className="wrap grid gap-x-8 gap-y-16 py-20 sm:grid-cols-2 md:py-28 lg:grid-cols-3">
-            {main.map((book, i) => (
-              <div key={book.id} className={`reveal ${i % 3 === 1 ? "lg:mt-20" : ""}`}>
-                <BookCard book={book} priority={i < 3} />
+          <div className="wrap pb-24 md:pb-36">
+            <div className="reveal grid gap-10 lg:grid-cols-12 lg:items-end">
+              <div className="lg:col-span-7">
+                <Work book={lead} size="lg" priority />
               </div>
-            ))}
+              <div className="lg:col-span-4 lg:col-start-9 lg:pb-24">
+                {rest[0] && <Work book={rest[0]} priority />}
+              </div>
+            </div>
+            <div className="mt-20 grid grid-cols-2 gap-x-5 gap-y-16 md:mt-28 md:gap-x-10 lg:grid-cols-3">
+              {rest.slice(1).map((b, i) => (
+                <div key={b.id} className={`reveal ${i % 3 === 1 ? "lg:mt-24" : ""} ${i % 3 === 2 ? "lg:mt-10" : ""}`}>
+                  <Work book={b} />
+                </div>
+              ))}
+            </div>
           </div>
         </section>
       ) : (
@@ -41,29 +93,12 @@ export default async function Livros() {
         </section>
       )}
 
-      {GROUPS.map(({ key, title }) => {
-        const list = books.filter((b) => b.status === key);
-        if (!list.length) return null;
-        return (
-          <section key={key} className="border-t border-line">
-            <div className="wrap py-20 md:py-28">
-              <SectionLabel>{title}</SectionLabel>
-              <div className="mt-12 grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-4">
-                {list.map((book) => (
-                  <div key={book.id} className="reveal">
-                    <BookCard book={book} />
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
-        );
-      })}
-
-      <FinalCta
+      <ClosingPaths
+        whatsapp={s.whatsapp}
+        message={s.wa_msg_publicacao}
+        origin="obras_final"
         title="A próxima mensagem a ganhar forma pode ser a sua."
         text="Você não precisa chegar com um livro pronto. Chegue com o que você carrega."
-        cta="Quero desenvolver meu livro"
       />
     </>
   );

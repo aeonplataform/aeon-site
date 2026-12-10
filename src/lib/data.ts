@@ -5,17 +5,25 @@ import { DEFAULT_SETTINGS, FALLBACK_BOOKS } from "./defaults";
 import type { Book, Coauthorship, Settings, Testimonial } from "./types";
 
 const BOOK_SELECT =
-  "id,slug,title,subtitle,category,synopsis,cover_url,gallery,purchase_url,status,featured,published,release_date,sort,site_book_authors(site_authors(id,name,slug,bio,photo_url))";
+  "id,slug,title,subtitle,category,synopsis,cover_url,gallery,story,process,design_notes,interior,backstage,launch,videos,purchase_url,status,featured,published,release_date,sort,site_book_authors(site_authors(id,name,slug,bio,photo_url))";
 
 type BookRow = Omit<Book, "authors"> & {
   site_book_authors: { site_authors: Book["authors"][number] | null }[];
 };
 
+function arr(v: unknown): string[] {
+  return Array.isArray(v) ? v.filter((x): x is string => typeof x === "string" && !!x) : [];
+}
+
 function mapBook(row: BookRow): Book {
   const { site_book_authors, ...rest } = row;
   return {
     ...rest,
-    gallery: Array.isArray(rest.gallery) ? rest.gallery : [],
+    gallery: arr(rest.gallery),
+    interior: arr(rest.interior),
+    backstage: arr(rest.backstage),
+    launch: arr(rest.launch),
+    videos: (Array.isArray(rest.videos) ? rest.videos : []).filter((v) => v && typeof v.url === "string" && v.url),
     authors: (site_book_authors ?? []).map((x) => x.site_authors).filter(Boolean) as Book["authors"],
   };
 }

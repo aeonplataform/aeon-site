@@ -119,11 +119,11 @@ export function FormMeta({ errors }: { errors?: Errors }) {
         <label className="flex items-start gap-3 text-[0.85rem] leading-relaxed font-normal tracking-normal text-muted">
           <input type="checkbox" name="consent" required className="mt-1 h-4 w-4 shrink-0 accent-ink" />
           <span>
-            {CONSENT_TEXT.replace("conforme a Política de Privacidade.", "conforme a ")}
+            {CONSENT_TEXT.split("Política de Privacidade")[0]}
             <Link href="/privacidade" target="_blank" className="link-line text-ink">
               Política de Privacidade
             </Link>
-            .
+            {CONSENT_TEXT.split("Política de Privacidade")[1]}
           </span>
         </label>
         {errors?.consent && <p className="error-text">{errors.consent}</p>}

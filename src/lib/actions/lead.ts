@@ -34,6 +34,7 @@ const schemas = {
     pages: opt(40),
     goal: z.string().trim().min(1, "Escolha o objetivo principal.").max(160),
     deadline: opt(80),
+    materials: opt(600),
     message: z.string().trim().min(10, "Conte um pouco sobre a sua mensagem.").max(3000),
   }),
   coautoria: base.extend({
@@ -43,8 +44,10 @@ const schemas = {
     coauthorship_id: opt(64),
   }),
   mapeamento: base.extend({
-    station: z.string().trim().min(1, "Escolha uma estação.").max(200),
-    suggested_path: opt(300),
+    station: z.string().trim().min(1, "Responda às perguntas do mapa.").max(200),
+    materials: opt(600),
+    build: opt(160),
+    suggested_path: opt(600),
   }),
   contato: base.extend({
     whatsapp: z.string().trim().max(40).optional().or(z.literal("")),
@@ -63,7 +66,9 @@ const ANSWER_LABELS: Record<string, string> = {
   published_before: "Já publicou livro",
   reason: "Por que deseja participar",
   subject: "Assunto",
-  station: "Estação da mensagem",
+  station: "Estágio da mensagem",
+  materials: "Materiais que já possui",
+  build: "O que deseja construir",
   suggested_path: "Caminho sugerido",
 };
 

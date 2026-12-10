@@ -292,3 +292,99 @@ export function DeleteButton({ action, label = "Remover" }: { action: () => Prom
     </form>
   );
 }
+
+const VIDEO_TYPES = "video/mp4,video/webm,video/quicktime";
+const MAX_VIDEO = 50 * 1024 * 1024;
+
+function UploadButton({ accept, label, max, folder, onDone }: { accept: string; label: string; max: number; folder: string; onDone: (url: string) => void }) {
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  return (
+    <span className="inline-flex flex-col gap-1">
+      <label className="btn btn-ghost min-h-10 cursor-pointer px-4 text-[0.7rem]">
+        {busy ? "Enviando…" : label}
+        <input
+          type="file"
+          accept={accept}
+          className="sr-only"
+          disabled={busy}
+          onChange={async (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            if (file.size > max) return setErr(`O arquivo deve ter no máximo ${Math.round(max / 1024 / 1024)} MB.`);
+            setBusy(true);
+            setErr("");
+            try {
+              onDone(await upload(file, folder));
+            } catch (x) {
+              setErr(`Falha no envio: ${(x as Error).message}`);
+            } finally {
+              setBusy(false);
+            }
+          }}
+        />
+      </label>
+      {err && <span className="error-text">{err}</span>}
+    </span>
+  );
+}
+
+/** Um vídeo: envio de arquivo (até 50 MB) ou link do YouTube/Vimeo. */
+export function VideoUpload({ name, label, defaultValue, folder, hint }: { name: string; label: string; defaultValue?: string | null; folder: string; hint?: string }) {
+  const [url, setUrl] = useState(defaultValue ?? "");
+  const id = `a-${name}`;
+  return (
+    <div className="field">
+      <label htmlFor={id}>{label}</label>
+      <div className="flex flex-wrap items-center gap-3">
+        <input id={id} name={name} type="url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://" className="input max-w-md flex-1" />
+        <UploadButton accept={VIDEO_TYPES} label="Enviar vídeo" max={MAX_VIDEO} folder={folder} onDone={setUrl} />
+      </div>
+      <p className="hint">{hint ?? "Envie um arquivo MP4 vertical (até 50 MB) ou cole um link do YouTube ou Vimeo."}</p>
+    </div>
+  );
+}
+
+type VideoItem = { url: string; poster?: string; caption?: string };
+
+/** Lista de vídeos verticais com capa e legenda. */
+export function VideoListUpload({ name, label, defaultValue, folder }: { name: string; label: string; defaultValue: VideoItem[]; folder: string }) {
+  const [items, setItems] = useState<VideoItem[]>(defaultValue ?? []);
+  const set = (i: number, patch: Partial<VideoItem>) => setItems(items.map((it, j) => (j === i ? { ...it, ...patch } : it)));
+  return (
+    <div className="field">
+      <span className="text-[0.78rem] font-semibold tracking-[0.06em] text-ink">{label}</span>
+      <input type="hidden" name={name} value={JSON.stringify(items.filter((x) => x.url))} />
+      <div className="space-y-4">
+        {items.map((it, i) => (
+          <div key={i} className="space-y-3 border border-line bg-white p-4">
+            <div className="flex flex-wrap items-center gap-3">
+              <input
+                aria-label="Endereço do vídeo"
+                value={it.url}
+                onChange={(e) => set(i, { url: e.target.value })}
+                placeholder="Link do vídeo ou envie o arquivo"
+                className="input flex-1"
+              />
+              <UploadButton accept={VIDEO_TYPES} label="Enviar vídeo" max={MAX_VIDEO} folder={folder} onDone={(url) => set(i, { url })} />
+            </div>
+            <input aria-label="Legenda" value={it.caption ?? ""} onChange={(e) => set(i, { caption: e.target.value })} placeholder="Legenda (ex.: Entrega do livro para a autora)" className="input" />
+            <div className="flex flex-wrap items-center gap-3 text-sm">
+              {it.poster && (
+                // eslint-disable-next-line @next/next/no-img-element -- pré-visualização no painel
+                <img src={it.poster} alt="" className="h-20 w-12 object-cover" />
+              )}
+              <UploadButton accept="image/jpeg,image/png,image/webp" label={it.poster ? "Trocar capa" : "Enviar capa (opcional)"} max={10 * 1024 * 1024} folder={folder} onDone={(poster) => set(i, { poster })} />
+              <button type="button" className="ml-auto text-xs text-muted underline" onClick={() => setItems(items.filter((_, j) => j !== i))}>
+                Remover vídeo
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+      <button type="button" className="btn btn-ghost mt-3 min-h-10 px-4 text-[0.7rem]" onClick={() => setItems([...items, { url: "" }])}>
+        Adicionar vídeo
+      </button>
+    </div>
+  );
+}

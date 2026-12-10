@@ -10,7 +10,7 @@ import { getSettings } from "@/lib/data";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Comece seu projeto",
+  title: "Apresente seu projeto",
   description:
     "Você não precisa chegar com um livro pronto. Conte o que você carrega: ministrações, esboços, estudos, anotações ou uma mensagem que ainda não sabe definir.",
   alternates: { canonical: "/publique" },
@@ -24,7 +24,7 @@ export default async function Publique({ searchParams }: { searchParams: Promise
       <section className="paper overflow-hidden border-b border-line">
         <div className="wrap grid gap-12 pt-10 pb-20 md:pt-20 lg:grid-cols-12 lg:pb-28">
           <div className="rise lg:col-span-7">
-            <SectionLabel>Comece seu projeto</SectionLabel>
+            <SectionLabel>Apresente seu projeto</SectionLabel>
             <h1 className="display h-hero mt-7">
               Sua obra começa <em>antes</em> da primeira página.
             </h1>
@@ -34,10 +34,10 @@ export default async function Publique({ searchParams }: { searchParams: Promise
             </p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
               <a href="#formulario" className="btn btn-primary">
-                Quero desenvolver meu livro
+                Quero apresentar meu projeto
               </a>
               <WhatsAppLink number={s.whatsapp} message={s.wa_msg_publicacao} origin="publique_hero" className="btn btn-ghost">
-                Vamos conversar pelo WhatsApp
+                Quero conversar com a AEON
               </WhatsAppLink>
             </div>
           </div>
@@ -56,8 +56,8 @@ export default async function Publique({ searchParams }: { searchParams: Promise
             </h2>
             <p className="mt-6 text-muted">
               Não sabe em que momento está?{" "}
-              <Link href="/#estacao" className="link-line text-ink">
-                Descubra em qual estação está a sua mensagem
+              <Link href="/#mapa" className="link-line text-ink">
+                Faça o Mapa da Sua Mensagem
               </Link>
               .
             </p>
@@ -102,7 +102,7 @@ export default async function Publique({ searchParams }: { searchParams: Promise
               <SectionLabel>Sua mensagem</SectionLabel>
               <h2 className="display mt-8 text-[2.29rem] leading-tight md:text-[2.82rem]">Conte o que você carrega.</h2>
               <p className="mt-6 text-muted">
-                Leva poucos minutos. Com essas respostas a nossa equipe entende o seu momento e prepara a primeira conversa.
+                Três etapas curtas. Com essas respostas a nossa equipe entende o seu momento e prepara a primeira conversa.
               </p>
               <p className="mt-4 text-sm text-muted">Não precisa enviar nenhum texto agora.</p>
             </div>

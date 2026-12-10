@@ -296,3 +296,54 @@ export const FAQ = [
     a: "Com uma conversa. Queremos conhecer sua história, compreender seu momento e apresentar possibilidades. Você pode chamar a equipe no WhatsApp ou enviar seu projeto pelo formulário.",
   },
 ] as const;
+
+/* ---------- Segunda etapa ---------- */
+
+/** O que pode nascer de uma mensagem. */
+export const OUTCOMES = ["Livros", "Metodologias", "Cursos", "Conteúdos", "Projetos autorais"] as const;
+
+/** Mapa da Sua Mensagem: três perguntas. */
+export const MAP_MATERIALS = [
+  "Ministrações ou pregações",
+  "Esboços e anotações",
+  "Estudos bíblicos",
+  "Cadernos e diários",
+  "Áudios, vídeos ou lives",
+  "Textos já escritos",
+  "Um manuscrito completo",
+  "Um livro já publicado",
+  "Por enquanto, só a mensagem",
+] as const;
+
+export const MAP_GOALS = [
+  { key: "livro", label: "Um livro" },
+  { key: "metodologia", label: "Uma metodologia ou um curso" },
+  { key: "conteudos", label: "Conteúdos para alcançar mais pessoas" },
+  { key: "projeto", label: "Um projeto autoral mais amplo" },
+  { key: "nao-sei", label: "Ainda não sei, quero descobrir" },
+] as const;
+
+export const GOAL_NOTE: Record<(typeof MAP_GOALS)[number]["key"], string> = {
+  livro: "Como você deseja um livro, a arquitetura editorial e o desenvolvimento da obra entram no centro da conversa.",
+  metodologia:
+    "Como você pensa em uma metodologia ou curso, vale estruturar primeiro a mensagem central. É ela que sustenta qualquer formato.",
+  conteudos: "Para alcançar mais pessoas, a mensagem precisa de clareza e posicionamento antes de ganhar volume.",
+  projeto: "Um projeto autoral mais amplo pede uma visão de conjunto: o que nasce primeiro e o que pode se desdobrar depois.",
+  "nao-sei": "Não saber o formato ainda é um ótimo começo. É justamente o que o discernimento ajuda a responder.",
+};
+
+/** Carta dos fundadores (dossiê de comunicação, aprovada com a assinatura de Larissa e Thierry). */
+export const FOUNDERS_LETTER = [
+  "Ao longo da nossa caminhada, começamos a perceber quantas pessoas carregavam mensagens profundas, mas não conseguiam encontrar um caminho para desenvolvê-las.",
+  "Pessoas que haviam vivido processos com Deus, recebido ensinamentos, desenvolvido conhecimentos e acumulado experiências que poderiam servir a tantas outras pessoas. Mas, muitas vezes, tudo isso permanecia guardado. Não por falta de conteúdo, mas por falta de clareza, estrutura e direção.",
+  "Foi nesse lugar que nasceu a AEON. Nasceu do desejo de servir pessoas na construção daquilo que carregam. De ajudá-las a enxergar conexões que ainda não haviam percebido, organizar pensamentos e desenvolver mensagens com profundidade.",
+  "Acreditamos que a excelência também é uma forma de honrar aquilo que nos foi confiado. Por isso, queremos cuidar de cada etapa, desde a primeira conversa até a materialização da obra.",
+  "Nosso desejo é que você não encontre na AEON apenas uma empresa para executar um projeto, mas uma equipe disposta a compreender aquilo que você deseja construir.",
+  "Será um privilégio conhecer a sua história.",
+];
+
+/** Frases da própria fundadora, retiradas dos textos enviados por ela. */
+export const FOUNDER_QUOTES = [
+  "Uma mensagem pode alcançar lugares onde a nossa presença física jamais chegará.",
+  "A excelência também é uma forma de honrar aquilo que nos foi confiado.",
+];

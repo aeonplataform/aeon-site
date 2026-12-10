@@ -11,6 +11,9 @@ export type Settings = {
   founder_bio: string;
   founder_photo_url: string;
   cofounder_name: string;
+  cofounder_bio: string;
+  cofounder_photo_url: string;
+  founder_video_url: string;
   hero_image_url: string;
   seo_title: string;
   seo_description: string;
@@ -37,6 +40,8 @@ export type Author = {
   sort: number;
 };
 
+export type BookVideo = { url: string; poster?: string; caption?: string };
+
 export type Book = {
   id: string;
   slug: string;
@@ -46,6 +51,13 @@ export type Book = {
   synopsis: string | null;
   cover_url: string | null;
   gallery: string[];
+  story: string | null;
+  process: string | null;
+  design_notes: string | null;
+  interior: string[];
+  backstage: string[];
+  launch: string[];
+  videos: BookVideo[];
   purchase_url: string | null;
   status: BookStatus | null;
   featured: boolean;
@@ -63,6 +75,7 @@ export type Testimonial = {
   quote: string | null;
   video_url: string | null;
   image_url: string | null;
+  poster_url: string | null;
   book_id: string | null;
   published: boolean;
   sort: number;

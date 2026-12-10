@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { MethodJourney } from "@/components/site/MethodJourney";
-import { StationMap } from "@/components/site/StationMap";
-import { FinalCta, SectionLabel } from "@/components/site/ui";
-import { WhatsAppLink } from "@/components/site/WhatsAppLink";
+import { EditorialArchitecture } from "@/components/site/EditorialArchitecture";
+import { MessageMap } from "@/components/site/MessageMap";
+import { MethodPractice } from "@/components/site/MethodPractice";
+import { ClosingPaths } from "@/components/site/ui";
 import { METHOD } from "@/lib/content";
 import { getFronts, getSettings } from "@/lib/data";
 
@@ -12,7 +12,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Método AEON",
   description:
-    "Discernir, organizar, estruturar, materializar e propagar. O caminho que leva uma mensagem do céu à terra, da inspiração ao legado.",
+    "Discernir, organizar, estruturar, materializar e propagar. Veja o que acontece na prática em cada etapa do Método AEON e o que é arquitetura editorial.",
   alternates: { canonical: "/metodo" },
 };
 
@@ -23,74 +23,75 @@ export default async function Metodo() {
     <>
       <section className="sky relative overflow-hidden text-cream">
         <Image src="/images/marca/nuvens.webp" alt="" fill priority sizes="100vw" className="drift object-cover object-top opacity-80" />
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#254b64]/70 to-transparent" />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-[#254b64]/55 via-[#254b64]/30 to-transparent lg:from-[#254b64]/40 lg:via-transparent" />
         <div className="wrap relative pt-16 pb-20 md:pt-28 md:pb-32">
           <p className="rise eyebrow text-cream/85">Método AEON</p>
           <h1 className="rise rise-delay display h-hero mt-6 max-w-4xl text-cream">
-            Antes de dar forma, precisamos <em>compreender.</em>
+            Do céu à terra. Da inspiração ao <em>legado.</em>
           </h1>
           <p className="rise rise-delay lead mt-8 max-w-2xl text-cream/90">
-            O Método AEON é o caminho que atravessa todas as nossas frentes. Ele começa no céu, onde a mensagem é recebida,
-            passa pela profundidade do mar, onde ela é organizada e estruturada, e chega à terra, onde ganha forma e permanece.
+            O caminho que atravessa todas as frentes da AEON. Começa no céu, onde a mensagem é recebida, passa pela
+            profundidade do mar, onde ela é organizada e estruturada, chega à terra, onde ganha forma, e volta ao mundo como
+            onda.
           </p>
           <ol className="rise rise-delay mt-12 flex flex-wrap gap-x-8 gap-y-3 text-sm tracking-[0.14em] text-cream uppercase">
             {METHOD.map((m) => (
               <li key={m.n}>
-                <span className="text-cream/60">{m.n}</span> {m.name}
+                <a href={`#${m.name.toLowerCase()}`} className="hover:underline">
+                  <span className="text-cream/70">{m.n}</span> {m.name}
+                </a>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section className="paper">
-        <div className="wrap py-16 md:py-24">
-          <MethodJourney />
-        </div>
-      </section>
-
-      <section className="bg-sand-light">
-        <div className="wrap grid gap-10 py-20 md:py-28 lg:grid-cols-12 lg:items-center">
-          <div className="reveal lg:col-span-7">
-            <SectionLabel>Por que nesta ordem</SectionLabel>
-            <h2 className="display h-section mt-8">
-              O formato vem <em>depois</em> da mensagem.
+      <section className="bg-cream">
+        <div className="wrap py-24 md:py-36">
+          <div className="reveal mb-20 max-w-3xl">
+            <p className="eyebrow">Na prática</p>
+            <h2 className="display h-section mt-6">
+              O que acontece em cada etapa, e o que ela busca <em>produzir.</em>
             </h2>
-          </div>
-          <div className="reveal prose-aeon text-lg text-muted lg:col-span-5">
-            <p>
-              Muita gente começa pelo título, pela capa ou pelo número de páginas. A gente começa pelo que você carrega. Só
-              quando a mensagem está clara faz sentido decidir se ela vira livro, curso, conteúdo ou um projeto autoral.
+            <p className="lead mt-6 text-muted">
+              Os materiais abaixo são exemplos ilustrativos, criados para mostrar o tipo de trabalho realizado. Não representam
+              projetos de clientes.
             </p>
-            <WhatsAppLink
-              number={s.whatsapp}
-              message="Olá! Li sobre o Método AEON e quero entender como ele se aplica à minha mensagem."
-              origin="metodo_ordem"
-              className="btn btn-primary mt-4"
-            >
-              Quero discernir o que carrego
-            </WhatsAppLink>
+          </div>
+          <MethodPractice />
+          <div className="reveal mt-28 border-t border-ink/15 pt-10 md:grid md:grid-cols-12 md:gap-8">
+            <p className="eyebrow md:col-span-3">Sobre as entregas</p>
+            <p className="mt-4 text-muted md:col-span-8 md:col-start-5 md:mt-0">
+              As etapas do método orientam todos os projetos, mas as entregas variam conforme a modalidade contratada. Uma
+              consultoria, um desenvolvimento editorial completo e um serviço específico incluem coisas diferentes. Na conversa
+              inicial apresentamos, por escrito, o que está incluído no seu projeto.
+            </p>
           </div>
         </div>
       </section>
 
-      <section id="estacao" className="relative scroll-mt-20 overflow-hidden bg-deep text-cream">
+      <EditorialArchitecture />
+
+      <section id="mapa" className="relative scroll-mt-16 overflow-hidden bg-deep text-cream">
         <Image src="/images/marca/ceu-mar.webp" alt="" fill sizes="100vw" className="object-cover opacity-15" />
-        <div className="wrap relative py-24 md:py-36">
-          <div className="reveal mb-14 max-w-3xl">
-            <SectionLabel light>Mapeamento</SectionLabel>
-            <h2 className="display h-section mt-8 text-cream">
-              Em qual estação está a sua <em>mensagem?</em>
+        <div className="wrap relative py-24 md:py-32">
+          <div className="reveal mx-auto mb-14 max-w-3xl text-center">
+            <p className="eyebrow text-sand">Mapa da Sua Mensagem · AEON</p>
+            <h2 className="display h-section mt-6 text-cream">
+              Por onde começa o <em>seu</em> caminho?
             </h2>
-            <p className="lead mt-6 text-cream/80">Escolha a frase que mais se parece com você e veja por onde começar.</p>
           </div>
-          <StationMap whatsapp={s.whatsapp} frontStatus={frontStatus} />
+          <MessageMap whatsapp={s.whatsapp} frontStatus={frontStatus} />
         </div>
       </section>
 
-      <FinalCta
+      <ClosingPaths
+        whatsapp={s.whatsapp}
+        message="Olá! Li sobre o Método AEON e quero entender como ele se aplica à minha mensagem."
+        origin="metodo_final"
         title="O que vem do alto pede forma."
         text="Se você sente que é a hora, a primeira conversa é para escutar o que você carrega."
-        cta="Quero dar forma à minha mensagem"
       />
     </>
   );

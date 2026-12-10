@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { PageHero, SectionLabel } from "@/components/site/ui";
 import { WhatsAppLink } from "@/components/site/WhatsAppLink";
@@ -27,8 +28,15 @@ export default async function Contato() {
               <SectionLabel>WhatsApp</SectionLabel>
               <p className="mt-4 text-muted">O jeito mais rápido de falar com a nossa equipe.</p>
               <WhatsAppLink number={s.whatsapp} message={s.wa_msg_home} origin="contato" className="btn btn-primary mt-5">
-                Vamos conversar sobre meu projeto
+                Quero conversar com a AEON
               </WhatsAppLink>
+            </div>
+            <div>
+              <SectionLabel>Projeto</SectionLabel>
+              <p className="mt-4 text-muted">Prefere contar sobre a sua mensagem com calma? São três etapas curtas.</p>
+              <Link href="/publique#formulario" className="btn btn-ghost mt-5">
+                Quero apresentar meu projeto
+              </Link>
             </div>
             {ig && (
               <div>
@@ -53,7 +61,7 @@ export default async function Contato() {
             )}
           </aside>
           <div className="lg:col-span-7 lg:col-start-6">
-            <h2 className="display mb-10 text-[1.94rem]">Prefere escrever?</h2>
+            <h2 className="display mb-10 text-[1.94rem]">Ou deixe uma mensagem</h2>
             <ContactForm whatsapp={s.whatsapp} waMessage={s.wa_msg_home} />
           </div>
         </div>

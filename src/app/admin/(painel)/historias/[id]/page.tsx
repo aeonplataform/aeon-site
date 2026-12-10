@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AdminForm, Check, DeleteButton, F, ImageUpload, Section } from "@/components/admin/ui";
+import { AdminForm, Check, DeleteButton, F, ImageUpload, Section, VideoUpload } from "@/components/admin/ui";
 import { deleteTestimonial, saveTestimonial } from "@/lib/admin/actions";
 import { requireStaff } from "@/lib/admin/auth";
 
@@ -44,7 +44,8 @@ export default async function HistoriaForm({ params }: { params: Promise<{ id: s
               <F label="Descrição curta" name="author_role" defaultValue={t.author_role} placeholder="Ex.: autora de ..." />
             </div>
             <F label="Depoimento" name="quote" defaultValue={t.quote} textarea rows={5} />
-            <F label="Link do vídeo" name="video_url" type="url" defaultValue={t.video_url} hint="YouTube, Vimeo ou link direto de arquivo de vídeo." />
+            <VideoUpload name="video_url" label="Vídeo" defaultValue={t.video_url} folder="historias" hint="Vídeo vertical da entrega, do lançamento ou do depoimento. Arquivo MP4 de até 50 MB, ou link do YouTube ou Vimeo." />
+            <ImageUpload name="poster_url" label="Capa do vídeo" defaultValue={t.poster_url} folder="historias" hint="Opcional. Imagem vertical que aparece antes de dar play." />
             <ImageUpload name="image_url" label="Fotografia" defaultValue={t.image_url} folder="historias" />
             <F label="Ordem" name="sort" type="number" defaultValue={t.sort ?? 0} />
             <Check name="published" label="Publicado no site" hint="Confirme que há autorização de uso antes de publicar." defaultChecked={t.published} />

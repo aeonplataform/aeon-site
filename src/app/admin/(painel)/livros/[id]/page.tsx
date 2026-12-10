@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AdminForm, Check, DeleteButton, F, GalleryUpload, ImageUpload, Section } from "@/components/admin/ui";
+import { AdminForm, Check, DeleteButton, F, GalleryUpload, ImageUpload, Section, VideoListUpload } from "@/components/admin/ui";
 import { deleteBook, saveBook } from "@/lib/admin/actions";
 import { requireStaff } from "@/lib/admin/auth";
 import { BOOK_STATUS_LABEL, type BookStatus } from "@/lib/types";
@@ -59,7 +59,16 @@ export default async function LivroForm({ params }: { params: Promise<{ id: stri
           </Section>
           <Section title="Imagens">
             <ImageUpload name="cover_url" label="Capa" defaultValue={b.cover_url} folder="livros" hint="Proporção 4:5 (vertical). JPG, PNG ou WEBP." />
-            <GalleryUpload name="gallery" label="Fotografias adicionais" defaultValue={b.gallery ?? []} folder="livros" />
+            <GalleryUpload name="gallery" label="Fotografias adicionais da obra" defaultValue={b.gallery ?? []} folder="livros" />
+          </Section>
+          <Section title="Página da obra" description="Cada bloco só aparece no site quando estiver preenchido. Use apenas informações reais e autorizadas.">
+            <F label="História por trás da mensagem" name="story" defaultValue={b.story} textarea rows={6} />
+            <F label="Processo de desenvolvimento editorial" name="process" defaultValue={b.process} textarea rows={6} />
+            <F label="Detalhes do projeto gráfico" name="design_notes" defaultValue={b.design_notes} textarea rows={4} />
+            <GalleryUpload name="interior" label="Fotografias internas do livro" defaultValue={b.interior ?? []} folder="livros" />
+            <GalleryUpload name="backstage" label="Bastidores" defaultValue={b.backstage ?? []} folder="livros" />
+            <GalleryUpload name="launch" label="Registros de lançamento" defaultValue={b.launch ?? []} folder="livros" />
+            <VideoListUpload name="videos" label="Vídeos de entrega e lançamento" defaultValue={b.videos ?? []} folder="livros" />
           </Section>
           <Section title="Comercial e publicação">
             <F label="Link de compra (guardado, não aparece no site por enquanto)" name="purchase_url" type="url" defaultValue={b.purchase_url} placeholder="https://" />
