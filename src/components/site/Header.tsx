@@ -1,0 +1,114 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { Logo } from "./Logo";
+
+export const NAV = [
+  { href: "/sobre", label: "Sobre" },
+  { href: "/ecossistema", label: "Ecossistema" },
+  { href: "/livros", label: "Livros" },
+  { href: "/coautoria", label: "Coautoria" },
+  { href: "/contato", label: "Contato" },
+];
+
+export function Header() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- fecha o menu ao trocar de página
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  return (
+    <header
+      className={`sticky top-0 z-40 transition-[background-color,box-shadow] duration-500 ${
+        scrolled || open ? "bg-paper/95 shadow-[0_1px_0_rgba(23,60,86,0.08)] backdrop-blur" : "bg-paper/0"
+      }`}
+    >
+      <a href="#conteudo" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:bg-cream focus:p-3">
+        Pular para o conteúdo
+      </a>
+      <div className="wrap flex h-18 items-center justify-between gap-6 md:h-22">
+        <Link href="/" aria-label="AEON, página inicial" className="shrink-0">
+          <Logo className="h-7 w-auto md:h-8" />
+        </Link>
+
+        <nav aria-label="Principal" className="hidden items-center gap-9 lg:flex">
+          {NAV.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`text-[0.8rem] tracking-[0.12em] uppercase transition-colors hover:text-blue ${
+                pathname?.startsWith(item.href) ? "text-blue" : "text-ink"
+              }`}
+            >
+              {item.label}
+            </Link>
+          ))}
+          <Link href="/publique" className="btn btn-primary min-h-11 px-5 text-[0.72rem]">
+            Quero publicar meu livro
+          </Link>
+        </nav>
+
+        <button
+          type="button"
+          className="relative -mr-2 flex h-11 w-11 items-center justify-center lg:hidden"
+          aria-expanded={open}
+          aria-controls="menu-mobile"
+          aria-label={open ? "Fechar menu" : "Abrir menu"}
+          onClick={() => setOpen((v) => !v)}
+        >
+          <span
+            className={`absolute h-px w-6 bg-ink transition-transform duration-500 ${open ? "rotate-45" : "-translate-y-1"}`}
+          />
+          <span
+            className={`absolute h-px w-6 bg-ink transition-transform duration-500 ${open ? "-rotate-45" : "translate-y-1"}`}
+          />
+        </button>
+      </div>
+
+      <div
+        id="menu-mobile"
+        hidden={!open}
+        className="paper fixed inset-x-0 top-18 bottom-0 z-40 overflow-y-auto bg-paper lg:hidden"
+      >
+        <nav aria-label="Menu" className="wrap flex min-h-full flex-col justify-between pt-8 pb-10">
+          <ul className="space-y-1">
+            {[{ href: "/", label: "Início" }, ...NAV, { href: "/publique", label: "Publique conosco" }].map((item, i) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="flex items-baseline gap-4 border-b border-line py-4 font-display text-[1.85rem] leading-none text-ink"
+                >
+                  <span className="font-sans text-[0.7rem] tracking-[0.2em] text-blue">0{i + 1}</span>
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link href="/publique" className="btn btn-primary mt-10 w-full">
+            Quero publicar meu livro
+          </Link>
+        </nav>
+      </div>
+    </header>
+  );
+}

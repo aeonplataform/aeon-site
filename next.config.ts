@@ -1,16 +1,42 @@
 import type { NextConfig } from "next";
 
+const supabaseHost = process.env.NEXT_PUBLIC_SUPABASE_URL ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).hostname : "*.supabase.co";
+
+const securityHeaders = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+];
+
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
+      "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" },
     },
+  },
+  images: {
+    remotePatterns: [{ protocol: "https", hostname: supabaseHost, pathname: "/storage/v1/object/public/**" }],
+    formats: ["image/avif", "image/webp"],
+  },
+  async headers() {
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      { source: "/admin/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+    ];
+  },
+  async redirects() {
+    // Endereços do AEON OS que existiam em aeonplataform.com.br continuam levando ao painel de gestão.
+    return [
+      { source: "/:p(os|gestao|gestao-previa|operacoes|criativo|equipe)", destination: "https://gestao.aeonplataform.com.br/", permanent: true },
+      { source: "/:p(os|gestao|gestao-previa|operacoes|criativo|equipe).html", destination: "https://gestao.aeonplataform.com.br/", permanent: true },
+      { source: "/portal", destination: "https://gestao.aeonplataform.com.br/portal.html", permanent: true },
+      { source: "/portal.html", destination: "https://gestao.aeonplataform.com.br/portal.html", permanent: true },
+      { source: "/servicos.html", destination: "/ecossistema", permanent: true },
+      { source: "/editora.html", destination: "/", permanent: true },
+      { source: "/privacidade.html", destination: "/privacidade", permanent: true },
+    ];
   },
 };
 
