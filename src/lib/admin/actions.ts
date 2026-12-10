@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { FRONTS } from "@/lib/content";
 import { SITE_URL } from "@/lib/env";
 import { slugify } from "@/lib/slug";
 import { createClient } from "@/lib/supabase/server";
@@ -283,6 +284,12 @@ export async function saveSettings(_: ActionState, form: FormData): Promise<Acti
   data.whatsapp = String(data.whatsapp).replace(/\D/g, "");
   data.instagram = String(data.instagram).replace(/^@/, "").replace(/.*instagram\.com\//, "").replace(/\/.*/, "");
   data.faq = json<{ q: string; a: string }[]>(form, "faq", []).filter((x) => x.q && x.a);
+  const fronts: Record<string, string> = {};
+  for (const f of FRONTS) {
+    const v = str(form, `front_${f.key}`);
+    if (v && ["disponivel", "em_breve", "oculto"].includes(v)) fronts[f.key] = v;
+  }
+  data.fronts = fronts;
   if (data.ga_id && !/^G-[A-Z0-9]+$/.test(String(data.ga_id))) return { error: "O ID do Google Analytics deve ter o formato G-XXXXXXX." };
   if (data.meta_pixel_id && !/^\d{6,20}$/.test(String(data.meta_pixel_id))) return { error: "O ID do Meta Pixel deve conter apenas números." };
   const { error } = await supabase.from("site_settings").upsert({ id: 1, data });

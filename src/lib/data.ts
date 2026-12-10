@@ -1,6 +1,7 @@
 import { cache } from "react";
 import { publicClient } from "./supabase/public";
-import { DEFAULT_SETTINGS, FALLBACK_BOOKS, FALLBACK_COAUTHORSHIP } from "./defaults";
+import { DEFAULT_FRONT_STATUS, FRONTS, type FrontStatus } from "./content";
+import { DEFAULT_SETTINGS, FALLBACK_BOOKS } from "./defaults";
 import type { Book, Coauthorship, Settings, Testimonial } from "./types";
 
 const BOOK_SELECT =
@@ -19,11 +20,18 @@ function mapBook(row: BookRow): Book {
   };
 }
 
+/** Campos vazios no banco usam o padrão do site. */
+export function mergeSettings(stored: unknown): Settings {
+  const obj = (stored ?? {}) as Record<string, unknown>;
+  const clean = Object.fromEntries(Object.entries(obj).filter(([, v]) => v !== "" && v !== null)) as Partial<Settings>;
+  return { ...DEFAULT_SETTINGS, ...clean };
+}
+
 export const getSettings = cache(async (): Promise<Settings> => {
   const db = publicClient();
   if (!db) return DEFAULT_SETTINGS;
   const { data } = await db.from("site_settings").select("data").eq("id", 1).maybeSingle();
-  return { ...DEFAULT_SETTINGS, ...((data?.data as Partial<Settings>) ?? {}) };
+  return mergeSettings(data?.data);
 });
 
 export const getBooks = cache(async (): Promise<Book[]> => {
@@ -53,7 +61,7 @@ export const getTestimonials = cache(async (): Promise<Testimonial[]> => {
 
 export const getCurrentCoauthorship = cache(async (): Promise<Coauthorship | null> => {
   const db = publicClient();
-  if (!db) return FALLBACK_COAUTHORSHIP;
+  if (!db) return null;
   const { data } = await db
     .from("site_coauthorship_projects")
     .select("*")
@@ -65,7 +73,7 @@ export const getCurrentCoauthorship = cache(async (): Promise<Coauthorship | nul
 
 export const getCoauthorship = cache(async (slug: string): Promise<Coauthorship | null> => {
   const db = publicClient();
-  if (!db) return slug === FALLBACK_COAUTHORSHIP.slug ? FALLBACK_COAUTHORSHIP : null;
+  if (!db) return null;
   const { data } = await db
     .from("site_coauthorship_projects")
     .select("*")
@@ -77,7 +85,15 @@ export const getCoauthorship = cache(async (slug: string): Promise<Coauthorship 
 
 export const getCoauthorships = cache(async (): Promise<Coauthorship[]> => {
   const db = publicClient();
-  if (!db) return [FALLBACK_COAUTHORSHIP];
+  if (!db) return [];
   const { data } = await db.from("site_coauthorship_projects").select("*").eq("published", true);
   return (data as Coauthorship[]) ?? [];
 });
+
+/** Frentes do ecossistema com a disponibilidade definida no painel. */
+export async function getFronts() {
+  const s = await getSettings();
+  return FRONTS.map((f) => ({ ...f, status: (s.fronts?.[f.key] ?? DEFAULT_FRONT_STATUS[f.key]) as FrontStatus })).filter(
+    (f) => f.status !== "oculto",
+  );
+}

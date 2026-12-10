@@ -1,14 +1,14 @@
 import { AdminForm, F, ImageUpload, ListEditor, Section } from "@/components/admin/ui";
 import { saveSettings } from "@/lib/admin/actions";
 import { requireStaff } from "@/lib/admin/auth";
-import { FAQ } from "@/lib/content";
-import { DEFAULT_SETTINGS } from "@/lib/defaults";
+import { DEFAULT_FRONT_STATUS, FAQ, FRONTS } from "@/lib/content";
+import { mergeSettings } from "@/lib/data";
 import type { Settings } from "@/lib/types";
 
 export default async function Configuracoes() {
   const { supabase } = await requireStaff();
   const { data } = await supabase.from("site_settings").select("data").eq("id", 1).maybeSingle();
-  const s: Settings = { ...DEFAULT_SETTINGS, ...((data?.data as Partial<Settings>) ?? {}) };
+  const s: Settings = mergeSettings(data?.data);
   const faq = s.faq.length ? s.faq : [...FAQ];
   return (
     <div className="max-w-3xl">
@@ -27,14 +27,31 @@ export default async function Configuracoes() {
           </Section>
           <Section title="Institucional">
             <F label="Nome da fundadora" name="founder_name" defaultValue={s.founder_name} />
-            <F label="Texto sobre a fundadora" name="founder_bio" defaultValue={s.founder_bio} textarea rows={7} hint="Separe parágrafos com uma linha em branco. Se vazio, o site usa um texto curto padrão." />
+            <F label="Texto sobre a fundadora" name="founder_bio" defaultValue={s.founder_bio} textarea rows={7} hint="Separe parágrafos com uma linha em branco. Se ficar vazio, o site usa o texto enviado em dezembro de 2026." />
             <ImageUpload name="founder_photo_url" label="Foto profissional da fundadora" defaultValue={s.founder_photo_url} folder="institucional" />
-            <ImageUpload name="hero_image_url" label="Fotografia da primeira dobra (página inicial)" defaultValue={s.hero_image_url} folder="institucional" hint="Vertical, 4:5." />
+            <input type="hidden" name="hero_image_url" value={s.hero_image_url} />
             <div className="grid gap-6 md:grid-cols-2">
               <F label="Razão social" name="legal_name" defaultValue={s.legal_name} />
               <F label="CNPJ" name="cnpj" defaultValue={s.cnpj} />
             </div>
             <input type="hidden" name="company_name" value={s.company_name} />
+          </Section>
+          <Section
+            title="Frentes do ecossistema"
+            description="Defina o que aparece como disponível. Em desenvolvimento mostra a frente com esse aviso; oculta tira a frente do site."
+          >
+            <div className="grid gap-4 md:grid-cols-2">
+              {FRONTS.map((f) => (
+                <div key={f.key} className="field">
+                  <label htmlFor={`front-${f.key}`}>{f.name}</label>
+                  <select className="input" id={`front-${f.key}`} name={`front_${f.key}`} defaultValue={s.fronts[f.key] ?? DEFAULT_FRONT_STATUS[f.key]}>
+                    <option value="disponivel">Disponível</option>
+                    <option value="em_breve">Em desenvolvimento</option>
+                    <option value="oculto">Oculta</option>
+                  </select>
+                </div>
+              ))}
+            </div>
           </Section>
           <Section title="Perguntas frequentes" description="Aparecem na página inicial e em Publique conosco.">
             <ListEditor name="faq" defaultValue={faq} addLabel="Adicionar pergunta" columns={[{ key: "q", label: "Pergunta" }, { key: "a", label: "Resposta", type: "textarea" }]} />

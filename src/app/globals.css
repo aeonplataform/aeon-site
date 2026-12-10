@@ -1,8 +1,10 @@
 @import "tailwindcss";
 
-/* Design system AEON
-   Cores oficiais do brandbook: #5989AA, #8EAAC4, #E1CCB3, #734221, #FFF6F6.
-   Azul profundo do logotipo: #173C56. */
+/* Design system AEON (Brandbook 2026, OGA Branding)
+   Céu #5989AA (inspiração) · Mar #8EAAC4 (profundidade) · Branco #FFF6F6 (discernimento)
+   Areia #E1CCB3 (o que permanece) · Marrom #734221 (materialização). Azul do logotipo: #173C56.
+   Tipografia oficial: Hello Paris (títulos, com moderação), Helios (títulos em negrito), Helvetica World (texto).
+   Enquanto os arquivos licenciados não forem instalados em /public/fonts, usamos Bodoni Moda e Inter Tight. */
 @theme {
   --color-ink: #173c56;
   --color-deep: #254b64;
@@ -13,13 +15,16 @@
   --color-sand-light: #f1e6d9;
   --color-brown: #734221;
   --color-cream: #fff6f6;
-  --color-paper: #fcf9f7;
+  --color-paper: #fff6f6;
   --color-text: #2b3f4d;
   --color-muted: #5f7180;
   --color-line: #d9dfe3;
 
-  --font-display: var(--font-display-face), "Bodoni Moda", Didot, Georgia, serif;
-  --font-sans: var(--font-inter), "Inter Tight", system-ui, sans-serif;
+  --font-title: "Helios", var(--font-inter), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-accent: "Hello Paris", var(--font-display-face), Didot, Georgia, serif;
+  --font-sans: "Helvetica World", var(--font-inter), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --color-sky: #5989aa;
+  --color-sea: #8eaac4;
 
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -79,21 +84,37 @@ body {
     color: var(--color-blue);
   }
 
+  /* Títulos: Helios em negrito */
   .display {
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-optical-sizing: auto;
-    letter-spacing: -0.02em;
-    line-height: 1.06;
+    font-family: var(--font-title);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
     color: var(--color-ink);
     text-wrap: balance;
   }
+  /* Destaque: Hello Paris, com moderação */
+  .display em,
+  .accent {
+    font-family: var(--font-accent);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  /* Frases e perguntas em tom de conversa */
+  .serif {
+    font-family: var(--font-accent);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    color: var(--color-ink);
+  }
 
   .h-hero {
-    font-size: clamp(2.35rem, 7.4vw, 5.4rem);
+    font-size: clamp(2.5rem, 7.6vw, 6.2rem);
   }
   .h-section {
-    font-size: clamp(2rem, 5vw, 3.8rem);
+    font-size: clamp(2.05rem, 5.2vw, 4.1rem);
   }
   .h-card {
     font-size: clamp(1.5rem, 2.8vw, 2rem);
@@ -297,5 +318,49 @@ details > summary::-webkit-details-marker {
 @media (prefers-reduced-motion: reduce) {
   .rise {
     animation: none;
+  }
+}
+
+/* Céu da marca */
+.sky {
+  background: linear-gradient(180deg, #5989aa 0%, #7d9fbb 55%, #a9c0d3 100%);
+}
+@keyframes drift {
+  from {
+    transform: translate3d(-3%, 0, 0) scale(1.02);
+  }
+  to {
+    transform: translate3d(3%, -1.5%, 0) scale(1.06);
+  }
+}
+.drift {
+  animation: drift 26s ease-in-out infinite alternate;
+}
+.drift-slow {
+  animation: drift 40s ease-in-out infinite alternate-reverse;
+}
+@media (prefers-reduced-motion: reduce) {
+  .drift,
+  .drift-slow {
+    animation: none;
+  }
+}
+
+/* Fragmentos que se organizam (diferencial) */
+.fragments li {
+  transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg));
+  transition:
+    transform 1.4s var(--ease-editorial),
+    background-color 0.8s,
+    color 0.8s;
+  transition-delay: calc(var(--i, 0) * 70ms + 250ms);
+}
+.fragments.is-visible li {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fragments li {
+    transform: none;
+    transition: none;
   }
 }

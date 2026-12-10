@@ -8,16 +8,14 @@ insert into public.site_settings (id, data) values (1, jsonb_build_object(
   'cnpj', '',
   'founder_name', 'Larissa Juliana',
   'founder_bio', '',
-  'founder_photo_url', '',
   'hero_image_url', '',
-  'seo_title', 'AEON | Ecossistema editorial',
-  'seo_description', 'A AEON transforma histórias, conhecimentos e mensagens em livros, autoridade e legado. Desenvolvimento editorial, publicação e coautoria para autoras.',
   'og_image_url', '',
   'ga_id', '',
   'meta_pixel_id', '',
   'wa_msg_home', 'Olá! Conheci a AEON pelo site e gostaria de conversar sobre meu projeto editorial.',
   'wa_msg_publicacao', 'Olá! Tenho interesse em desenvolver e publicar meu livro com a AEON.',
-  'wa_msg_coautoria', 'Olá! Gostaria de receber informações sobre o próximo projeto de coautoria da AEON.'
+  'wa_msg_coautoria', 'Olá! Gostaria de receber informações sobre o próximo projeto de coautoria da AEON.',
+  'founder_photo_url', '/images/larissa-juliana.webp'
 )) on conflict (id) do nothing;
 
 with a as (
@@ -49,9 +47,9 @@ select b.id, a.id from b join a on (b.slug, a.slug) in (
   ('rainha-ovelha','andrea-moreira'))
 on conflict do nothing;
 
--- Projeto de coautoria de janeiro de 2027: criado como rascunho com os textos aprovados no briefing.
+-- Projeto de coautoria de janeiro de 2027: rascunho oculto do público até aprovação.
 insert into public.site_coauthorship_projects (slug, is_current, published, registrations_open, hero_title, hero_subtitle, description, launch_forecast, included)
-values ('2027', true, true, true,
+values ('2027', true, false, true,
   'Sua história pode fazer parte de um legado maior.',
   'Uma experiência editorial coletiva para mulheres que desejam dar voz às suas histórias, desenvolver sua escrita e participar da construção de uma obra publicada pela AEON.',
   'Uma experiência editorial coletiva para mulheres que desejam transformar suas histórias, conhecimentos e mensagens em uma obra que ultrapasse suas próprias trajetórias.',

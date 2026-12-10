@@ -99,9 +99,9 @@ export function FaqList({ items }: { items: readonly { q: string; a: string }[] 
 }
 
 export function FinalCta({
-  title = "O próximo livro pode ser o seu.",
-  text = "Talvez você tenha uma mensagem que ainda não encontrou forma. Nós podemos ajudar você a construir esse caminho.",
-  cta = "Começar meu projeto editorial",
+  title = "O que você deseja deixar para as próximas gerações?",
+  text = "Talvez exista em você uma mensagem que ainda não encontrou forma. A gente caminha com você até ela ganhar corpo.",
+  cta = "Quero dar forma à minha mensagem",
   href = "/publique",
   secondary,
 }: {

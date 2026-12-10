@@ -9,7 +9,7 @@ export function Logo({ light = false, className = "h-8 w-auto" }: { light?: bool
       width={416}
       height={149}
       priority
-      className={className}
+      className={`transition-opacity duration-300 ${className}`}
     />
   );
 }

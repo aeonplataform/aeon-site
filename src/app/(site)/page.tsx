@@ -1,246 +1,204 @@
 import Image from "next/image";
 import Link from "next/link";
+import { EcosystemOrbit } from "@/components/site/EcosystemOrbit";
+import { MethodJourney } from "@/components/site/MethodJourney";
+import { StationMap } from "@/components/site/StationMap";
 import { Testimonials } from "@/components/site/Testimonials";
 import { BookCard, FaqList, FinalCta, SectionLabel } from "@/components/site/ui";
 import { WhatsAppLink } from "@/components/site/WhatsAppLink";
-import { ECOSYSTEM, FAQ, JOURNEY, MOMENTS } from "@/lib/content";
-import { getBooks, getCurrentCoauthorship, getSettings, getTestimonials } from "@/lib/data";
+import { FAQ, FRAGMENTS, SIGNATURE, TAGLINE } from "@/lib/content";
+import { getBooks, getFronts, getSettings, getTestimonials } from "@/lib/data";
 
 export const revalidate = 60;
 
-const PILLARS = ["Propósito", "Estratégia", "Profundidade", "Excelência editorial", "Identidade", "Autoridade", "Legado", "Intencionalidade"];
+const QUESTIONS = [
+  "Você sente que carrega uma mensagem, mas ainda não sabe como organizá-la?",
+  "Tem ministrações, esboços e anotações guardados há anos esperando o momento certo?",
+  "Já começou a escrever, parou no meio e não sabe qual é o próximo passo?",
+  "Sente que Deus confiou algo a você que precisa alcançar outras pessoas?",
+];
+
+/** Posição inicial de cada fragmento antes de se organizar. */
+const SCATTER = [
+  { x: "-18px", y: "26px", r: "-6deg" },
+  { x: "34px", y: "-14px", r: "5deg" },
+  { x: "-40px", y: "8px", r: "3deg" },
+  { x: "22px", y: "30px", r: "-4deg" },
+  { x: "-12px", y: "-28px", r: "7deg" },
+  { x: "46px", y: "12px", r: "-3deg" },
+  { x: "-30px", y: "-10px", r: "-7deg" },
+  { x: "16px", y: "-30px", r: "4deg" },
+  { x: "-44px", y: "20px", r: "6deg" },
+  { x: "28px", y: "-6px", r: "-5deg" },
+  { x: "-8px", y: "34px", r: "2deg" },
+];
 
 export default async function Home() {
-  const [settings, books, testimonials, coauthorship] = await Promise.all([
+  const [settings, books, testimonials, fronts] = await Promise.all([
     getSettings(),
     getBooks(),
     getTestimonials(),
-    getCurrentCoauthorship(),
+    getFronts(),
   ]);
-  const featured = (books.some((b) => b.featured) ? books.filter((b) => b.featured) : books).slice(0, 4);
-  const heroBook = featured[0];
+  const works = (books.some((b) => b.featured) ? [...books].sort((a, b) => Number(b.featured) - Number(a.featured)) : books).slice(0, 6);
   const faq = settings.faq.length ? settings.faq : FAQ;
+  const frontStatus = Object.fromEntries(fronts.map((f) => [f.key, f.status]));
 
   return (
     <>
-      {/* 01 Hero */}
-      <section className="paper relative overflow-hidden">
-        <div className="wrap grid gap-14 pt-8 pb-20 md:pt-14 lg:grid-cols-12 lg:gap-10 lg:pb-28">
-          <div className="rise flex flex-col justify-center lg:col-span-7 lg:pr-6">
-            <p className="eyebrow">AEON · Ecossistema editorial</p>
-            <h1 className="display h-hero mt-7">
-              Existem mensagens que nasceram para <em className="text-blue italic">atravessar</em> gerações.
-            </h1>
-            <p className="lead mt-8 max-w-xl">
-              A AEON é um ecossistema editorial que transforma histórias, conhecimentos e mensagens em livros, autoridade e
-              legado.
+      {/* 01 Céu: abertura */}
+      <section className="sky relative flex min-h-[100svh] items-end overflow-hidden text-cream">
+        <Image
+          src="/images/marca/nuvens.webp"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="drift object-cover object-top opacity-90"
+        />
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#254b64]/70 to-transparent" />
+        <div className="wrap relative pt-40 pb-28 md:pb-24">
+          <p className="rise eyebrow text-cream/85">{TAGLINE}</p>
+          <h1 className="rise rise-delay display h-hero mt-6 max-w-5xl text-cream">
+            O que Deus confiou a você pode <em>atravessar gerações.</em>
+          </h1>
+          <div className="rise rise-delay mt-8 grid gap-10 md:grid-cols-12 md:items-end">
+            <p className="lead max-w-xl text-cream/90 md:col-span-7">
+              A AEON ajuda você a discernir, estruturar e materializar a mensagem que carrega, para que ela ganhe forma e
+              alcance pessoas para além do seu tempo.
             </p>
-            <p className="mt-4 max-w-xl text-muted">
-              Da primeira ideia à publicação, desenvolvemos projetos que carregam identidade, profundidade e propósito.
-            </p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <Link href="/publique" className="btn btn-primary">
-                Quero publicar meu livro
-              </Link>
-              <Link href="/ecossistema" className="btn btn-ghost">
-                Conheça nosso ecossistema
-              </Link>
+            <div className="flex flex-col gap-3 sm:flex-row md:col-span-5 md:justify-end">
+              <WhatsAppLink number={settings.whatsapp} message={settings.wa_msg_home} origin="home_hero" className="btn btn-light">
+                Quero dar forma à minha mensagem
+              </WhatsAppLink>
+              <a href="#estacao" className="btn btn-ghost-light">
+                Em qual estação estou?
+              </a>
             </div>
-          </div>
-
-          <div className="rise rise-delay relative lg:col-span-5">
-            <div className="relative ml-auto aspect-[4/5] w-[82%] overflow-hidden lg:w-[88%]">
-              <Image
-                src={settings.hero_image_url || "/images/marca/reader.webp"}
-                alt="Mulher segurando um livro aberto"
-                fill
-                priority
-                sizes="(min-width: 1024px) 38vw, 80vw"
-                className="object-cover"
-              />
-            </div>
-            {heroBook?.cover_url && (
-              <Link
-                href={`/livros/${heroBook.slug}`}
-                className="absolute bottom-[-6%] left-0 w-[46%] shadow-[0_30px_60px_-25px_rgba(23,60,86,0.55)] lg:left-[-8%] lg:w-[48%]"
-              >
-                <div className="relative aspect-[4/5] overflow-hidden">
-                  <Image
-                    src={heroBook.cover_url}
-                    alt={`Capa do livro ${heroBook.title}`}
-                    fill
-                    priority
-                    sizes="(min-width: 1024px) 20vw, 45vw"
-                    className="object-cover"
-                  />
-                </div>
-              </Link>
-            )}
-            <p className="absolute top-4 right-0 hidden origin-top-right translate-x-full -rotate-90 pr-4 text-[0.65rem] tracking-[0.3em] text-muted uppercase md:block">
-              O que vem do alto pede forma
-            </p>
           </div>
         </div>
+      </section>
 
-        <div className="border-y border-line">
-          <ul className="wrap flex gap-x-8 gap-y-2 overflow-x-auto py-5 text-[0.7rem] tracking-[0.22em] whitespace-nowrap text-muted uppercase [scrollbar-width:none] md:flex-wrap md:justify-between">
-            {PILLARS.map((p) => (
-              <li key={p}>{p}</li>
+      {/* 02 Identificação */}
+      <section className="paper">
+        <div className="wrap grid gap-14 py-24 md:py-36 lg:grid-cols-12">
+          <div className="reveal lg:col-span-5">
+            <SectionLabel n="01">Talvez seja você</SectionLabel>
+            <h2 className="display h-section mt-8">
+              Algumas mensagens <em>insistem</em> em não ficar guardadas.
+            </h2>
+          </div>
+          <ul className="reveal space-y-8 lg:col-span-6 lg:col-start-7">
+            {QUESTIONS.map((q) => (
+              <li key={q} className="serif border-b border-ink/15 pb-8 text-[1.45rem] leading-snug text-ink md:text-[1.75rem]">
+                {q}
+              </li>
             ))}
+            <li className="pt-2 text-muted">
+              Se alguma dessas perguntas tocou você, não é por acaso. Toda obra começa com alguém que decidiu levar a sério
+              aquilo que recebeu.
+            </li>
           </ul>
         </div>
       </section>
 
-      {/* 02 Manifesto */}
-      <section className="bg-cream">
-        <div className="wrap grid gap-14 py-24 md:py-36 lg:grid-cols-12">
-          <div className="reveal lg:col-span-7">
-            <SectionLabel n="01">Manifesto</SectionLabel>
+      {/* 03 Diferencial */}
+      <section className="bg-sand-light">
+        <div className="wrap grid gap-16 py-24 md:py-36 lg:grid-cols-12 lg:items-center">
+          <div className="reveal lg:col-span-5">
+            <SectionLabel n="02">Não somos uma editora tradicional</SectionLabel>
             <h2 className="display h-section mt-8">
-              Não publicamos apenas livros. <span className="italic text-blue">Construímos legados.</span>
+              Você não precisa chegar com um <em>livro pronto.</em>
             </h2>
-            <div className="prose-aeon mt-10 grid gap-x-10 gap-y-5 text-muted md:grid-cols-2">
-              <p>
-                Antes de existir um livro, existe uma mensagem. Antes de existir uma obra, existe uma história, uma experiência, um
-                conhecimento ou algo que precisa encontrar expressão.
-              </p>
-              <p>A AEON nasceu para dar estrutura, identidade e materialidade a essas mensagens.</p>
-              <p className="md:col-span-2">
-                Não acreditamos em processos editoriais impessoais. Cada obra possui uma essência, e nosso trabalho é desenvolver um
-                projeto que seja fiel àquilo que seu autor deseja comunicar.
-              </p>
-            </div>
-          </div>
-          <div className="reveal relative min-h-[420px] lg:col-span-5">
-            <div className="absolute top-0 right-0 aspect-[3/4] w-[62%] overflow-hidden">
-              <Image src="/images/marca/waves.webp" alt="" fill sizes="(min-width:1024px) 25vw, 60vw" className="object-cover" />
-            </div>
-            <div className="absolute bottom-0 left-0 aspect-[3/4] w-[52%] overflow-hidden border-8 border-cream">
-              <Image src="/images/marca/journal.webp" alt="Livro aberto sobre a mesa" fill sizes="(min-width:1024px) 20vw, 50vw" className="object-cover" />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 03 Ecossistema */}
-      <section>
-        <div className="wrap py-24 md:py-36">
-          <div className="reveal grid gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <SectionLabel n="02">Nosso ecossistema</SectionLabel>
-              <h2 className="display h-section mt-8">Muito além da publicação.</h2>
-            </div>
-            <p className="lead self-end lg:col-span-6 lg:col-start-7">
-              Trabalhamos da concepção da mensagem à sua materialização em livros, produtos, experiências e posicionamento de
-              autoridade.
+            <p className="lead mt-8 text-muted">
+              Pode chegar com o que tem. Nosso trabalho começa antes da escrita: escutamos, encontramos o fio que liga tudo e
+              damos forma ao que ainda está espalhado.
             </p>
+            <WhatsAppLink
+              number={settings.whatsapp}
+              message="Olá! Tenho materiais guardados (ministrações, esboços, anotações) e quero entender o que dá para construir com eles."
+              origin="home_diferencial"
+              className="btn btn-primary mt-10"
+            >
+              Quero discernir o que carrego
+            </WhatsAppLink>
           </div>
-
-          <ol className="mt-16 border-t border-ink/15">
-            {ECOSYSTEM.map((item, i) => (
-              <li key={item.key} className="reveal border-b border-ink/15">
-                <Link
-                  href={"href" in item ? item.href : `/ecossistema#${item.key}`}
-                  className="group grid gap-3 py-8 md:grid-cols-12 md:items-baseline md:gap-8 md:py-10"
-                >
-                  <span className="text-xs tracking-[0.2em] text-blue md:col-span-1">0{i + 1}</span>
-                  <h3 className="display text-[1.67rem] leading-tight transition-colors group-hover:text-blue md:col-span-5 md:text-[2.29rem]">
-                    {item.name}
-                  </h3>
-                  <p className="text-muted md:col-span-5">{item.text}</p>
-                  <span
-                    aria-hidden
-                    className="hidden text-right text-ink transition-transform duration-500 group-hover:translate-x-1 md:col-span-1 md:block"
+          <div className="lg:col-span-6 lg:col-start-7">
+            <p className="eyebrow text-muted">Você pode trazer</p>
+            <ul className="reveal fragments mt-6 flex flex-wrap gap-3">
+              {FRAGMENTS.map((f, i) => {
+                const s = SCATTER[i % SCATTER.length];
+                return (
+                  <li
+                    key={f}
+                    style={{ "--x": s.x, "--y": s.y, "--r": s.r, "--i": i } as React.CSSProperties}
+                    className="serif rounded-full border border-ink/20 bg-paper px-5 py-2.5 text-[1.1rem] text-ink md:text-[1.25rem]"
                   >
-                    →
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ol>
+                    {f}
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="mt-10 max-w-md text-muted">
+              O que parece desorganizado para você costuma ser a matéria-prima de uma obra. A gente ajuda a enxergar.
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* 04 Para quem */}
-      <section className="bg-ink text-cream">
-        <div className="wrap grid gap-14 py-24 md:py-36 lg:grid-cols-12">
-          <div className="reveal lg:sticky lg:top-32 lg:col-span-5 lg:self-start">
-            <SectionLabel n="03" light>
-              Para quem é a AEON
-            </SectionLabel>
-            <h2 className="display h-section mt-8 text-cream">Talvez o seu livro já exista dentro de você.</h2>
-            <p className="mt-8 max-w-md text-cream/75">
-              Acompanhamos projetos em diferentes estágios de maturidade: da mensagem que ainda não tem palavras ao original pronto
-              para ganhar o mundo.
+      {/* 04 Método */}
+      <section className="paper">
+        <div className="wrap pt-24 md:pt-36">
+          <div className="reveal grid gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <SectionLabel n="03">Método AEON</SectionLabel>
+              <h2 className="display h-section mt-8">
+                Do céu à terra: o caminho de uma <em>mensagem.</em>
+              </h2>
+            </div>
+            <p className="lead text-muted lg:col-span-5 lg:col-start-8 lg:self-end">
+              Inspiração que vem do alto, profundidade que se aprende no mar, permanência que só a terra dá. Cinco movimentos,
+              sempre nesta ordem.
             </p>
-            <Link href="/publique" className="btn btn-light mt-10">
-              Vamos conversar sobre o seu projeto
+          </div>
+        </div>
+        <div className="wrap py-16 md:py-24">
+          <MethodJourney />
+          <div className="mt-16 flex justify-center">
+            <Link href="/metodo" className="link-line text-sm tracking-[0.12em] text-ink uppercase">
+              Conhecer o método em detalhes
             </Link>
           </div>
-          <ul className="lg:col-span-6 lg:col-start-7">
-            {MOMENTS.map((m) => (
-              <li key={m} className="reveal border-b border-cream/15 py-6 first:pt-0 md:py-8">
-                <p className="display text-[1.36rem] leading-snug text-cream md:text-[1.76rem]">“{m}”</p>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
-      {/* 05 Catálogo */}
-      {books.length > 0 && (
-        <section className="paper">
-          <div className="wrap py-24 md:py-36">
-            <div className="reveal flex flex-col justify-between gap-8 md:flex-row md:items-end">
-              <div>
-                <SectionLabel n="04">Nosso catálogo</SectionLabel>
-                <h2 className="display h-section mt-8">Mensagens que ganharam forma.</h2>
-              </div>
-              <Link href="/livros" className="link-line self-start text-sm tracking-[0.12em] text-ink uppercase md:self-auto">
-                Ver todas as obras
-              </Link>
-            </div>
-            <div className="mt-14 -mr-5 flex snap-x snap-mandatory gap-5 overflow-x-auto pr-5 pb-4 [scrollbar-width:none] md:mr-0 md:grid md:grid-cols-4 md:gap-8 md:overflow-visible md:pr-0">
-              {featured.map((book, i) => (
-                <div key={book.id} className={`reveal w-[70%] shrink-0 snap-start md:w-auto ${i % 2 === 1 ? "md:mt-16" : ""}`}>
-                  <BookCard book={book} />
-                </div>
-              ))}
-            </div>
+      {/* 05 Estação */}
+      <section id="estacao" className="relative scroll-mt-20 overflow-hidden bg-deep text-cream">
+        <Image src="/images/marca/ceu-mar.webp" alt="" fill sizes="100vw" className="object-cover opacity-15" />
+        <div className="wrap relative py-24 md:py-36">
+          <div className="reveal mb-14 max-w-3xl">
+            <SectionLabel n="04" light>
+              Mapeamento
+            </SectionLabel>
+            <h2 className="display h-section mt-8 text-cream">
+              Em qual estação está a sua <em>mensagem?</em>
+            </h2>
+            <p className="lead mt-6 text-cream/80">
+              Não existe resposta certa. Existe o seu momento, e ele já diz muito sobre o próximo passo.
+            </p>
           </div>
-        </section>
-      )}
-
-      {/* 06 Experiência */}
-      <section className="bg-sand-light/60">
-        <div className="wrap py-24 md:py-36">
-          <div className="reveal max-w-3xl">
-            <SectionLabel n="05">A experiência AEON</SectionLabel>
-            <h2 className="display h-section mt-8">Da mensagem ao legado.</h2>
-          </div>
-          <ol className="mt-16 grid gap-x-10 md:grid-cols-2 lg:grid-cols-3">
-            {JOURNEY.map((step, i) => (
-              <li key={step.n} className={`reveal border-t border-ink/20 pt-6 pb-12 ${i % 3 === 1 ? "lg:mt-14" : i % 3 === 2 ? "lg:mt-28" : ""}`}>
-                <span className="display block text-[3.17rem] leading-none text-blue/70 italic">{step.n}</span>
-                <h3 className="display mt-5 text-[1.54rem]">{step.title}</h3>
-                <p className="mt-3 text-muted">{step.text}</p>
-              </li>
-            ))}
-          </ol>
+          <StationMap whatsapp={settings.whatsapp} frontStatus={frontStatus} />
         </div>
       </section>
 
-      {/* 07 Histórias reais (só aparece com material real publicado) */}
-      {testimonials.length > 0 && <Testimonials items={testimonials} n="06" />}
-
-      {/* 08 Fundadora */}
+      {/* 06 Fundadora */}
       <section className="paper">
         <div className="wrap grid gap-14 py-24 md:py-36 lg:grid-cols-12 lg:items-center">
-          <div className="reveal relative lg:col-span-5">
+          <div className="reveal lg:col-span-5">
             <div className="relative aspect-[4/5] overflow-hidden bg-mist">
               <Image
-                src={settings.founder_photo_url || "/images/marca/cartoes.webp"}
-                alt={settings.founder_photo_url ? `${settings.founder_name}, fundadora da AEON` : "Cartões de visita da AEON"}
+                src={settings.founder_photo_url || "/images/larissa-juliana.webp"}
+                alt={`${settings.founder_name}, fundadora da AEON`}
                 fill
                 sizes="(min-width:1024px) 40vw, 100vw"
                 className="object-cover"
@@ -248,71 +206,101 @@ export default async function Home() {
             </div>
           </div>
           <div className="reveal lg:col-span-6 lg:col-start-7">
-            <SectionLabel n={testimonials.length ? "07" : "06"}>Conheça a fundadora</SectionLabel>
-            <h2 className="display h-section mt-8">{settings.founder_name}</h2>
-            <p className="eyebrow mt-3 text-muted">Fundadora da AEON</p>
-            <div className="prose-aeon mt-8 text-muted">
-              {settings.founder_bio ? (
-                settings.founder_bio.split(/\n{2,}/).map((p, i) => <p key={i}>{p}</p>)
-              ) : (
-                <>
-                  <p>
-                    A AEON nasceu da convicção de que algumas mensagens não podem se perder no tempo. Histórias, conhecimentos e
-                    experiências que, quando ganham forma, alcançam pessoas e gerações.
-                  </p>
-                  <p>
-                    À frente da AEON, Larissa Juliana conduz cada projeto com escuta, estratégia e cuidado editorial, para que a
-                    obra seja fiel àquilo que a autora carrega e chegue a quem precisa dela.
-                  </p>
-                </>
-              )}
+            <SectionLabel n="05">Uma palavra da fundadora</SectionLabel>
+            <h2 className="display h-section mt-8">
+              Existe uma convicção que deu origem a <em>tudo isso.</em>
+            </h2>
+            <div className="prose-aeon serif mt-8 text-[1.2rem] leading-relaxed text-ink md:text-[1.35rem]">
+              <p>
+                Uma mensagem pode alcançar lugares onde a nossa presença física jamais vai chegar, e continuar dando fruto
+                depois do nosso tempo.
+              </p>
+              <p>
+                Foi por isso que a AEON nasceu: para ajudar você a discernir, estruturar e materializar aquilo que Deus confiou
+                a você.
+              </p>
             </div>
+            <p className="mt-8 font-semibold text-ink">{settings.founder_name}</p>
+            <p className="text-sm text-muted">Autora, comunicadora, mentora e fundadora da AEON e do movimento Amigas na Sala</p>
             <Link href="/sobre" className="link-line mt-10 inline-block text-sm tracking-[0.12em] text-ink uppercase">
-              Sobre a AEON
+              Conheça a nossa história
             </Link>
           </div>
         </div>
       </section>
 
-      {/* 09 Coautoria */}
-      {coauthorship && (
-        <section className="relative overflow-hidden bg-deep text-cream">
-          <div className="grid lg:grid-cols-2">
-            <div className="relative min-h-[340px] lg:order-2 lg:min-h-[640px]">
-              <Image
-                src={coauthorship.cover_url || "/images/marca/ondas-recorte.webp"}
-                alt=""
-                fill
-                sizes="(min-width:1024px) 50vw, 100vw"
-                className="object-cover"
-              />
+      {/* 07 Ecossistema */}
+      <section className="relative overflow-hidden bg-ink text-cream">
+        <div className="wrap py-24 md:py-36">
+          <div className="reveal mb-14 grid gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <SectionLabel n="06" light>
+                Ecossistema
+              </SectionLabel>
+              <h2 className="display h-section mt-8 text-cream">
+                Uma mensagem no centro. <em>Caminhos</em> ao redor.
+              </h2>
             </div>
-            <div className="reveal flex flex-col justify-center px-5 py-20 md:px-16 lg:py-28 xl:pl-[max(4rem,calc((100vw-1240px)/2))]">
-              <SectionLabel light>Coautoria {coauthorship.launch_forecast ? `· ${coauthorship.launch_forecast}` : ""}</SectionLabel>
-              <h2 className="display h-section mt-8 text-cream">Uma nova obra. Muitas vozes. Um legado em comum.</h2>
-              <p className="mt-8 max-w-lg text-cream/80">{coauthorship.description}</p>
-              <Link href="/coautoria" className="btn btn-light mt-10 self-start">
-                Conheça o projeto de coautoria
+            <p className="lead text-cream/80 lg:col-span-5 lg:col-start-8 lg:self-end">
+              Cada frente da AEON existe para servir a mensagem em um momento diferente da jornada. Você entra por onde fizer
+              sentido.
+            </p>
+          </div>
+          <EcosystemOrbit fronts={fronts} whatsapp={settings.whatsapp} />
+        </div>
+      </section>
+
+      {/* 08 Obras */}
+      {works.length > 0 && (
+        <section className="paper">
+          <div className="wrap py-24 md:py-36">
+            <div className="reveal grid gap-8 lg:grid-cols-12">
+              <div className="lg:col-span-6">
+                <SectionLabel n="07">Obras</SectionLabel>
+                <h2 className="display h-section mt-8">
+                  Mensagens que já ganharam <em>forma.</em>
+                </h2>
+              </div>
+              <p className="lead text-muted lg:col-span-5 lg:col-start-8 lg:self-end">
+                Cada livro começou como algo que alguém carregava. Hoje são obras que seguem alcançando pessoas.
+              </p>
+            </div>
+            <div className="mt-16 grid grid-cols-2 gap-x-6 gap-y-14 md:grid-cols-3 lg:gap-x-10">
+              {works.map((b, i) => (
+                <div key={b.id} className="reveal">
+                  <BookCard book={b} priority={i < 2} />
+                </div>
+              ))}
+            </div>
+            <div className="mt-16 flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
+              <Link href="/livros" className="link-line text-sm tracking-[0.12em] text-ink uppercase">
+                Ver todas as obras
               </Link>
+              <WhatsAppLink number={settings.whatsapp} message={settings.wa_msg_publicacao} origin="home_obras" className="btn btn-primary">
+                Quero desenvolver meu livro
+              </WhatsAppLink>
             </div>
           </div>
         </section>
       )}
 
-      {/* 10 FAQ */}
-      <section>
+      {/* 09 Histórias (só aparece com conteúdo real cadastrado) */}
+      {testimonials.length > 0 && <Testimonials items={testimonials} n="08" />}
+
+      {/* 10 Perguntas */}
+      <section className="bg-cream">
         <div className="wrap grid gap-12 py-24 md:py-36 lg:grid-cols-12">
           <div className="reveal lg:col-span-4">
             <SectionLabel>Perguntas frequentes</SectionLabel>
-            <h2 className="display mt-8 text-[2.11rem] leading-tight md:text-[2.64rem]">Antes de começar.</h2>
-            <p className="mt-6 text-muted">Se a sua dúvida não estiver aqui, fale com a nossa equipe.</p>
+            <h2 className="display mt-8 text-[2.11rem] leading-tight md:text-[2.64rem]">Antes da primeira conversa.</h2>
+            <p className="mt-6 text-muted">Se a sua dúvida não estiver aqui, pergunte direto para a nossa equipe.</p>
             <WhatsAppLink
               number={settings.whatsapp}
               message={settings.wa_msg_home}
               origin="home_faq"
               className="link-line mt-6 inline-block text-sm tracking-[0.12em] text-ink uppercase"
             >
-              Conversar pelo WhatsApp
+              Vamos conversar sobre meu projeto
             </WhatsAppLink>
           </div>
           <div className="reveal lg:col-span-7 lg:col-start-6">
@@ -321,11 +309,15 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 11 Conversão final */}
+      {/* 11 Fechamento */}
       <FinalCta
+        title="O que você deseja deixar para as próximas gerações?"
+        text={`Toda obra começa com uma conversa. Conte o que você carrega e a gente mostra o caminho. ${SIGNATURE}`}
+        cta="Quero conhecer meu próximo passo"
+        href="/publique"
         secondary={
           <WhatsAppLink number={settings.whatsapp} message={settings.wa_msg_home} origin="home_final" className="btn btn-ghost-light">
-            Falar no WhatsApp
+            Conversar pelo WhatsApp
           </WhatsAppLink>
         }
       />

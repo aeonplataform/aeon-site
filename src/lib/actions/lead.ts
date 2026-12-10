@@ -42,6 +42,10 @@ const schemas = {
     reason: z.string().trim().min(10, "Conte por que deseja participar.").max(3000),
     coauthorship_id: opt(64),
   }),
+  mapeamento: base.extend({
+    station: z.string().trim().min(1, "Escolha uma estação.").max(200),
+    suggested_path: opt(300),
+  }),
   contato: base.extend({
     whatsapp: z.string().trim().max(40).optional().or(z.literal("")),
     subject: opt(120),
@@ -59,6 +63,8 @@ const ANSWER_LABELS: Record<string, string> = {
   published_before: "Já publicou livro",
   reason: "Por que deseja participar",
   subject: "Assunto",
+  station: "Estação da mensagem",
+  suggested_path: "Caminho sugerido",
 };
 
 export async function submitLead(kind: keyof typeof schemas, _prev: LeadState, form: FormData): Promise<LeadState> {

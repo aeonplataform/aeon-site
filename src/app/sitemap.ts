@@ -7,11 +7,13 @@ export const revalidate = 3600;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [books, projects] = await Promise.all([getBooks(), getCoauthorships()]);
   const now = new Date();
-  const pages = ["", "/sobre", "/ecossistema", "/livros", "/publique", "/coautoria", "/contato", "/privacidade"].map((p) => ({
+  const paths = ["", "/sobre", "/metodo", "/ecossistema", "/livros", "/publique", "/contato", "/privacidade"];
+  if (projects.some((p) => p.is_current)) paths.push("/coautoria");
+  const pages = paths.map((p) => ({
     url: `${SITE_URL}${p}`,
     lastModified: now,
     changeFrequency: "weekly" as const,
-    priority: p === "" ? 1 : p === "/publique" || p === "/coautoria" ? 0.9 : 0.7,
+    priority: p === "" ? 1 : p === "/publique" || p === "/metodo" ? 0.9 : 0.7,
   }));
   return [
     ...pages,

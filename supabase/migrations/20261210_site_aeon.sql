@@ -145,7 +145,7 @@ create table if not exists public.site_leads (
   id uuid primary key default gen_random_uuid(),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  kind text not null check (kind in ('publicacao','coautoria','contato')),
+  kind text not null check (kind in ('publicacao','mapeamento','coautoria','contato')),
   name text not null,
   email text not null,
   whatsapp text,
@@ -227,7 +227,7 @@ declare
   v_coauth uuid;
   v_id uuid;
 begin
-  if v_kind not in ('publicacao','coautoria','contato') then raise exception 'tipo invalido'; end if;
+  if v_kind not in ('publicacao','mapeamento','coautoria','contato') then raise exception 'tipo invalido'; end if;
   if length(v_name) < 2 or length(v_name) > 160 then raise exception 'nome invalido'; end if;
   if v_email !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' or length(v_email) > 200 then raise exception 'email invalido'; end if;
   if coalesce((payload->>'consent')::boolean, false) is not true then raise exception 'consentimento obrigatorio'; end if;

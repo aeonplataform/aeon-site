@@ -8,7 +8,7 @@ export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Contato",
-  description: "Fale com a AEON pelo WhatsApp, Instagram ou formulário. Conte sobre o seu projeto editorial.",
+  description: "Fale com a AEON pelo WhatsApp, Instagram ou formulário. Conte o que você carrega.",
   alternates: { canonical: "/contato" },
 };
 
@@ -17,17 +17,17 @@ export default async function Contato() {
   const ig = s.instagram.replace(/^@/, "");
   return (
     <>
-      <PageHero label="Contato" title="Vamos conversar.">
-        <p>Para falar sobre o seu livro, sobre a coautoria ou sobre qualquer projeto editorial, escolha o canal que preferir.</p>
+      <PageHero label="Contato" title={<>Toda obra começa com uma <em>conversa.</em></>}>
+        <p>Queremos conhecer a sua história, entender o seu momento e mostrar possibilidades. Escolha o canal que for mais confortável para você.</p>
       </PageHero>
       <section className="paper">
         <div className="wrap grid gap-16 py-20 md:py-28 lg:grid-cols-12">
           <aside className="space-y-10 lg:col-span-4">
             <div>
               <SectionLabel>WhatsApp</SectionLabel>
-              <p className="mt-4 text-muted">O caminho mais rápido para falar com a nossa equipe.</p>
+              <p className="mt-4 text-muted">O jeito mais rápido de falar com a nossa equipe.</p>
               <WhatsAppLink number={s.whatsapp} message={s.wa_msg_home} origin="contato" className="btn btn-primary mt-5">
-                Iniciar conversa
+                Vamos conversar sobre meu projeto
               </WhatsAppLink>
             </div>
             {ig && (
@@ -53,7 +53,7 @@ export default async function Contato() {
             )}
           </aside>
           <div className="lg:col-span-7 lg:col-start-6">
-            <h2 className="display mb-10 text-[1.94rem]">Envie uma mensagem</h2>
+            <h2 className="display mb-10 text-[1.94rem]">Prefere escrever?</h2>
             <ContactForm whatsapp={s.whatsapp} waMessage={s.wa_msg_home} />
           </div>
         </div>

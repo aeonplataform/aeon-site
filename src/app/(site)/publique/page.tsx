@@ -1,105 +1,119 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { PublishForm } from "@/components/forms/PublishForm";
 import { FaqList, SectionLabel } from "@/components/site/ui";
 import { WhatsAppLink } from "@/components/site/WhatsAppLink";
-import { FAQ, JOURNEY, MOMENTS } from "@/lib/content";
+import { FAQ, FRAGMENTS, METHOD } from "@/lib/content";
 import { getSettings } from "@/lib/data";
 
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Publique seu livro",
+  title: "Comece seu projeto",
   description:
-    "Quer publicar um livro? A AEON acompanha autoras do primeiro esboço à publicação, inclusive quem ainda não começou a escrever. Conte sobre o seu projeto.",
+    "Você não precisa chegar com um livro pronto. Conte o que você carrega: ministrações, esboços, estudos, anotações ou uma mensagem que ainda não sabe definir.",
   alternates: { canonical: "/publique" },
 };
 
-export default async function Publique() {
-  const s = await getSettings();
+export default async function Publique({ searchParams }: { searchParams: Promise<{ estacao?: string }> }) {
+  const [s, { estacao }] = await Promise.all([getSettings(), searchParams]);
   const faq = (s.faq.length ? s.faq : FAQ).slice(0, 5);
   return (
     <>
       <section className="paper overflow-hidden border-b border-line">
         <div className="wrap grid gap-12 pt-10 pb-20 md:pt-20 lg:grid-cols-12 lg:pb-28">
           <div className="rise lg:col-span-7">
-            <SectionLabel>Publique conosco</SectionLabel>
+            <SectionLabel>Comece seu projeto</SectionLabel>
             <h1 className="display h-hero mt-7">
-              Seu livro começa <em className="italic text-blue">antes</em> da primeira página.
+              Sua obra começa <em>antes</em> da primeira página.
             </h1>
             <p className="lead mt-8 max-w-xl">
-              Você não precisa ter um original pronto. Se existe uma mensagem, uma história ou um conhecimento que você deseja
-              transformar em obra, começamos daqui.
+              Não somos uma editora tradicional. Você pode chegar com o que tem, mesmo que ainda esteja espalhado ou sem nome. A
+              gente escuta, organiza e caminha com você até a mensagem ganhar forma.
             </p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
               <a href="#formulario" className="btn btn-primary">
-                Contar sobre o meu projeto
+                Quero desenvolver meu livro
               </a>
               <WhatsAppLink number={s.whatsapp} message={s.wa_msg_publicacao} origin="publique_hero" className="btn btn-ghost">
-                Falar pelo WhatsApp
+                Vamos conversar pelo WhatsApp
               </WhatsAppLink>
             </div>
           </div>
           <div className="rise rise-delay relative hidden aspect-[4/5] overflow-hidden lg:col-span-4 lg:col-start-9 lg:block">
-            <Image src="/images/marca/writer.webp" alt="Mulher escrevendo no notebook" fill priority sizes="30vw" className="object-cover" />
+            <Image src="/images/marca/leveza.webp" alt="" fill priority sizes="30vw" className="object-cover" />
           </div>
         </div>
       </section>
 
-      <section>
+      <section className="bg-sand-light">
         <div className="wrap grid gap-12 py-20 md:py-28 lg:grid-cols-12">
           <div className="reveal lg:col-span-5">
-            <SectionLabel>Em qualquer estágio</SectionLabel>
-            <h2 className="display h-section mt-8">Onde você está agora?</h2>
+            <SectionLabel>O que você pode trazer</SectionLabel>
+            <h2 className="display h-section mt-8">
+              Tudo isso já é <em>ponto de partida.</em>
+            </h2>
             <p className="mt-6 text-muted">
-              Cada projeto chega em um momento diferente. Por isso, o acompanhamento é desenhado a partir do seu ponto de partida.
+              Não sabe em que momento está?{" "}
+              <Link href="/#estacao" className="link-line text-ink">
+                Descubra em qual estação está a sua mensagem
+              </Link>
+              .
             </p>
           </div>
-          <ul className="grid gap-px bg-line sm:grid-cols-2 lg:col-span-7">
-            {MOMENTS.map((m) => (
-              <li key={m} className="reveal bg-paper p-6 sm:odd:last:col-span-2 md:p-7">
-                <p className="display text-[1.19rem] leading-snug">{m}</p>
+          <ul className="reveal flex flex-wrap content-start gap-3 lg:col-span-7">
+            {FRAGMENTS.map((f) => (
+              <li key={f} className="serif rounded-full border border-ink/20 bg-paper px-5 py-2.5 text-[1.1rem] text-ink">
+                {f}
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section className="bg-cream">
+      <section className="paper">
         <div className="wrap py-20 md:py-28">
           <SectionLabel>O caminho</SectionLabel>
-          <h2 className="display h-section mt-8 max-w-3xl">Da mensagem ao legado, com acompanhamento em cada etapa.</h2>
-          <ol className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-6 lg:gap-6">
-            {JOURNEY.map((j) => (
-              <li key={j.n} className="reveal border-t border-ink/20 pt-5">
-                <span className="text-xs tracking-[0.2em] text-blue">{j.n}</span>
-                <h3 className="display mt-3 text-[1.19rem] leading-tight">{j.title}</h3>
-                <p className="mt-2 text-sm text-muted">{j.text}</p>
+          <h2 className="display h-section mt-8 max-w-3xl">
+            Cinco movimentos, do céu à <em>terra.</em>
+          </h2>
+          <ol className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
+            {METHOD.map((m) => (
+              <li key={m.n} className="reveal border-t-2 pt-5" style={{ borderColor: m.tone }}>
+                <span className="text-xs tracking-[0.2em] text-blue">
+                  {m.n} · {m.element}
+                </span>
+                <h3 className="display mt-3 text-[1.4rem] leading-tight">{m.name}</h3>
+                <p className="mt-2 text-sm text-muted">{m.lead}</p>
               </li>
             ))}
           </ol>
+          <Link href="/metodo" className="link-line mt-12 inline-block text-sm tracking-[0.12em] text-ink uppercase">
+            Conhecer o Método AEON
+          </Link>
         </div>
       </section>
 
-      <section id="formulario" className="paper scroll-mt-20">
+      <section id="formulario" className="bg-cream scroll-mt-20 border-t border-line">
         <div className="wrap grid gap-14 py-20 md:py-28 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-32">
-              <SectionLabel>Seu projeto</SectionLabel>
-              <h2 className="display mt-8 text-[2.29rem] leading-tight md:text-[2.82rem]">Conte para nós o que você carrega.</h2>
+              <SectionLabel>Sua mensagem</SectionLabel>
+              <h2 className="display mt-8 text-[2.29rem] leading-tight md:text-[2.82rem]">Conte o que você carrega.</h2>
               <p className="mt-6 text-muted">
-                Leva poucos minutos. Com essas informações, nossa equipe entende o seu momento e prepara uma conversa sob medida.
+                Leva poucos minutos. Com essas respostas a nossa equipe entende o seu momento e prepara a primeira conversa.
               </p>
-              <p className="mt-4 text-sm text-muted">Não é necessário enviar o texto do livro.</p>
+              <p className="mt-4 text-sm text-muted">Não precisa enviar nenhum texto agora.</p>
             </div>
           </div>
           <div className="lg:col-span-7 lg:col-start-6">
-            <PublishForm whatsapp={s.whatsapp} waMessage={s.wa_msg_publicacao} />
+            <PublishForm whatsapp={s.whatsapp} waMessage={s.wa_msg_publicacao} station={estacao} />
           </div>
         </div>
       </section>
 
-      <section className="border-t border-line">
+      <section className="paper border-t border-line">
         <div className="wrap grid gap-12 py-20 md:py-28 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <SectionLabel>Dúvidas</SectionLabel>

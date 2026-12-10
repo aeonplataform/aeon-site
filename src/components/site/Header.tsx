@@ -7,9 +7,9 @@ import { Logo } from "./Logo";
 
 export const NAV = [
   { href: "/sobre", label: "Sobre" },
+  { href: "/metodo", label: "Método" },
   { href: "/ecossistema", label: "Ecossistema" },
-  { href: "/livros", label: "Livros" },
-  { href: "/coautoria", label: "Coautoria" },
+  { href: "/livros", label: "Obras" },
   { href: "/contato", label: "Contato" },
 ];
 
@@ -37,9 +37,12 @@ export function Header() {
     };
   }, [open]);
 
+  // Na página inicial o cabeçalho começa transparente, sobre o céu.
+  const light = pathname === "/" && !scrolled && !open;
+
   return (
     <header
-      className={`sticky top-0 z-40 transition-[background-color,box-shadow] duration-500 ${
+      className={`top-0 z-40 transition-[background-color,box-shadow] duration-500 ${pathname === "/" ? "fixed inset-x-0" : "sticky"} ${
         scrolled || open ? "bg-paper/95 shadow-[0_1px_0_rgba(23,60,86,0.08)] backdrop-blur" : "bg-paper/0"
       }`}
     >
@@ -48,7 +51,7 @@ export function Header() {
       </a>
       <div className="wrap flex h-18 items-center justify-between gap-6 md:h-22">
         <Link href="/" aria-label="AEON, página inicial" className="shrink-0">
-          <Logo className="h-7 w-auto md:h-8" />
+          <Logo light={light} className="h-7 w-auto md:h-8" />
         </Link>
 
         <nav aria-label="Principal" className="hidden items-center gap-9 lg:flex">
@@ -57,13 +60,13 @@ export function Header() {
               key={item.href}
               href={item.href}
               className={`text-[0.8rem] tracking-[0.12em] uppercase transition-colors hover:text-blue ${
-                pathname?.startsWith(item.href) ? "text-blue" : "text-ink"
+                light ? "text-cream hover:text-cream/70" : pathname?.startsWith(item.href) ? "text-blue" : "text-ink"
               }`}
             >
               {item.label}
             </Link>
           ))}
-          <Link href="/publique" className="btn btn-primary min-h-11 px-5 text-[0.72rem]">
+          <Link href="/publique" className={`btn min-h-11 px-5 text-[0.72rem] ${light ? "btn-light" : "btn-primary"}`}>
             Quero publicar meu livro
           </Link>
         </nav>
@@ -77,10 +80,10 @@ export function Header() {
           onClick={() => setOpen((v) => !v)}
         >
           <span
-            className={`absolute h-px w-6 bg-ink transition-transform duration-500 ${open ? "rotate-45" : "-translate-y-1"}`}
+            className={`absolute h-px w-6 transition-transform duration-500 ${light ? "bg-cream" : "bg-ink"} ${open ? "rotate-45" : "-translate-y-1"}`}
           />
           <span
-            className={`absolute h-px w-6 bg-ink transition-transform duration-500 ${open ? "-rotate-45" : "translate-y-1"}`}
+            className={`absolute h-px w-6 transition-transform duration-500 ${light ? "bg-cream" : "bg-ink"} ${open ? "-rotate-45" : "translate-y-1"}`}
           />
         </button>
       </div>
@@ -92,7 +95,7 @@ export function Header() {
       >
         <nav aria-label="Menu" className="wrap flex min-h-full flex-col justify-between pt-8 pb-10">
           <ul className="space-y-1">
-            {[{ href: "/", label: "Início" }, ...NAV, { href: "/publique", label: "Publique conosco" }].map((item, i) => (
+            {[{ href: "/", label: "Início" }, ...NAV, { href: "/publique", label: "Comece seu projeto" }].map((item, i) => (
               <li key={item.href}>
                 <Link
                   href={item.href}

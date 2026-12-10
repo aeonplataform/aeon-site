@@ -62,7 +62,7 @@ export default async function LivroForm({ params }: { params: Promise<{ id: stri
             <GalleryUpload name="gallery" label="Fotografias adicionais" defaultValue={b.gallery ?? []} folder="livros" />
           </Section>
           <Section title="Comercial e publicação">
-            <F label="Link de compra" name="purchase_url" type="url" defaultValue={b.purchase_url} placeholder="https://" />
+            <F label="Link de compra (guardado, não aparece no site por enquanto)" name="purchase_url" type="url" defaultValue={b.purchase_url} placeholder="https://" />
             <div className="grid gap-6 md:grid-cols-3">
               <F label="Data de lançamento" name="release_date" type="date" defaultValue={b.release_date} />
               <F label="Ordem de exibição" name="sort" type="number" defaultValue={b.sort ?? 0} />

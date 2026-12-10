@@ -1,5 +1,15 @@
 import type { Book, Coauthorship, Settings } from "./types";
 
+export const FOUNDER_BIO = `Autora, comunicadora, mentora e idealizadora de projetos que conectam propósito, desenvolvimento e materialização de mensagens.
+
+Ao longo de sua caminhada com Deus, Larissa desenvolveu um olhar sensível para identificar mensagens, conectar ideias e ajudar pessoas a compreenderem a profundidade daquilo que carregam.
+
+Como escritora e fundadora do movimento Amigas na Sala, compreendeu que uma mensagem pode alcançar lugares onde nossa presença física jamais chegará e continuar produzindo frutos para além do nosso tempo.
+
+Dessa convicção nasceu a AEON: um ecossistema dedicado a ajudar pessoas a discernir, estruturar e materializar aquilo que Deus confiou a elas.
+
+Seu trabalho une sensibilidade espiritual, inteligência estratégica, arquitetura editorial e desenvolvimento de projetos autorais, com o propósito de transformar mensagens em obras que atravessam gerações.`;
+
 export const DEFAULT_SETTINGS: Settings = {
   whatsapp: "5511982782617",
   instagram: "aeon.plataforma",
@@ -8,12 +18,12 @@ export const DEFAULT_SETTINGS: Settings = {
   legal_name: "",
   cnpj: "",
   founder_name: "Larissa Juliana",
-  founder_bio: "",
-  founder_photo_url: "",
+  founder_bio: FOUNDER_BIO,
+  founder_photo_url: "/images/larissa-juliana.webp",
   hero_image_url: "",
-  seo_title: "AEON | Ecossistema editorial",
+  seo_title: "AEON | Aquilo que atravessa o tempo",
   seo_description:
-    "A AEON transforma histórias, conhecimentos e mensagens em livros, autoridade e legado. Desenvolvimento editorial, publicação e coautoria para autoras.",
+    "Ecossistema cristão de discernimento, estruturação e materialização de mensagens. Você não precisa chegar com um livro pronto: começamos pela sua mensagem.",
   og_image_url: "",
   ga_id: "",
   meta_pixel_id: "",
@@ -21,6 +31,7 @@ export const DEFAULT_SETTINGS: Settings = {
   wa_msg_publicacao: "Olá! Tenho interesse em desenvolver e publicar meu livro com a AEON.",
   wa_msg_coautoria: "Olá! Gostaria de receber informações sobre o próximo projeto de coautoria da AEON.",
   faq: [],
+  fronts: {},
 };
 
 const b = (slug: string, title: string, file: string, author: string, sort: number, featured = false): Book => ({
@@ -55,7 +66,7 @@ export const FALLBACK_COAUTHORSHIP: Coauthorship = {
   id: "",
   slug: "2027",
   is_current: true,
-  published: true,
+  published: false,
   registrations_open: true,
   book_title: null,
   hero_title: "Sua história pode fazer parte de um legado maior.",

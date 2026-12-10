@@ -1,72 +1,90 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { FinalCta, PageHero, SectionLabel } from "@/components/site/ui";
-import { ECOSYSTEM, JOURNEY } from "@/lib/content";
+import { FinalCta, PageHero } from "@/components/site/ui";
+import { WhatsAppLink } from "@/components/site/WhatsAppLink";
+import { getFronts, getSettings } from "@/lib/data";
+
+export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Ecossistema editorial",
+  title: "Ecossistema AEON",
   description:
-    "Desenvolvimento editorial, arquitetura de mensagens, consultoria para autoras, posicionamento, produtos e coautoria. Conheça as frentes da AEON.",
+    "Método AEON, Editora, Consultoria, Mentorias, Plataforma e Serviços especializados: as frentes que acompanham a sua mensagem da ideia ao legado.",
   alternates: { canonical: "/ecossistema" },
 };
 
-const IMAGES = ["/images/marca/pages.webp", "/images/marca/journal.webp", "/images/marca/writer.webp", "/images/marca/bookblue.webp", "/images/marca/bookhands.webp", "/images/marca/waves.webp"];
-
-export default function Ecossistema() {
+export default async function Ecossistema() {
+  const [s, fronts] = await Promise.all([getSettings(), getFronts()]);
   return (
     <>
-      <PageHero label="Ecossistema" title="Muito além da publicação.">
+      <PageHero
+        label="Ecossistema"
+        title={
+          <>
+            Cada frente serve a mensagem em um <em>momento</em> diferente.
+          </>
+        }
+      >
         <p>
-          Seis frentes que se conectam para acompanhar a mensagem em toda a sua extensão: da primeira ideia ao livro, e do livro ao
-          que ele pode se tornar.
+          A AEON não é um serviço isolado. É um conjunto de caminhos que se conectam pelo Método AEON, para que a sua mensagem
+          seja acompanhada da primeira ideia até o que ela pode se tornar depois do livro.
         </p>
       </PageHero>
 
-      <div>
-        {ECOSYSTEM.map((item, i) => (
-          <section key={item.key} id={item.key} className={`scroll-mt-24 ${i % 2 ? "bg-cream" : ""}`}>
-            <div className="wrap grid gap-10 py-20 md:py-28 lg:grid-cols-12 lg:items-center">
-              <div className={`reveal relative aspect-[4/5] w-2/3 overflow-hidden md:w-1/2 lg:col-span-4 lg:w-full ${i % 2 ? "lg:order-2 lg:col-start-9" : ""}`}>
-                <Image src={IMAGES[i]} alt="" fill sizes="(min-width:1024px) 30vw, 60vw" className="object-cover" />
-              </div>
-              <div className={`reveal lg:col-span-7 ${i % 2 ? "lg:col-start-1 lg:row-start-1" : "lg:col-start-6"}`}>
-                <SectionLabel n={`0${i + 1}`}>Frente</SectionLabel>
-                <h2 className="display h-section mt-7">{item.name}</h2>
-                <p className="lead mt-6">{item.text}</p>
-                <p className="mt-5 max-w-xl text-muted">{item.detail}</p>
-                <Link
-                  href={"href" in item ? item.href : "/publique"}
-                  className="link-line mt-8 inline-block text-sm tracking-[0.12em] text-ink uppercase"
-                >
-                  {"href" in item ? "Conheça a coautoria" : "Conversar sobre o meu projeto"}
-                </Link>
-              </div>
-            </div>
-          </section>
-        ))}
-      </div>
-
-      <section className="bg-ink text-cream">
-        <div className="wrap py-24 md:py-32">
-          <SectionLabel light>Como trabalhamos</SectionLabel>
-          <h2 className="display h-section mt-8 text-cream">Da mensagem ao legado.</h2>
-          <ol className="mt-14 grid gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-            {JOURNEY.map((s) => (
-              <li key={s.n} className="reveal border-t border-cream/20 pt-6">
-                <span className="display text-[2.6rem] text-pale italic">{s.n}</span>
-                <h3 className="display mt-4 text-[1.5rem] text-cream">{s.title}</h3>
-                <p className="mt-3 text-cream/70">{s.text}</p>
+      <section className="paper">
+        <div className="wrap py-16 md:py-24">
+          <ol className="border-t border-ink/15">
+            {fronts.map((f, i) => (
+              <li key={f.key} id={f.key} className="reveal grid scroll-mt-24 gap-8 border-b border-ink/15 py-14 md:py-20 lg:grid-cols-12">
+                <div className="lg:col-span-5">
+                  <p className="text-xs tracking-[0.2em] text-blue">
+                    {String(i + 1).padStart(2, "0")} · {f.short}
+                  </p>
+                  <h2 className="display mt-4 text-[2.2rem] leading-tight md:text-[2.8rem]">{f.name}</h2>
+                  <p className="accent mt-3 text-[1.35rem] text-blue">{f.promise}</p>
+                  {f.status === "em_breve" && (
+                    <p className="eyebrow mt-6 inline-block border border-brown/40 px-3 py-1.5 text-brown">Em desenvolvimento</p>
+                  )}
+                </div>
+                <div className="lg:col-span-6 lg:col-start-7">
+                  <p className="text-lg text-muted">{f.text}</p>
+                  {f.items && (
+                    <div className="mt-8">
+                      {f.items.title && <p className="eyebrow text-ink">{f.items.title}</p>}
+                      <ul className="mt-4 grid gap-x-8 gap-y-2 sm:grid-cols-2">
+                        {f.items.list.map((it) => (
+                          <li key={it} className="flex gap-3 text-muted">
+                            <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sand" />
+                            {it}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  <div className="mt-10">
+                    {f.key === "metodo" ? (
+                      <Link href="/metodo" className="btn btn-ghost">
+                        {f.cta}
+                      </Link>
+                    ) : (
+                      <WhatsAppLink number={s.whatsapp} message={f.whatsapp} origin={`ecossistema_${f.key}`} className="btn btn-ghost">
+                        {f.cta}
+                      </WhatsAppLink>
+                    )}
+                  </div>
+                </div>
               </li>
             ))}
           </ol>
-          <p className="mt-14 max-w-2xl text-sm text-cream/60">
-            As etapas incluídas em cada projeto, os entregáveis e os prazos são definidos na proposta de trabalho.
-          </p>
         </div>
       </section>
 
-      <FinalCta />
+      <FinalCta
+        title="Não sabe por onde entrar?"
+        text="Responda uma pergunta simples e veja o caminho sugerido para o momento da sua mensagem."
+        cta="Em qual estação estou?"
+        href="/metodo#estacao"
+      />
     </>
   );
 }

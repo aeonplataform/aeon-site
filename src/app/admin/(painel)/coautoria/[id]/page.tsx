@@ -18,10 +18,16 @@ export default async function CoautoriaForm({ params }: { params: Promise<{ id: 
     <div className="max-w-3xl">
       <Link href="/admin/coautoria" className="text-sm text-muted underline">← Coautoria</Link>
       <h1 className="display mt-4 text-[2.6rem]">{isNew ? "Novo projeto" : p.book_title || `Projeto ${p.slug}`}</h1>
-      {pageUrl && (
+      {!isNew && (
         <p className="mt-3 text-sm text-muted">
-          Link para campanhas: <a href={`/coautoria/${p.slug}`} target="_blank" className="break-all text-blue underline">{pageUrl}</a>
-          {p.is_current && <> · também em <a href="/coautoria" target="_blank" className="text-blue underline">{SITE_URL}/coautoria</a></>}
+          {p.published ? (
+            <>
+              Página pública: <a href={`/coautoria/${p.slug}`} target="_blank" className="break-all text-blue underline">{pageUrl}</a>
+            </>
+          ) : (
+            <>Esta página está oculta do público. Só a equipe logada consegue ver a prévia.</>
+          )}{" "}
+          · <a href={`/admin/previa/coautoria/${id}`} target="_blank" className="text-blue underline">Ver prévia</a>
         </p>
       )}
 

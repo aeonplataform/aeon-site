@@ -14,7 +14,7 @@ const bodoni = Bodoni_Moda({
 
 const inter = Inter_Tight({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-inter",
   display: "swap",
 });
@@ -41,7 +41,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#fcf9f7",
+  themeColor: "#5989aa",
   width: "device-width",
   initialScale: 1,
 };

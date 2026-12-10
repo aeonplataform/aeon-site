@@ -18,12 +18,12 @@ export function Footer({ settings }: { settings: Settings }) {
         <nav aria-label="Rodapé" className="grid grid-cols-2 gap-10 text-sm md:col-span-4">
           <ul className="space-y-3">
             <li><Link className="hover:text-cream" href="/sobre">Sobre a AEON</Link></li>
+            <li><Link className="hover:text-cream" href="/metodo">Método AEON</Link></li>
             <li><Link className="hover:text-cream" href="/ecossistema">Ecossistema</Link></li>
-            <li><Link className="hover:text-cream" href="/livros">Nossos livros</Link></li>
           </ul>
           <ul className="space-y-3">
-            <li><Link className="hover:text-cream" href="/publique">Publique conosco</Link></li>
-            <li><Link className="hover:text-cream" href="/coautoria">Coautoria</Link></li>
+            <li><Link className="hover:text-cream" href="/livros">Obras</Link></li>
+            <li><Link className="hover:text-cream" href="/publique">Comece seu projeto</Link></li>
             <li><Link className="hover:text-cream" href="/contato">Contato</Link></li>
           </ul>
         </nav>

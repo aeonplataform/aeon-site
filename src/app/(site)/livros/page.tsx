@@ -6,8 +6,8 @@ import type { Book } from "@/lib/types";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Nossos livros",
-  description: "Conheça as obras desenvolvidas e publicadas pela AEON: livros, devocionais e mensagens que ganharam forma.",
+  title: "Obras",
+  description: "Obras desenvolvidas com a AEON: mensagens que ganharam forma e seguem alcançando pessoas.",
   alternates: { canonical: "/livros" },
 };
 
@@ -21,8 +21,8 @@ export default async function Livros() {
   const main = books.filter((b) => b.status === "publicado" || b.status === null);
   return (
     <>
-      <PageHero label="Catálogo" title="Mensagens que ganharam forma.">
-        <p>Uma curadoria das obras que nasceram na AEON. Cada capa guarda uma voz, uma história e um propósito.</p>
+      <PageHero label="Obras" title={<>Mensagens que ganharam <em>forma.</em></>}>
+        <p>Cada capa guarda uma voz, uma história e algo que Deus confiou a alguém. Estas são algumas das obras que nasceram no ecossistema AEON.</p>
       </PageHero>
 
       {main.length > 0 ? (
@@ -37,7 +37,7 @@ export default async function Livros() {
         </section>
       ) : (
         <section className="wrap py-24">
-          <p className="text-muted">O catálogo está sendo atualizado.</p>
+          <p className="text-muted">As obras estão sendo atualizadas.</p>
         </section>
       )}
 
@@ -60,7 +60,11 @@ export default async function Livros() {
         );
       })}
 
-      <FinalCta title="A próxima capa pode ser a sua." />
+      <FinalCta
+        title="A próxima mensagem a ganhar forma pode ser a sua."
+        text="Você não precisa chegar com um livro pronto. Chegue com o que você carrega."
+        cta="Quero desenvolver meu livro"
+      />
     </>
   );
 }

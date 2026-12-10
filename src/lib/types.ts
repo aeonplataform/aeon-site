@@ -1,3 +1,5 @@
+import type { FrontKey, FrontStatus } from "./content";
+
 export type Settings = {
   whatsapp: string;
   instagram: string;
@@ -18,6 +20,7 @@ export type Settings = {
   wa_msg_publicacao: string;
   wa_msg_coautoria: string;
   faq: { q: string; a: string }[];
+  fronts: Partial<Record<FrontKey, FrontStatus>>;
 };
 
 export type BookStatus = "publicado" | "lancamento" | "desenvolvimento";
@@ -110,6 +113,7 @@ export type LeadStatus = keyof typeof LEAD_STATUS;
 
 export const LEAD_KIND = {
   publicacao: "Publicação",
+  mapeamento: "Mapeamento",
   coautoria: "Coautoria",
   contato: "Contato",
 } as const;

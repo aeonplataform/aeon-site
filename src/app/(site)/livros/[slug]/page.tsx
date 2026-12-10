@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { TrackedLink } from "@/components/site/TrackedLink";
 import { BookCard, BookCover, FinalCta, SectionLabel, authorsOf } from "@/components/site/ui";
 import { WhatsAppLink } from "@/components/site/WhatsAppLink";
 import { getBook, getBooks, getSettings } from "@/lib/data";
@@ -48,8 +47,6 @@ export default async function LivroPage({ params }: { params: Promise<{ slug: st
     url: `${SITE_URL}/livros/${book.slug}`,
   };
 
-  const waMessage = `Olá! Vi o livro "${book.title}" no site da AEON e gostaria de mais informações.`;
-
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -61,7 +58,7 @@ export default async function LivroPage({ params }: { params: Promise<{ slug: st
           <div className="rise rise-delay lg:col-span-6 lg:col-start-7 lg:self-center">
             <nav aria-label="Trilha" className="text-xs tracking-[0.18em] text-muted uppercase">
               <Link href="/livros" className="hover:text-ink">
-                Livros
+                Obras
               </Link>
               {book.category && <span> · {book.category}</span>}
             </nav>
@@ -77,24 +74,13 @@ export default async function LivroPage({ params }: { params: Promise<{ slug: st
               </div>
             )}
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              {book.purchase_url && (
-                <TrackedLink
-                  href={book.purchase_url}
-                  external
-                  event="book_interest"
-                  params={{ book: book.slug, action: "compra" }}
-                  className="btn btn-primary"
-                >
-                  Comprar o livro
-                </TrackedLink>
-              )}
               <WhatsAppLink
                 number={settings.whatsapp}
-                message={waMessage}
+                message={settings.wa_msg_publicacao}
                 origin={`livro_${book.slug}`}
-                className={book.purchase_url ? "btn btn-ghost" : "btn btn-primary"}
+                className="btn btn-primary"
               >
-                Tenho interesse nesta obra
+                Quero desenvolver meu livro
               </WhatsAppLink>
             </div>
           </div>
@@ -152,7 +138,11 @@ export default async function LivroPage({ params }: { params: Promise<{ slug: st
         </section>
       )}
 
-      <FinalCta title="A próxima obra pode ser a sua." />
+      <FinalCta
+        title="Toda obra começou como algo que alguém carregava."
+        text="Se existe uma mensagem em você pedindo forma, a primeira conversa é para escutar."
+        cta="Quero dar forma à minha mensagem"
+      />
     </>
   );
 }

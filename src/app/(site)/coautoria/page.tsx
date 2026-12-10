@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { CoauthorshipLanding } from "@/components/site/CoauthorshipLanding";
-import { FinalCta, PageHero } from "@/components/site/ui";
+import { notFound } from "next/navigation";
 import { getCurrentCoauthorship, getSettings } from "@/lib/data";
 
 export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const p = await getCurrentCoauthorship();
+  if (!p) return { robots: { index: false } };
   const title = p?.book_title ? `Coautoria: ${p.book_title}` : "Livro de coautoria para mulheres";
   const description =
     p?.hero_subtitle ||
@@ -21,15 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Coautoria() {
   const [project, settings] = await Promise.all([getCurrentCoauthorship(), getSettings()]);
-  if (!project) {
-    return (
-      <>
-        <PageHero label="Coautoria" title="Uma nova obra. Muitas vozes. Um legado em comum.">
-          <p>Em breve, novos projetos de coautoria. Fale conosco para ser avisada quando as inscrições abrirem.</p>
-        </PageHero>
-        <FinalCta title="Quer ser avisada da próxima coautoria?" cta="Falar com a AEON" href="/contato" />
-      </>
-    );
-  }
+  // Enquanto nenhum projeto estiver publicado no painel, a página não existe para o público.
+  if (!project) notFound();
   return <CoauthorshipLanding project={project} settings={settings} />;
 }
