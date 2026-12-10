@@ -9,7 +9,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Ecossistema AEON",
   description:
-    "Método AEON, Editora, Consultoria, Mentorias, Plataforma e Serviços especializados: as frentes que acompanham a sua mensagem da ideia ao legado.",
+    "Método AEON, Editora, Consultoria e Serviços especializados: as frentes que acompanham a sua mensagem da ideia ao legado.",
   alternates: { canonical: "/ecossistema" },
 };
 
