@@ -23,7 +23,7 @@
     var o = origin(), session;
     try { if (localStorage.getItem("aeon_consentimento") === "todos") session = sessionStorage.getItem("aeon_sessao") || undefined; } catch (e) {}
     var body = JSON.stringify({ name: name, section: "diagnostico", path: location.pathname, session: session,
-      origin: { utm_source: o.utm_source, utm_medium: o.utm_medium, utm_campaign: o.utm_campaign, referrer: o.referrer },
+      origin: { utm_source: o.utm_source, utm_medium: o.utm_medium, utm_campaign: o.utm_campaign, utm_content: o.utm_content, referrer: o.referrer },
       ref_table: ref ? "editorial_diagnostics" : undefined, ref_id: ref ? ref.id : undefined });
     try { if (!navigator.sendBeacon || !navigator.sendBeacon("/api/evento", new Blob([body], { type: "application/json" }))) fetch("/api/evento", { method: "POST", body: body, headers: { "Content-Type": "application/json" }, keepalive: true }); } catch (e) {}
   }

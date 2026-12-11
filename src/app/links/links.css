@@ -1,0 +1,124 @@
+/* Página de links da bio: entrada suave, onda em movimento, esteira de fotos e microinterações. */
+
+.bio-root {
+  background: var(--color-paper);
+}
+
+/* céu que desce até o papel (céu = inspiração) */
+.bio-sky {
+  background:
+    radial-gradient(120% 80% at 85% -10%, rgba(89, 137, 170, 0.32), transparent 62%),
+    radial-gradient(90% 60% at 0% 0%, rgba(142, 170, 196, 0.28), transparent 70%),
+    linear-gradient(180deg, rgba(223, 232, 239, 0.75), rgba(255, 246, 246, 0));
+}
+
+@keyframes bio-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+.bio-in {
+  animation: bio-in 0.9s var(--ease-editorial) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 60ms);
+}
+
+.bio-waves {
+  overflow: visible;
+}
+.bio-waves path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  animation: bio-wave 14s ease-in-out infinite alternate;
+}
+.bio-waves path:nth-child(2) {
+  animation-duration: 18s;
+  opacity: 0.7;
+}
+.bio-waves path:nth-child(3) {
+  animation-duration: 22s;
+  opacity: 0.45;
+}
+@keyframes bio-wave {
+  to {
+    transform: translateX(-26px) translateY(4px);
+  }
+}
+
+/* toque: leve afundamento, sem atraso no celular */
+.bio-press {
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.35s var(--ease-editorial);
+}
+.bio-press:active {
+  transform: scale(0.985);
+}
+.bio-press:focus-visible {
+  outline: 2px solid var(--color-sky);
+  outline-offset: 4px;
+  border-radius: 18px;
+}
+
+/* brilho que atravessa o botão do WhatsApp de tempos em tempos */
+.bio-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 246, 246, 0.16) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: bio-sheen 6.5s ease-in-out 1.6s infinite;
+}
+@keyframes bio-sheen {
+  0%,
+  70% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+/* esteira de fotos */
+.bio-track {
+  animation: bio-marquee 60s linear infinite;
+}
+.bio-marquee:hover .bio-track,
+.bio-marquee:focus-within .bio-track {
+  animation-play-state: paused;
+}
+@keyframes bio-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.bio-marquee {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bio-in,
+  .bio-waves path,
+  .bio-sheen {
+    animation: none;
+  }
+  .bio-sheen {
+    display: none;
+  }
+  .bio-track {
+    animation: none;
+  }
+  .bio-marquee {
+    overflow-x: auto;
+  }
+  .bio-press {
+    transition: none;
+  }
+}

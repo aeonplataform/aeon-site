@@ -53,3 +53,11 @@ Depoimentos escritos, vídeos (link do YouTube, Vimeo ou arquivo), fotos, bastid
 - Perguntas frequentes.
 - SEO: título, descrição e imagem de compartilhamento.
 - IDs do Google Analytics 4 e do Meta Pixel. Eles só carregam para quem aceitar os cookies.
+
+## Página de links da bio (/links)
+
+- Endereço para a bio do Instagram: `aeonplataform.com.br/links`. Quem chega pelo app do Instagram é identificado como origem Instagram sem precisar de UTM. Para anúncios, use `?utm_source=instagram&utm_medium=paid&utm_campaign=<nome>`.
+- Administração: AEON OS, menu Links da Bio (tabelas `site_bio_links` e `site_bio_page`). Mudanças aparecem em até 1 minuto. Campanhas entram e saem sozinhas pelas datas.
+- Tipos: WhatsApp (abre a conversa direto, sem formulário), Destaque com foto (card grande) e Caminho (lista numerada).
+- Medição: `page_view` e `link_click` (com o identificador do link) em `site_events`. Os destinos internos recebem `utm_medium=bio` e `utm_content=<link>`, então diagnósticos, projetos e contatos que nascem dali chegam ao CRM com essa origem. Nenhum dado pessoal vai para os eventos.
+- A prévia do painel usa `/links/previa`, que só pode ser aberta dentro do AEON OS e não registra visitas.

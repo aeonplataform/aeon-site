@@ -29,6 +29,7 @@ export const EVENTS = [
   "project_form_start",
   "project_form_submit",
   "lead_created",
+  "link_click",
 ] as const;
 export type EventName = (typeof EVENTS)[number];
 
@@ -104,7 +105,7 @@ function send(name: EventName, section: string, ref?: { table: string; id: strin
     section,
     path: location.pathname,
     session: sessionId(),
-    origin: { utm_source: o.utm_source, utm_medium: o.utm_medium, utm_campaign: o.utm_campaign, referrer: o.referrer },
+    origin: { utm_source: o.utm_source, utm_medium: o.utm_medium, utm_campaign: o.utm_campaign, utm_content: o.utm_content, referrer: o.referrer },
     ref_table: ref?.table,
     ref_id: ref?.id,
   });
