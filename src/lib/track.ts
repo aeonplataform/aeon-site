@@ -86,9 +86,15 @@ function sessionId() {
 }
 
 const recent = new Map<string, number>();
+const ONCE_PER_PAGE: EventName[] = ["project_form_start", "diagnostic_start"];
+const done = new Set<string>();
 
 function send(name: EventName, section: string, ref?: { table: string; id: string }) {
   const key = `${name}|${section}|${location.pathname}`;
+  if (ONCE_PER_PAGE.includes(name)) {
+    if (done.has(key)) return false;
+    done.add(key);
+  }
   const now = Date.now();
   if (now - (recent.get(key) || 0) < 1500) return false; // evita duplicar clique ou montagem dupla
   recent.set(key, now);
@@ -165,6 +171,7 @@ export function captureOrigin() {
 }
 
 export function readOrigin(): Origin {
+  captureOrigin(); // garante que uma UTM nova na URL atual já valha para este envio
   try {
     return JSON.parse(sessionStorage.getItem(STORAGE) || "{}");
   } catch {
