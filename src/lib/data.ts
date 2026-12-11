@@ -5,7 +5,7 @@ import { DEFAULT_SETTINGS, FALLBACK_BOOKS } from "./defaults";
 import type { Book, Coauthorship, Settings, Testimonial } from "./types";
 
 const BOOK_SELECT =
-  "id,slug,title,subtitle,category,synopsis,cover_url,gallery,story,process,design_notes,interior,backstage,launch,videos,purchase_url,status,featured,published,release_date,sort,site_book_authors(site_authors(id,name,slug,bio,photo_url))";
+  "id,slug,title,subtitle,category,synopsis,cover_url,portrait_url,portrait_alt,gallery,story,process,design_notes,interior,backstage,launch,videos,purchase_url,status,featured,published,release_date,sort,site_book_authors(site_authors(id,name,slug,bio,photo_url))";
 
 type BookRow = Omit<Book, "authors"> & {
   site_book_authors: { site_authors: Book["authors"][number] | null }[];

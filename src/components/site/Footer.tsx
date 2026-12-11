@@ -28,7 +28,7 @@ export function Footer({ settings }: { settings: Settings }) {
           </ul>
         </nav>
         <div className="space-y-3 text-sm md:col-span-3">
-          <p className="eyebrow text-pale">Atendimento</p>
+          <p className="eyebrow text-sand">Atendimento</p>
           <WhatsAppLink
             number={settings.whatsapp}
             message={settings.wa_msg_home}
@@ -55,7 +55,7 @@ export function Footer({ settings }: { settings: Settings }) {
         </div>
       </div>
       <div className="border-t border-cream/10">
-        <div className="wrap flex flex-col gap-3 py-6 text-xs text-cream/55 md:flex-row md:items-center md:justify-between">
+        <div className="wrap flex flex-col gap-3 py-6 text-xs text-cream/75 md:flex-row md:items-center md:justify-between">
           <p>
             © {year} {settings.legal_name || "AEON"}
             {settings.cnpj ? ` · CNPJ ${settings.cnpj}` : ""}

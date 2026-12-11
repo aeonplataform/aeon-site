@@ -134,74 +134,85 @@ export default async function Sobre() {
         </div>
       </section>
 
-      {/* Fundadores */}
-      <section className="paper">
+      {/* Fundadores: composição editorial, como uma matéria de revista */}
+      <section className="paper overflow-hidden">
         <div className="wrap py-24 md:py-36">
-          <div className="reveal max-w-3xl">
-            <p className="eyebrow">Fundadores</p>
-            <h2 className="display h-section mt-6">
-              Quem caminha com a sua <em>mensagem.</em>
-            </h2>
-          </div>
-          <div className="mt-16 grid gap-14 lg:grid-cols-12 lg:items-start">
-            <div className="reveal lg:col-span-5">
-              <div className="relative aspect-[4/5] overflow-hidden bg-mist">
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
+            <figure className="reveal relative lg:col-span-7">
+              <div className="relative aspect-[7/8] overflow-hidden bg-mist lg:-ml-[max(0px,calc((100vw_-_1240px)/2))]">
                 <Image
-                  src={s.founder_photo_url || "/images/larissa-juliana.webp"}
-                  alt={`${s.founder_name}, fundadora da AEON`}
+                  src={s.founders_photo_url || s.founder_photo_url || "/images/larissa-juliana.webp"}
+                  alt={s.cofounder_name ? `${s.founder_name} e ${s.cofounder_name}, fundadores da AEON` : `${s.founder_name}, fundadora da AEON`}
                   fill
-                  sizes="(min-width:1024px) 40vw, 100vw"
+                  sizes="(min-width:1024px) 55vw, 100vw"
                   className="object-cover"
+                  priority
                 />
               </div>
+              <figcaption className="mt-4 flex items-center gap-3 text-sm text-muted">
+                <span aria-hidden className="h-px w-8 bg-ink/30" />
+                {s.cofounder_name ? `${s.founder_name} e ${s.cofounder_name}, fundadores da AEON` : `${s.founder_name}, fundadora da AEON`}
+              </figcaption>
+            </figure>
+            <div className="reveal flex flex-col justify-center lg:col-span-5 lg:pl-6">
+              <p className="eyebrow">Fundadores</p>
+              <h2 className="display h-section mt-6">
+                Quem caminha com a sua <em>mensagem.</em>
+              </h2>
+              <blockquote className="mt-10">
+                <p className="accent text-[1.6rem] leading-snug text-ink md:text-[1.95rem]">“{FOUNDER_QUOTES[0]}”</p>
+                <footer className="mt-4 text-[0.75rem] font-semibold tracking-[0.18em] text-muted uppercase">{s.founder_name}</footer>
+              </blockquote>
+              <p className="mt-10 max-w-md text-muted">
+                A AEON nasceu da convicção de que uma mensagem confiada por Deus merece ser cuidada com profundidade, estrutura e
+                excelência.
+              </p>
             </div>
-            <div className="reveal lg:col-span-6 lg:col-start-7">
-              <h3 className="display text-[2.4rem] leading-none md:text-[3.2rem]">{s.founder_name}</h3>
+          </div>
+
+          <div className="mt-20 grid gap-14 border-t border-ink/15 pt-14 md:mt-28 md:grid-cols-2 md:gap-16">
+            <article className="reveal">
+              <p className="text-[0.72rem] tracking-[0.2em] text-muted">01</p>
+              <h3 className="display mt-3 text-[2.2rem] leading-none md:text-[2.7rem]">{s.founder_name}</h3>
               <p className="eyebrow mt-4 text-muted">
                 {s.cofounder_name ? "Cofundadora da AEON" : "Fundadora da AEON"} · Autora · Fundadora do movimento Amigas na Sala
               </p>
-              <blockquote className="accent mt-10 border-l-2 border-sand pl-6 text-[1.7rem] leading-snug text-ink md:text-[2rem]">
-                “{FOUNDER_QUOTES[0]}”
-              </blockquote>
-              <div className="prose-aeon mt-10 text-muted">
+              <div className="prose-aeon mt-8 text-muted">
                 {s.founder_bio.split(/\n{2,}/).map((p, i) => (
                   <p key={i}>{p}</p>
                 ))}
               </div>
-            </div>
-          </div>
-
-          {s.founder_video_url && (
-            <div className="reveal mx-auto mt-24 max-w-md">
-              <p className="eyebrow text-center">Uma palavra de {s.founder_name.split(" ")[0]}</p>
-              <div className="mt-6">
-                <Reels items={[{ id: "institucional", url: s.founder_video_url, title: `${s.founder_name} apresenta a AEON` }]} />
-              </div>
-            </div>
-          )}
-
-          {s.cofounder_name && (
-            <div className="reveal mt-24 grid gap-10 border-t border-ink/15 pt-14 md:grid-cols-12 md:items-center">
-              {s.cofounder_photo_url && (
-                <div className="relative aspect-[4/5] w-56 overflow-hidden md:col-span-3 md:w-full">
-                  <Image src={s.cofounder_photo_url} alt={`${s.cofounder_name}, cofundador da AEON`} fill sizes="(min-width:768px) 25vw, 220px" className="object-cover" />
-                </div>
-              )}
-              <div className={s.cofounder_photo_url ? "md:col-span-8 md:col-start-5" : "md:col-span-8"}>
-                <h3 className="display text-[2.2rem] leading-none md:text-[2.8rem]">{s.cofounder_name}</h3>
-                <p className="eyebrow mt-4 text-muted">Cofundador da AEON</p>
-                {!s.cofounder_bio && (
-                  <p className="mt-6 max-w-xl text-muted">
-                    Fundou a AEON ao lado de {s.founder_name.split(" ")[0]} e assina com ela a carta que abre esta casa.
-                  </p>
+            </article>
+            {s.cofounder_name && (
+              <article className="reveal">
+                <p className="text-[0.72rem] tracking-[0.2em] text-muted">02</p>
+                {s.cofounder_photo_url && (
+                  <div className="relative mt-4 aspect-[4/5] w-40 overflow-hidden">
+                    <Image src={s.cofounder_photo_url} alt={`${s.cofounder_name}, cofundador da AEON`} fill sizes="160px" className="object-cover" />
+                  </div>
                 )}
-                {s.cofounder_bio && (
-                  <div className="prose-aeon mt-6 text-muted">
+                <h3 className="display mt-3 text-[2.2rem] leading-none md:text-[2.7rem]">{s.cofounder_name}</h3>
+                <p className="eyebrow mt-4 text-muted">Cofundador da AEON</p>
+                {s.cofounder_bio ? (
+                  <div className="prose-aeon mt-8 text-muted">
                     {s.cofounder_bio.split(/\n{2,}/).map((p, i) => (
                       <p key={i}>{p}</p>
                     ))}
                   </div>
+                ) : (
+                  <p className="mt-8 max-w-md text-muted">
+                    Fundou a AEON ao lado de {s.founder_name.split(" ")[0]} e assina com ela a carta que abre esta casa.
+                  </p>
                 )}
+              </article>
+            )}
+          </div>
+
+          {s.founder_video_url && (
+            <div className="reveal mx-auto mt-24 max-w-md">
+              <p className="eyebrow text-center">Uma palavra dos fundadores</p>
+              <div className="mt-6">
+                <Reels items={[{ id: "institucional", url: s.founder_video_url, title: "Os fundadores apresentam a AEON" }]} />
               </div>
             </div>
           )}

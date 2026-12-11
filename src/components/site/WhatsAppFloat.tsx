@@ -1,17 +1,51 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { WhatsAppLink } from "./WhatsAppLink";
 
 type Props = { number: string; messages: { home: string; publicacao: string; coautoria: string } };
 
+/**
+ * Botão flutuante discreto. Só aparece depois da primeira dobra e se recolhe
+ * quando a tela já mostra outro convite para o WhatsApp (marcado com data-wa-zone),
+ * para nunca cobrir textos, imagens ou botões.
+ */
 export function WhatsAppFloat({ number, messages }: Props) {
   const pathname = usePathname() || "/";
+  const [visible, setVisible] = useState(false);
   const [message, origin] = pathname.startsWith("/coautoria")
     ? [messages.coautoria, "flutuante_coautoria"]
     : pathname.startsWith("/publique")
       ? [messages.publicacao, "flutuante_publique"]
       : [messages.home, "flutuante"];
+
+  useEffect(() => {
+    const zones = new Set<Element>();
+    let past = false;
+    const update = () => setVisible(past && zones.size === 0);
+    const onScroll = () => {
+      const next = window.scrollY > window.innerHeight * 0.75;
+      if (next !== past) {
+        past = next;
+        update();
+      }
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => (e.isIntersecting ? zones.add(e.target) : zones.delete(e.target)));
+        update();
+      },
+      { rootMargin: "0px 0px -6% 0px" },
+    );
+    document.querySelectorAll("[data-wa-zone], footer").forEach((el) => io.observe(el));
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      io.disconnect();
+    };
+  }, [pathname]);
 
   return (
     <WhatsAppLink
@@ -19,10 +53,15 @@ export function WhatsAppFloat({ number, messages }: Props) {
       message={message}
       origin={origin}
       ariaLabel="Conversar com a AEON pelo WhatsApp"
-      className="group fixed right-4 bottom-4 z-40 flex h-13 items-center gap-3 rounded-full border border-ink/10 bg-cream/95 pr-5 pl-3.5 text-ink shadow-[0_10px_30px_-12px_rgba(23,60,86,0.45)] backdrop-blur transition-colors duration-300 hover:bg-ink hover:text-cream md:right-7 md:bottom-7"
+      hidden={!visible}
+      className={`group fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex h-12 w-12 items-center justify-center rounded-full bg-ink text-cream shadow-[0_14px_34px_-14px_rgba(23,60,86,0.65)] ring-1 ring-cream/25 transition-[opacity,transform,background-color] duration-500 hover:bg-deep md:right-6 md:bottom-6 md:h-13 md:w-13 ${
+        visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
+      }`}
     >
       <WhatsAppIcon className="h-5 w-5" />
-      <span className="text-[0.72rem] font-semibold tracking-[0.14em] uppercase">Conversar</span>
+      <span className="pointer-events-none absolute right-full mr-3 hidden rounded-full bg-ink px-3 py-1.5 text-[0.68rem] font-semibold tracking-[0.14em] whitespace-nowrap uppercase opacity-0 transition-opacity duration-300 group-hover:opacity-100 md:block">
+        Conversar
+      </span>
     </WhatsAppLink>
   );
 }

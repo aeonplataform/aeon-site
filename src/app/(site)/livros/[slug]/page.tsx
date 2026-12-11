@@ -150,6 +150,31 @@ export default async function LivroPage({ params }: { params: Promise<{ slug: st
         </div>
       </section>
 
+      {book.portrait_url && (
+        <section className="bg-sand-light">
+          <div className="wrap grid gap-10 py-20 md:py-28 lg:grid-cols-12 lg:items-center lg:gap-16">
+            <figure className="reveal lg:col-span-6">
+              <div className="relative aspect-[4/5] overflow-hidden bg-mist">
+                <Image
+                  src={book.portrait_url}
+                  alt={book.portrait_alt || `${authorsOf(book)} com o livro ${book.title}`}
+                  fill
+                  sizes="(min-width:1024px) 50vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+            </figure>
+            <div className="reveal lg:col-span-5 lg:col-start-8">
+              <p className="eyebrow">A autora</p>
+              <p className="display mt-6 text-[2.4rem] leading-none md:text-[3.2rem]">{authorsOf(book)}</p>
+              <p className="serif mt-8 text-[1.4rem] leading-snug text-ink md:text-[1.6rem]">
+                Antes de existir esta obra, existia alguém carregando esta mensagem.
+              </p>
+            </div>
+          </div>
+        </section>
+      )}
+
       <TextBlock label="A história por trás" title="De onde nasceu esta mensagem" text={book.story} />
       <TextBlock label="Processo editorial" title="Como a obra foi construída" text={book.process} />
       <PhotoBlock label="Por dentro" title="Páginas da obra" images={book.interior} alt={`${book.title}, página interna`} />

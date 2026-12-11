@@ -30,6 +30,13 @@ export default async function Configuracoes() {
             <VideoUpload name="founder_video_url" label="Vídeo institucional da fundadora" defaultValue={s.founder_video_url} folder="institucional" hint="Opcional. Aparece na página Sobre quando preenchido." />
             <F label="Cofundador" name="cofounder_name" defaultValue={s.cofounder_name} hint="Aparece na página Sobre e na carta dos fundadores." />
             <F label="Texto sobre o cofundador" name="cofounder_bio" defaultValue={s.cofounder_bio} textarea rows={4} hint="Opcional. Só aparece quando preenchido." />
+            <ImageUpload
+              name="founders_photo_url"
+              label="Foto dos fundadores juntos"
+              defaultValue={s.founders_photo_url}
+              folder="institucional"
+              hint="Hoje usa a fotografia original do brandbook. Envie o arquivo em alta resolução quando tiver."
+            />
             <ImageUpload name="cofounder_photo_url" label="Foto do cofundador" defaultValue={s.cofounder_photo_url} folder="institucional" />
             <F label="Texto sobre a fundadora" name="founder_bio" defaultValue={s.founder_bio} textarea rows={7} hint="Separe parágrafos com uma linha em branco. Se ficar vazio, o site usa o texto enviado em dezembro de 2026." />
             <ImageUpload name="founder_photo_url" label="Foto profissional da fundadora" defaultValue={s.founder_photo_url} folder="institucional" />

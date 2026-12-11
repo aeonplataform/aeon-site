@@ -73,7 +73,7 @@ export default async function Metodo() {
 
       <EditorialArchitecture />
 
-      <section id="mapa" className="relative scroll-mt-16 overflow-hidden bg-deep text-cream">
+      <section id="mapa" data-wa-zone className="relative scroll-mt-16 overflow-hidden bg-deep text-cream">
         <Image src="/images/marca/ceu-mar.webp" alt="" fill sizes="100vw" className="object-cover opacity-15" />
         <div className="wrap relative py-24 md:py-32">
           <div className="reveal mx-auto mb-14 max-w-3xl text-center">

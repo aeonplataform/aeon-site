@@ -59,6 +59,14 @@ export default async function LivroForm({ params }: { params: Promise<{ id: stri
           </Section>
           <Section title="Imagens">
             <ImageUpload name="cover_url" label="Capa" defaultValue={b.cover_url} folder="livros" hint="Proporção 4:5 (vertical). JPG, PNG ou WEBP." />
+            <ImageUpload
+              name="portrait_url"
+              label="Foto da autora com a obra"
+              defaultValue={b.portrait_url}
+              folder="autoras"
+              hint="Aparece na galeria “As mulheres por trás das mensagens”. Use apenas fotos reais e autorizadas. Proporção 4:5."
+            />
+            <F label="Descrição da foto da autora (acessibilidade)" name="portrait_alt" defaultValue={b.portrait_alt} placeholder="Ex.: Fulana segurando o livro..." />
             <GalleryUpload name="gallery" label="Fotografias adicionais da obra" defaultValue={b.gallery ?? []} folder="livros" />
           </Section>
           <Section title="Página da obra" description="Cada bloco só aparece no site quando estiver preenchido. Use apenas informações reais e autorizadas.">

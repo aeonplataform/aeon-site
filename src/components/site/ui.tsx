@@ -6,7 +6,7 @@ import { WhatsAppLink } from "./WhatsAppLink";
 
 export function SectionLabel({ n, children, light = false }: { n?: string; children: React.ReactNode; light?: boolean }) {
   return (
-    <p className={`eyebrow flex items-center gap-4 ${light ? "text-pale" : ""}`}>
+    <p className={`eyebrow flex items-center gap-4 ${light ? "text-sand" : ""}`}>
       {n && <span className={light ? "text-cream/60" : "text-ink/50"}>{n}</span>}
       <span aria-hidden className={`h-px w-10 ${light ? "bg-pale/50" : "bg-blue/40"}`} />
       {children}
@@ -152,7 +152,7 @@ export function ClosingPaths({
   text?: string;
 }) {
   return (
-    <section className="relative overflow-hidden bg-deep text-cream">
+    <section data-wa-zone className="relative overflow-hidden bg-deep text-cream">
       <Image src="/images/marca/ondas-recorte.webp" alt="" fill sizes="100vw" className="object-cover opacity-25 mix-blend-luminosity" />
       <div className="wrap relative py-24 md:py-36">
         <div className="reveal max-w-3xl">

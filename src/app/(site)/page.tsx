@@ -1,13 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
+import { AuthorGallery } from "@/components/site/AuthorGallery";
 import { EcosystemOrbit } from "@/components/site/EcosystemOrbit";
 import { FoundersLetter } from "@/components/site/FoundersLetter";
 import { MessageMap } from "@/components/site/MessageMap";
 import { Testimonials } from "@/components/site/Testimonials";
 import { Transformation } from "@/components/site/Transformation";
-import { ClosingPaths, FaqList, authorsOf } from "@/components/site/ui";
+import { ClosingPaths, FaqList } from "@/components/site/ui";
 import { WhatsAppLink } from "@/components/site/WhatsAppLink";
-import { FAQ, FRAGMENTS, METHOD, TAGLINE } from "@/lib/content";
+import { FAQ, FRAGMENTS, TAGLINE } from "@/lib/content";
 import { getBooks, getFronts, getSettings, getTestimonials } from "@/lib/data";
 
 export const revalidate = 60;
@@ -19,21 +20,6 @@ const QUESTIONS = [
   "Sente que Deus confiou algo a você que precisa alcançar outras pessoas?",
 ];
 
-const HERO_LAYOUT = [
-  { cls: "left-[2%] top-[14%] w-[46%]", r: "-5deg", d: "0s" },
-  { cls: "right-[0%] top-[0%] w-[44%]", r: "4deg", d: "1.2s" },
-  { cls: "left-[30%] bottom-[0%] w-[42%]", r: "-1deg", d: "2.1s" },
-];
-
-/** Céu, mar profundo e terra: cores da paleta com contraste suficiente para o texto. */
-const TILES: [string, boolean][] = [
-  ["#8eaac4", true],
-  ["#3f6f91", false],
-  ["#254b64", false],
-  ["#e1ccb3", true],
-  ["#734221", false],
-];
-
 export default async function Home() {
   const [settings, books, testimonials, fronts] = await Promise.all([
     getSettings(),
@@ -41,105 +27,66 @@ export default async function Home() {
     getTestimonials(),
     getFronts(),
   ]);
-  const ordered = [...books].sort((a, b) => Number(b.featured) - Number(a.featured));
-  const heroBooks = ordered.filter((b) => b.cover_url).slice(0, 3);
+  const gallery = [...books].sort((a, b) => a.sort - b.sort).filter((b) => b.portrait_url);
   const faq = settings.faq.length ? settings.faq : FAQ;
   const frontStatus = Object.fromEntries(fronts.map((f) => [f.key, f.status]));
 
   return (
     <>
-      {/* 1. Primeira dobra */}
-      <section className="sky relative overflow-hidden text-cream">
-        <Image src="/images/marca/nuvens.webp" alt="" fill priority sizes="100vw" className="drift object-cover object-top opacity-80" />
-        <div aria-hidden className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#254b64]/80 to-transparent" />
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-[#254b64]/55 via-[#254b64]/25 to-transparent lg:from-[#254b64]/35 lg:via-transparent" />
-        <div className="wrap relative grid min-h-[100svh] items-center gap-12 pt-28 pb-24 lg:grid-cols-12 lg:gap-6 lg:pt-32">
-          <div className="lg:col-span-7">
-            <p className="rise eyebrow text-cream/85">{TAGLINE}</p>
-            <h1 className="rise rise-delay display mt-6 text-[clamp(2.3rem,5.4vw,4.6rem)] leading-[1] text-cream">
-              Existem mensagens que Deus confiou a você e que ainda precisam <em>ganhar forma.</em>
-            </h1>
-            <p className="rise rise-delay lead mt-8 max-w-xl text-cream/90">
-              Transformamos suas ministrações, conhecimentos, histórias e experiências em livros, projetos autorais e obras que
-              atravessam gerações.
-            </p>
-            <div className="rise rise-delay mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <WhatsAppLink number={settings.whatsapp} message={settings.wa_msg_home} origin="home_hero" className="btn btn-light">
-                Quero desenvolver minha mensagem
-              </WhatsAppLink>
-              <a href="#mapa" className="btn btn-ghost-light">
-                Fazer o Mapa da Sua Mensagem
-              </a>
-            </div>
-            <p className="rise rise-delay mt-5 text-sm text-cream/80">Não precisa ter um manuscrito pronto.</p>
-          </div>
-
-          {heroBooks.length > 0 && (
-            <div className="rise rise-delay relative mx-auto aspect-[5/6] w-full max-w-[520px] lg:col-span-5">
-              {heroBooks.map((b, i) => (
-                <Link
-                  key={b.id}
-                  href={`/livros/${b.slug}`}
-                  className={`float-soft absolute block overflow-hidden shadow-[0_40px_80px_-30px_rgba(10,30,45,0.7)] ${HERO_LAYOUT[i].cls}`}
-                  style={{ "--r": HERO_LAYOUT[i].r, "--d": HERO_LAYOUT[i].d } as React.CSSProperties}
-                >
-                  <span className="relative block aspect-[4/5]">
-                    <Image
-                      src={b.cover_url!}
-                      alt={`${b.title}${b.authors.length ? `, de ${authorsOf(b)}` : ""}`}
-                      fill
-                      priority={i === 0}
-                      sizes="(min-width:1024px) 20vw, 45vw"
-                      className="object-cover"
-                    />
-                  </span>
-                </Link>
-              ))}
-              <p className="absolute -bottom-8 left-0 text-xs tracking-[0.16em] text-cream/80 uppercase">Obras desenvolvidas com a AEON</p>
-            </div>
-          )}
+      {/* 1. Primeira dobra: o céu, onde a mensagem é recebida */}
+      <section data-wa-zone className="hero-sky relative isolate flex min-h-[100svh] items-center overflow-hidden text-cream">
+        <div aria-hidden className="absolute inset-0 -z-10">
+          <div className="hero-light" />
+          <Image src="/images/marca/nuvens-hero.webp" alt="" fill priority unoptimized className="cloud cloud-far object-cover" />
+          <Image src="/images/marca/nuvens-hero.webp" alt="" fill priority unoptimized className="cloud cloud-near object-cover" />
+          <div className="hero-veil" />
+          <div className="hero-horizon" />
         </div>
+        <div className="wrap relative pt-24 pb-16 text-center sm:pt-28 sm:pb-24 md:pt-32 md:pb-28">
+          <p className="rise eyebrow text-cream/85">{TAGLINE}</p>
+          <h1 className="rise rise-delay display hero-title mx-auto mt-5 text-cream sm:mt-7">
+            Existem mensagens que Deus confiou a você e que ainda precisam
+            <em className="hero-accent">ganhar forma.</em>
+          </h1>
+          <p className="rise rise-delay-2 mx-auto mt-5 max-w-[34rem] text-[0.98rem] sm:mt-7 sm:text-[1.02rem] leading-relaxed text-cream/90 md:text-[1.15rem]">
+            Transformamos suas ministrações, conhecimentos, histórias e experiências em livros, projetos autorais e obras que
+            atravessam gerações.
+          </p>
+          <div className="rise rise-delay-2 mx-auto mt-7 flex max-w-sm sm:mt-9 flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">
+            <WhatsAppLink number={settings.whatsapp} message={settings.wa_msg_home} origin="home_hero" className="btn btn-light">
+              Quero desenvolver minha mensagem
+            </WhatsAppLink>
+            <a href="#mapa" className="btn btn-ghost-light">
+              Fazer o Mapa da Sua Mensagem
+            </a>
+          </div>
+          <p className="rise rise-delay-2 mt-5 text-[0.92rem] text-cream/90 sm:mt-6">Você não precisa ter um manuscrito pronto.</p>
+        </div>
+        <a href="#autoras" aria-label="Descer para as obras" className="scroll-cue absolute bottom-6 left-1/2 hidden -translate-x-1/2 md:block">
+          <span />
+        </a>
       </section>
 
-      {/* 2. Obras em destaque */}
-      {ordered.length > 0 && (
-        <section className="paper overflow-hidden">
-          <div className="wrap pt-24 md:pt-32">
-            <div className="reveal flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-              <div className="max-w-2xl">
-                <p className="eyebrow">Obras</p>
-                <h2 className="display h-section mt-6">
-                  Mensagens que já ganharam <em>forma.</em>
-                </h2>
-              </div>
-              <Link href="/livros" className="link-line shrink-0 text-sm tracking-[0.12em] text-ink uppercase">
-                Ver o portfólio completo
+      {/* 2. As mulheres por trás das mensagens */}
+      {gallery.length > 0 && (
+        <section id="autoras" data-wa-zone className="paper scroll-mt-16 overflow-hidden pt-24 pb-24 md:pt-36 md:pb-32">
+          <div className="wrap reveal mb-14 grid gap-8 md:mb-20 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <p className="eyebrow">Obras e autoras</p>
+              <h2 className="display h-section mt-6">
+                As mulheres por trás das <em>mensagens.</em>
+              </h2>
+            </div>
+            <div className="lg:col-span-4 lg:col-start-9">
+              <p className="serif text-[1.3rem] leading-snug text-ink md:text-[1.45rem]">
+                Antes de existir uma obra, existia uma mulher carregando uma mensagem.
+              </p>
+              <Link href="/livros" className="link-line mt-6 inline-block text-sm tracking-[0.12em] text-ink uppercase">
+                Ver todas as obras
               </Link>
             </div>
           </div>
-          <ul className="reveal mt-14 flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-24 [scrollbar-width:thin] md:gap-10 md:px-[max(1.25rem,calc((100vw_-_1240px)/2))] md:scroll-px-[max(1.25rem,calc((100vw_-_1240px)/2))] scroll-px-5 md:pb-32">
-            {ordered.map((b, i) => (
-              <li key={b.id} className={`w-[72vw] max-w-[360px] shrink-0 snap-start ${i % 2 ? "md:mt-16" : ""}`}>
-                <Link href={`/livros/${b.slug}`} className="group block">
-                  <span className="relative block aspect-[4/5] overflow-hidden bg-mist">
-                    {b.cover_url && (
-                      <Image
-                        src={b.cover_url}
-                        alt={`${b.title}${b.authors.length ? `, de ${authorsOf(b)}` : ""}`}
-                        fill
-                        sizes="360px"
-                        className="object-cover transition-transform duration-[1.4s] group-hover:scale-[1.04]"
-                      />
-                    )}
-                  </span>
-                  <span className="mt-5 block">
-                    <span className="display block text-[1.45rem] leading-tight">{b.title}</span>
-                    {b.authors.length > 0 && <span className="mt-1 block text-sm text-muted">{authorsOf(b)}</span>}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <AuthorGallery items={gallery} />
         </section>
       )}
 
@@ -190,50 +137,10 @@ export default async function Home() {
       </section>
 
       {/* 5. Transformação */}
-      <Transformation books={ordered} />
-
-      {/* 6. Método AEON (resumo) */}
-      <section className="bg-cream">
-        <div className="wrap py-24 md:py-32">
-          <div className="reveal grid gap-8 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-6">
-              <p className="eyebrow">Método AEON</p>
-              <h2 className="display h-section mt-6">
-                Do céu à terra, em cinco <em>movimentos.</em>
-              </h2>
-            </div>
-            <p className="text-muted lg:col-span-5 lg:col-start-8">
-              Inspiração que vem do alto, profundidade que se encontra no mar, permanência que só a terra dá. Sempre nesta ordem,
-              porque a forma nasce da mensagem.
-            </p>
-          </div>
-          <ol className="reveal mt-14 grid overflow-hidden sm:grid-cols-2 lg:grid-cols-5">
-            {METHOD.map((m, i) => {
-              const [bg, dark] = TILES[i];
-              return (
-                <li key={m.n} className={`relative min-h-[15rem] p-7 ${dark ? "text-ink" : "text-cream"}`} style={{ background: bg }}>
-                  <p className="text-xs tracking-[0.2em] uppercase opacity-80">
-                    {m.n} · {m.element}
-                  </p>
-                  <p className="display mt-6 text-[1.9rem] leading-none text-current">{m.name}</p>
-                  <p className="mt-4 text-[0.95rem]">{m.lead}</p>
-                </li>
-              );
-            })}
-          </ol>
-          <div className="mt-10 flex flex-wrap gap-x-10 gap-y-4">
-            <Link href="/metodo" className="link-line text-sm tracking-[0.12em] text-ink uppercase">
-              Ver o método na prática
-            </Link>
-            <Link href="/metodo#arquitetura" className="link-line text-sm tracking-[0.12em] text-ink uppercase">
-              O que é arquitetura editorial
-            </Link>
-          </div>
-        </div>
-      </section>
+      <Transformation />
 
       {/* 7. Mapa da Sua Mensagem */}
-      <section id="mapa" className="relative scroll-mt-16 overflow-hidden bg-deep text-cream">
+      <section id="mapa" data-wa-zone className="relative scroll-mt-16 overflow-hidden bg-deep text-cream">
         <Image src="/images/marca/ceu-mar.webp" alt="" fill sizes="100vw" className="object-cover opacity-15" />
         <div className="wrap relative py-24 md:py-32">
           <div className="reveal mx-auto mb-14 max-w-3xl text-center">
@@ -251,7 +158,7 @@ export default async function Home() {
       <Testimonials items={testimonials} />
 
       {/* 9. Ecossistema */}
-      <section className="relative overflow-hidden bg-ink text-cream">
+      <section id="ecossistema" className="relative overflow-hidden bg-ink text-cream">
         <div className="wrap py-24 md:py-36">
           <div className="reveal mb-14 grid gap-8 lg:grid-cols-12">
             <div className="lg:col-span-6">

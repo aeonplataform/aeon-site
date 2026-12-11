@@ -13,6 +13,7 @@ export type Settings = {
   cofounder_name: string;
   cofounder_bio: string;
   cofounder_photo_url: string;
+  founders_photo_url: string;
   founder_video_url: string;
   hero_image_url: string;
   seo_title: string;
@@ -50,6 +51,8 @@ export type Book = {
   category: string | null;
   synopsis: string | null;
   cover_url: string | null;
+  portrait_url: string | null;
+  portrait_alt: string | null;
   gallery: string[];
   story: string | null;
   process: string | null;
