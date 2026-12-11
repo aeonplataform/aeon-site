@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Book } from "@/lib/types";
 
@@ -148,7 +147,7 @@ export function AuthorGallery({ items }: { items: Item[] }) {
           const author = b.authors.map((a) => a.name).join(" e ");
           return (
             <li key={b.id} className={`author-card reveal author-card--${i % 3}`} style={{ "--i": i % 4 } as React.CSSProperties}>
-              <Link href={`/livros/${b.slug}`} draggable={false} className="group block focus-visible:outline-offset-8">
+              <div className="block">
                 <span className="author-photo">
                   <Image
                     src={b.portrait_url!}
@@ -167,11 +166,7 @@ export function AuthorGallery({ items }: { items: Item[] }) {
                 </span>
                 <span className="display mt-3 block text-[1.6rem] leading-[1.08] md:text-[1.85rem]">{author}</span>
                 <span className="accent mt-1 block text-[1.25rem] text-blue md:text-[1.35rem]">{b.title}</span>
-                <span className="link-arrow mt-4 inline-flex items-center gap-2 text-[0.72rem] font-semibold tracking-[0.14em] text-ink uppercase">
-                  Conhecer a história
-                  <span aria-hidden>→</span>
-                </span>
-              </Link>
+              </div>
             </li>
           );
         })}
