@@ -7,7 +7,7 @@ export const revalidate = 3600;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [books, projects] = await Promise.all([getBooks(), getCoauthorships()]);
   const now = new Date();
-  const paths = ["", "/sobre", "/metodo", "/ecossistema", "/livros", "/publique", "/contato", "/privacidade", "/diagnostico"];
+  const paths = ["", "/sobre", "/metodo", "/ecossistema", "/livros", "/publique", "/contato", "/privacidade", "/diagnostico", "/links"];
   if (projects.some((p) => p.is_current)) paths.push("/coautoria");
   const pages = paths.map((p) => ({
     url: `${SITE_URL}${p}`,
