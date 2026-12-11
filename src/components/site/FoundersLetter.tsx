@@ -4,7 +4,7 @@ import { FOUNDERS_LETTER } from "@/lib/content";
 import type { Settings } from "@/lib/types";
 
 /** Carta dos fundadores com a fotografia real da fundadora. */
-export function FoundersLetter({ settings, full = false }: { settings: Settings; full?: boolean }) {
+export function FoundersLetter({ settings, full = false, index }: { settings: Settings; full?: boolean; index?: string }) {
   const paragraphs = full ? FOUNDERS_LETTER : [FOUNDERS_LETTER[0], FOUNDERS_LETTER[2], FOUNDERS_LETTER[5]];
   const first = settings.founder_name.split(" ")[0];
   const couple = settings.cofounder_name && settings.founders_photo_url;
@@ -22,7 +22,7 @@ export function FoundersLetter({ settings, full = false }: { settings: Settings;
   const signature = settings.cofounder_name ? `${first} e ${settings.cofounder_name}` : settings.founder_name;
   return (
     <section className="paper">
-      <div className="wrap grid gap-14 py-24 md:py-36 lg:grid-cols-12 lg:items-start">
+      <div className={`wrap grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-14 ${full ? "py-24 md:py-36" : "py-20 md:py-28"}`}>
         <figure className="reveal lg:sticky lg:top-28 lg:col-span-5">
           <div className={`relative overflow-hidden bg-mist ${full ? "aspect-[4/5]" : "aspect-[7/8]"}`}>
             <Image
@@ -39,7 +39,7 @@ export function FoundersLetter({ settings, full = false }: { settings: Settings;
           </figcaption>
         </figure>
         <div className="reveal lg:col-span-6 lg:col-start-7">
-          <p className="eyebrow">Carta dos fundadores</p>
+          <p className="eyebrow">{index ? `${index} · ` : ""}Carta dos fundadores</p>
           <h2 className="display h-section mt-6">
             Existe uma convicção que deu origem a <em>tudo isso.</em>
           </h2>

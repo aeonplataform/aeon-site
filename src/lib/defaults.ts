@@ -24,6 +24,16 @@ export const DEFAULT_SETTINGS: Settings = {
   cofounder_bio: "",
   cofounder_photo_url: "",
   founders_photo_url: "/images/fundadores/larissa-e-thierry.webp",
+  home_strip: [
+    "/images/autoras/o-preco-do-florescer-livraria.webp",
+    "/images/livros/forte-obra.webp",
+    "/images/autoras/andressa-rabello-leitura.webp",
+    "/images/livros/despertar-obra.webp",
+    "/images/autoras/organizar-por-dentro-lancamento.webp",
+    "/images/livros/avesso-obra.webp",
+    "/images/livros/rainha-obra.webp",
+    "/images/livros/do-meu-jeito-obra.webp",
+  ],
   founder_video_url: "",
   hero_image_url: "",
   seo_title: "AEON | Aquilo que atravessa o tempo",
@@ -39,7 +49,16 @@ export const DEFAULT_SETTINGS: Settings = {
   fronts: {},
 };
 
-const b = (slug: string, title: string, file: string, author: string, sort: number, featured = false, portrait?: string): Book => ({
+const b = (
+  slug: string,
+  title: string,
+  file: string,
+  author: string,
+  sort: number,
+  featured = false,
+  portrait?: string,
+  focus = "50% 40%",
+): Book => ({
   id: slug,
   slug,
   title,
@@ -49,6 +68,7 @@ const b = (slug: string, title: string, file: string, author: string, sort: numb
   cover_url: `/images/livros/${file}.webp`,
   portrait_url: portrait ? `/images/autoras/${portrait}.webp` : null,
   portrait_alt: portrait ? `${author} com o livro ${title}` : null,
+  portrait_focus: portrait ? focus : null,
   gallery: [],
   story: null,
   process: null,
@@ -66,16 +86,16 @@ const b = (slug: string, title: string, file: string, author: string, sort: numb
   authors: [{ id: author, name: author, slug: author, bio: null, photo_url: null }],
 });
 
-/** Usado apenas quando o banco não está configurado (desenvolvimento local). */
+/** Usado apenas quando o banco não está configurado (desenvolvimento local). Espelha a ordem do banco. */
 export const FALLBACK_BOOKS: Book[] = [
-  b("forte-diante-das-afrontas", "Forte diante das afrontas", "forte", "Priscila Gonzaga", 1, true, "priscila-gonzaga"),
-  b("o-preco-do-florescer", "O Preço do Florescer", "florescer", "Juliana Úngaro", 2, true, "juliana-ungaro"),
-  b("do-meu-jeito-ou-do-dele", "Do meu jeito ou do Dele?", "do-meu-jeito", "Zetty Solidade", 3, false, "zetty-solidade"),
-  b("organizar-por-dentro", "Organizar por Dentro para elas", "organizar-por-dentro", "Regina Vilela", 4, true, "regina-vilela"),
-  b("rainha-ovelha", "Rainha Ovelha", "rainha", "Andrea Moreira", 5, false, "andrea-moreira"),
-  b("despertar-da-noiva", "Despertar da Noiva", "despertar", "Larissa Juliana Borges", 6, true, "larissa-despertar"),
-  b("o-avesso-perfeito", "O Avesso Perfeito", "avesso", "Suallen Calábria", 7, true),
-  b("corrida-da-vida", "Corrida da Vida", "corrida", "Andressa Rabello", 8),
+  b("despertar-da-noiva", "Despertar da Noiva", "despertar-obra", "Larissa Juliana Borges", 1, true, "larissa-despertar", "50% 50%"),
+  b("corrida-da-vida", "Corrida da Vida", "corrida-obra", "Andressa Rabello", 2, true, "andressa-rabello", "50% 50%"),
+  b("forte-diante-das-afrontas", "Forte diante das afrontas", "forte-obra", "Priscila Gonzaga", 3, true, "priscila-gonzaga", "50% 40%"),
+  b("rainha-ovelha", "Rainha Ovelha", "rainha-obra", "Andrea Moreira", 4, false, "andrea-moreira", "50% 45%"),
+  b("o-preco-do-florescer", "O Preço do Florescer", "florescer", "Juliana Úngaro", 5, true, "juliana-ungaro", "50% 60%"),
+  b("do-meu-jeito-ou-do-dele", "Do meu jeito ou do Dele?", "do-meu-jeito-obra", "Zetty Solidade", 6, false, "zetty-solidade", "50% 30%"),
+  b("organizar-por-dentro", "Organizar por Dentro para elas", "organizar-por-dentro", "Regina Vilela", 7, true, "regina-vilela", "50% 40%"),
+  b("o-avesso-perfeito", "O Avesso Perfeito", "avesso-obra", "Suallen Calábria", 8, true),
 ];
 
 export const FALLBACK_COAUTHORSHIP: Coauthorship = {

@@ -99,6 +99,7 @@ export async function saveBook(_: ActionState, form: FormData): Promise<ActionSt
     cover_url: str(form, "cover_url"),
     portrait_url: str(form, "portrait_url"),
     portrait_alt: str(form, "portrait_alt"),
+    portrait_focus: str(form, "portrait_focus"),
     gallery: json<string[]>(form, "gallery", []).filter(Boolean),
     story: str(form, "story"),
     process: str(form, "process"),
@@ -298,6 +299,7 @@ export async function saveSettings(_: ActionState, form: FormData): Promise<Acti
   for (const k of SETTING_KEYS) data[k] = str(form, k) ?? "";
   data.whatsapp = String(data.whatsapp).replace(/\D/g, "");
   data.instagram = String(data.instagram).replace(/^@/, "").replace(/.*instagram\.com\//, "").replace(/\/.*/, "");
+  data.home_strip = json<string[]>(form, "home_strip", []).filter(Boolean);
   data.faq = json<{ q: string; a: string }[]>(form, "faq", []).filter((x) => x.q && x.a);
   const fronts: Record<string, string> = {};
   for (const f of FRONTS) {

@@ -14,6 +14,8 @@ export type Settings = {
   cofounder_bio: string;
   cofounder_photo_url: string;
   founders_photo_url: string;
+  /** Esteira de fotografias reais no fim da home. */
+  home_strip: string[];
   founder_video_url: string;
   hero_image_url: string;
   seo_title: string;
@@ -53,6 +55,8 @@ export type Book = {
   cover_url: string | null;
   portrait_url: string | null;
   portrait_alt: string | null;
+  /** Ponto focal da foto da autora (object-position), ex.: "50% 35%". */
+  portrait_focus: string | null;
   gallery: string[];
   story: string | null;
   process: string | null;

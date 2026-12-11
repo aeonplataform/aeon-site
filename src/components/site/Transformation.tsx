@@ -141,8 +141,8 @@ export function Transformation() {
   }, [mode]);
 
   const intro = (
-    <div className="wrap reveal relative mx-auto max-w-3xl pt-24 text-center md:pt-32">
-      <p className="eyebrow">Transformação</p>
+    <div className="wrap reveal relative mx-auto max-w-3xl pt-20 text-center md:pt-28">
+      <p className="eyebrow">04 · Transformação</p>
       <h2 className="display h-section mt-6">
         Do que você carrega ao que você pode <em>construir.</em>
       </h2>
@@ -154,28 +154,27 @@ export function Transformation() {
 
   if (mode === "scroll") {
     return (
-      <>
-      <div style={{ background: ATMOS[0] }} className="pb-10">
-        {intro}
-      </div>
-      <section ref={section} aria-label="Do que você carrega ao que você pode construir" className="transform-story relative" style={{ height: "520vh" }}>
+      <section ref={section} aria-label="Do que você carrega ao que você pode construir" className="transform-story relative" style={{ height: "330vh" }}>
         <div className="sticky top-0 h-[100svh] overflow-hidden">
           {ATMOS.map((c, i) => (
             <div key={c} aria-hidden className="absolute inset-0 transition-opacity duration-[1.2s]" style={{ background: c, opacity: stage === i ? 1 : 0 }} />
           ))}
           <div className="wrap relative grid h-full grid-cols-12 items-center gap-8 pt-16">
             <div className="col-span-4">
-              <p className="eyebrow">Do que você carrega ao que você pode construir</p>
-              <ol className="mt-8 space-y-1">
+              <p className="eyebrow">04 · Transformação</p>
+              <h2 className="display mt-4 text-[clamp(1.7rem,1rem+1.4vw,2.35rem)] leading-[1.08]">
+                Do que você carrega ao que você pode <em>construir.</em>
+              </h2>
+              <ol className="mt-7 space-y-1">
                 {METHOD.map((m, i) => (
                   <li key={m.n} className={`transition-all duration-700 ${stage === i ? "opacity-100" : "opacity-35"}`}>
                     <p className="flex items-baseline gap-4">
                       <span className="w-6 text-[0.72rem] tracking-[0.16em] text-muted tabular-nums">{m.n}</span>
-                      <span className={`display leading-none transition-all duration-700 ${stage === i ? "text-[2.6rem]" : "text-[1.35rem]"}`}>{m.name}</span>
+                      <span className={`display leading-none transition-all duration-700 ${stage === i ? "text-[2.3rem]" : "text-[1.25rem]"}`}>{m.name}</span>
                     </p>
                     <p
-                      className={`ml-10 max-w-xs overflow-hidden text-[0.98rem] leading-relaxed text-muted transition-all duration-700 ${
-                        stage === i ? "mt-3 mb-5 max-h-40 opacity-100" : "max-h-0 opacity-0"
+                      className={`ml-10 max-w-xs overflow-hidden text-[0.95rem] leading-relaxed text-muted transition-all duration-700 ${
+                        stage === i ? "mt-2 mb-4 max-h-40 opacity-100" : "max-h-0 opacity-0"
                       }`}
                     >
                       {CAPTIONS[i]}
@@ -183,36 +182,42 @@ export function Transformation() {
                   </li>
                 ))}
               </ol>
+              <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
+                <a href="/metodo" className="link-line text-[0.72rem] tracking-[0.14em] text-ink uppercase">
+                  Ver o Método na prática
+                </a>
+                <a href="/metodo#arquitetura" className="link-line text-[0.72rem] tracking-[0.14em] text-ink uppercase">
+                  Arquitetura editorial
+                </a>
+              </div>
             </div>
-            <div className="col-span-8 h-[min(78svh,640px)]">
+            <div className="col-span-8 h-[min(80svh,700px)]">
               <Scene ref={stageRef} f={frame(0)} live />
             </div>
           </div>
         </div>
       </section>
-      <MethodLinks />
-      </>
     );
   }
 
   // Celular, tablet pequeno e movimento reduzido: sequência vertical de cenas.
   return (
-    <section aria-label="Do que você carrega ao que você pode construir" className="relative overflow-hidden" style={{ background: ATMOS[0] }}>
+    <section aria-label="Do que você carrega ao que você pode construir" className="relative overflow-hidden" style={{ background: `linear-gradient(180deg, ${ATMOS[0]}, ${ATMOS[2]} 55%, ${ATMOS[4]})` }}>
       {intro}
-      <ol className="wrap relative mt-14 space-y-6 pb-12">
+      <ol className="wrap relative mt-10 space-y-4 pb-8">
         {METHOD.map((m, i) => (
           <li key={m.n} className="reveal overflow-hidden" style={{ background: ATMOS[i] === ATMOS[0] ? "#f4f8fb" : ATMOS[i] }}>
-            <div className="relative aspect-[5/4] w-full sm:aspect-[16/10]">
-              <div className="absolute inset-x-[10%] inset-y-[8%]">
+            <div className="relative aspect-[16/10] w-full">
+              <div className="absolute inset-x-[6%] inset-y-[6%]">
                 <Scene f={frame(STILL[i])} />
               </div>
             </div>
-            <div className="px-6 pt-2 pb-8 sm:px-8">
+            <div className="px-5 pt-1 pb-6 sm:px-8">
               <p className="text-[0.72rem] tracking-[0.2em] text-muted uppercase">
                 {m.n} · {m.element}
               </p>
-              <p className="display mt-3 text-[2rem] leading-none">{m.name}</p>
-              <p className="mt-3 text-[1rem] leading-relaxed text-muted">{CAPTIONS[i]}</p>
+              <p className="display mt-2 text-[1.75rem] leading-none">{m.name}</p>
+              <p className="mt-2 text-[0.96rem] leading-relaxed text-muted">{CAPTIONS[i]}</p>
             </div>
           </li>
         ))}
@@ -224,7 +229,7 @@ export function Transformation() {
 
 function MethodLinks() {
   return (
-    <div className="wrap flex flex-wrap gap-x-10 gap-y-4 pb-20 md:pb-28">
+    <div className="wrap flex flex-wrap gap-x-10 gap-y-4 pb-16 md:pb-20">
       <a href="/metodo" className="link-line text-sm tracking-[0.12em] text-ink uppercase">
         Ver o Método AEON na prática
       </a>

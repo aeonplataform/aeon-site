@@ -67,6 +67,13 @@ export default async function LivroForm({ params }: { params: Promise<{ id: stri
               hint="Aparece na galeria “As mulheres por trás das mensagens”. Use apenas fotos reais e autorizadas. Proporção 4:5."
             />
             <F label="Descrição da foto da autora (acessibilidade)" name="portrait_alt" defaultValue={b.portrait_alt} placeholder="Ex.: Fulana segurando o livro..." />
+            <F
+              label="Ponto focal da foto da autora"
+              name="portrait_focus"
+              defaultValue={b.portrait_focus}
+              placeholder="50% 40%"
+              hint="Dois números em %: horizontal e vertical. 50% 20% mostra mais o alto da foto (rosto); 50% 70% mostra mais a parte de baixo (livro). Vazio usa 50% 40%."
+            />
             <GalleryUpload name="gallery" label="Fotografias adicionais da obra" defaultValue={b.gallery ?? []} folder="livros" />
           </Section>
           <Section title="Página da obra" description="Cada bloco só aparece no site quando estiver preenchido. Use apenas informações reais e autorizadas.">
@@ -82,7 +89,7 @@ export default async function LivroForm({ params }: { params: Promise<{ id: stri
             <F label="Link de compra (guardado, não aparece no site por enquanto)" name="purchase_url" type="url" defaultValue={b.purchase_url} placeholder="https://" />
             <div className="grid gap-6 md:grid-cols-3">
               <F label="Data de lançamento" name="release_date" type="date" defaultValue={b.release_date} />
-              <F label="Ordem de exibição" name="sort" type="number" defaultValue={b.sort ?? 0} />
+              <F label="Ordem de exibição (1 abre a galeria de autoras)" name="sort" type="number" defaultValue={b.sort ?? 0} />
               <F label="Endereço (slug)" name="slug" defaultValue={b.slug} hint="Gerado a partir do título se vazio." />
             </div>
             <Check name="published" label="Publicado no site" defaultChecked={isNew ? false : b.published} />

@@ -1,4 +1,4 @@
-import { AdminForm, F, ImageUpload, ListEditor, Section, VideoUpload } from "@/components/admin/ui";
+import { AdminForm, F, GalleryUpload, ImageUpload, ListEditor, Section, VideoUpload } from "@/components/admin/ui";
 import { saveSettings } from "@/lib/admin/actions";
 import { requireStaff } from "@/lib/admin/auth";
 import { DEFAULT_FRONT_STATUS, FAQ, FRONTS } from "@/lib/content";
@@ -37,6 +37,13 @@ export default async function Configuracoes() {
               folder="institucional"
               hint="Hoje usa a fotografia original do brandbook. Envie o arquivo em alta resolução quando tiver."
             />
+            <GalleryUpload
+              name="home_strip"
+              label="Esteira de fotografias da página inicial"
+              defaultValue={s.home_strip ?? []}
+              folder="institucional"
+            />
+            <p className="hint -mt-3">Use apenas fotos reais: lançamentos, entregas, bastidores, detalhes das obras. A ordem segue a do envio.</p>
             <ImageUpload name="cofounder_photo_url" label="Foto do cofundador" defaultValue={s.cofounder_photo_url} folder="institucional" />
             <F label="Texto sobre a fundadora" name="founder_bio" defaultValue={s.founder_bio} textarea rows={7} hint="Separe parágrafos com uma linha em branco. Se ficar vazio, o site usa o texto enviado em dezembro de 2026." />
             <ImageUpload name="founder_photo_url" label="Foto profissional da fundadora" defaultValue={s.founder_photo_url} folder="institucional" />
