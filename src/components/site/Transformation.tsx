@@ -154,7 +154,7 @@ export function Transformation() {
 
   if (mode === "scroll") {
     return (
-      <section ref={section} aria-label="Do que você carrega ao que você pode construir" className="transform-story relative" style={{ height: "330vh" }}>
+      <section data-view="view_method" ref={section} aria-label="Do que você carrega ao que você pode construir" className="transform-story relative" style={{ height: "330vh" }}>
         <div className="sticky top-0 h-[100svh] overflow-hidden">
           {ATMOS.map((c, i) => (
             <div key={c} aria-hidden className="absolute inset-0 transition-opacity duration-[1.2s]" style={{ background: c, opacity: stage === i ? 1 : 0 }} />
@@ -202,7 +202,7 @@ export function Transformation() {
 
   // Celular, tablet pequeno e movimento reduzido: sequência vertical de cenas.
   return (
-    <section aria-label="Do que você carrega ao que você pode construir" className="relative overflow-hidden" style={{ background: `linear-gradient(180deg, ${ATMOS[0]}, ${ATMOS[2]} 55%, ${ATMOS[4]})` }}>
+    <section data-view="view_method" aria-label="Do que você carrega ao que você pode construir" className="relative overflow-hidden" style={{ background: `linear-gradient(180deg, ${ATMOS[0]}, ${ATMOS[2]} 55%, ${ATMOS[4]})` }}>
       {intro}
       <ol className="wrap relative mt-10 space-y-4 pb-8">
         {METHOD.map((m, i) => (

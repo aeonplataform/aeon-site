@@ -277,7 +277,15 @@ function CallMeForm({
         <p className="display text-[1.6rem]">Recebemos. Vamos falar com você.</p>
         <p className="mt-2 text-sm text-muted">A nossa equipe vai entrar em contato pelo WhatsApp que você informou.</p>
         {wa && (
-          <a href={wa} target="_blank" rel="noopener noreferrer" className="link-line mt-4 inline-block text-sm text-ink">
+          <a
+            href={wa}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-line mt-4 inline-block text-sm text-ink"
+            onClick={() =>
+              track("whatsapp_click", state.ref ? { origin: "mapa_mensagem", ref_table: "site_leads", ref_id: state.ref } : { origin: "mapa_mensagem" })
+            }
+          >
             Se preferir, comece a conversa agora
           </a>
         )}

@@ -4,7 +4,7 @@ import { publicClient } from "@/lib/supabase/public";
 export async function POST(req: Request) {
   const raw = await req.text();
   if (raw.length > 8000) return Response.json({ error: "Requisição muito grande" }, { status: 413 });
-  let body: { lead?: Record<string, unknown>; answers?: unknown; profile?: unknown; source?: unknown };
+  let body: { lead?: Record<string, unknown>; answers?: unknown; profile?: unknown; source?: unknown; origin?: unknown };
   try {
     body = JSON.parse(raw);
   } catch {
@@ -25,6 +25,7 @@ export async function POST(req: Request) {
       answers: body.answers,
       profile: body.profile,
       source: body.source,
+      origin: body.origin && typeof body.origin === "object" ? body.origin : {},
     },
   });
   if (error) return Response.json({ error: "Confira seus dados" }, { status: 400 });

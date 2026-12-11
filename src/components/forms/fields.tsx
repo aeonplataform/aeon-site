@@ -108,7 +108,7 @@ export function FormMeta({ errors }: { errors?: Errors }) {
   return (
     <>
       {Object.entries(origin).map(([k, v]) =>
-        k === "landing" ? null : <input key={k} type="hidden" name={k} value={v} />,
+        <input key={k} type="hidden" name={k} value={v} />,
       )}
       <input type="hidden" name="started_at" value={startedAt || ""} />
       <div aria-hidden className="absolute left-[-9999px] h-px w-px overflow-hidden">

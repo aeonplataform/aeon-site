@@ -11,9 +11,10 @@ type Props = {
   children: React.ReactNode;
   ariaLabel?: string;
   hidden?: boolean;
+  leadRef?: string;
 };
 
-export function WhatsAppLink({ number, message, origin, className, children, ariaLabel, hidden }: Props) {
+export function WhatsAppLink({ number, message, origin, className, children, ariaLabel, hidden, leadRef }: Props) {
   const href = whatsappUrl(number, message);
   if (!href) return null;
   return (
@@ -25,7 +26,7 @@ export function WhatsAppLink({ number, message, origin, className, children, ari
       aria-label={ariaLabel}
       aria-hidden={hidden || undefined}
       tabIndex={hidden ? -1 : undefined}
-      onClick={() => track("whatsapp_click", { origin })}
+      onClick={() => track("whatsapp_click", leadRef ? { origin, ref_table: "site_leads", ref_id: leadRef } : { origin })}
     >
       {children}
     </a>

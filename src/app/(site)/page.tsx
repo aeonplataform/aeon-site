@@ -72,7 +72,7 @@ export default async function Home() {
 
       {/* 2. As mulheres por trás das mensagens: a campanha */}
       {gallery.length > 0 && (
-        <section id="autoras" data-wa-zone className="paper scroll-mt-16 overflow-hidden pt-14 pb-8 md:pt-24 md:pb-16">
+        <section id="autoras" data-view="view_portfolio" data-wa-zone className="paper scroll-mt-16 overflow-hidden pt-14 pb-8 md:pt-24 md:pb-16">
           <div className="wrap reveal mb-10 grid gap-6 md:mb-14 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
               <p className="eyebrow">01 · Obras e autoras</p>
@@ -175,7 +175,7 @@ export default async function Home() {
       <Testimonials items={testimonials} />
 
       {/* 9. Ecossistema */}
-      <section id="ecossistema" className="relative overflow-hidden bg-ink text-cream">
+      <section id="ecossistema" data-view="view_ecosystem" className="relative overflow-hidden bg-ink text-cream">
         <div className="wrap py-20 md:py-28">
           <div className="reveal mb-12 grid gap-8 lg:grid-cols-12">
             <div className="lg:col-span-6">

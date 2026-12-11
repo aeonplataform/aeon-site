@@ -29,6 +29,7 @@ export function CoauthorForm({
         whatsapp={whatsapp}
         message={waMessage}
         origin="coautoria_sucesso"
+        leadRef={state.ref}
       />
     );
   }

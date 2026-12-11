@@ -23,6 +23,9 @@ export type Settings = {
   og_image_url: string;
   ga_id: string;
   meta_pixel_id: string;
+  gtm_id: string;
+  google_ads_id: string;
+  google_ads_label: string;
   wa_msg_home: string;
   wa_msg_publicacao: string;
   wa_msg_coautoria: string;

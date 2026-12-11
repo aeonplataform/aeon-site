@@ -288,6 +288,9 @@ const SETTING_KEYS = [
   "og_image_url",
   "ga_id",
   "meta_pixel_id",
+  "gtm_id",
+  "google_ads_id",
+  "google_ads_label",
   "wa_msg_home",
   "wa_msg_publicacao",
   "wa_msg_coautoria",
@@ -309,6 +312,9 @@ export async function saveSettings(_: ActionState, form: FormData): Promise<Acti
   data.fronts = fronts;
   if (data.ga_id && !/^G-[A-Z0-9]+$/.test(String(data.ga_id))) return { error: "O ID do Google Analytics deve ter o formato G-XXXXXXX." };
   if (data.meta_pixel_id && !/^\d{6,20}$/.test(String(data.meta_pixel_id))) return { error: "O ID do Meta Pixel deve conter apenas números." };
+  if (data.gtm_id && !/^GTM-[A-Z0-9]+$/.test(String(data.gtm_id))) return { error: "O ID do Google Tag Manager deve ter o formato GTM-XXXXXXX." };
+  if (data.google_ads_id && !/^AW-\d{6,15}$/.test(String(data.google_ads_id))) return { error: "O ID do Google Ads deve ter o formato AW-000000000." };
+  if (data.google_ads_label && !/^[A-Za-z0-9_-]{4,40}$/.test(String(data.google_ads_label))) return { error: "O rótulo de conversão do Google Ads parece inválido." };
   const { error } = await supabase.from("site_settings").upsert({ id: 1, data });
   if (error) return { error: friendly(error) };
   refreshSite();

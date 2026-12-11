@@ -11,6 +11,7 @@ export function LeadSuccess({
   whatsapp,
   message,
   origin,
+  leadRef,
 }: {
   event: string;
   title: string;
@@ -18,6 +19,7 @@ export function LeadSuccess({
   whatsapp: string;
   message: string;
   origin: string;
+  leadRef?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -30,7 +32,7 @@ export function LeadSuccess({
       <p className="eyebrow">Recebido</p>
       <h3 className="display mt-5 text-[1.94rem] leading-tight">{title}</h3>
       <p className="mt-5 max-w-lg text-muted">{text}</p>
-      <WhatsAppLink number={whatsapp} message={message} origin={origin} className="btn btn-primary mt-8">
+      <WhatsAppLink number={whatsapp} message={message} origin={origin} leadRef={leadRef} className="btn btn-primary mt-8">
         Conversar com a equipe da AEON
       </WhatsAppLink>
     </div>

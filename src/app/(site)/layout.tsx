@@ -29,7 +29,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         number={s.whatsapp}
         messages={{ home: s.wa_msg_home, publicacao: s.wa_msg_publicacao, coautoria: s.wa_msg_coautoria }}
       />
-      <Consent gaId={s.ga_id} pixelId={s.meta_pixel_id} />
+      <Consent gaId={s.ga_id} pixelId={s.meta_pixel_id} gtmId={s.gtm_id} adsId={s.google_ads_id} adsLabel={s.google_ads_label} />
       <ClientEffects />
     </>
   );

@@ -8,6 +8,7 @@ import { publicClient } from "@/lib/supabase/public";
 
 export type LeadState = {
   status: "idle" | "success" | "error";
+  ref?: string;
   message?: string;
   errors?: Record<string, string>;
   values?: Record<string, string>;
@@ -115,7 +116,7 @@ export async function submitLead(kind: keyof typeof schemas, _prev: LeadState, f
     return { status: "error", message: "O envio ainda não está ativo. Fale conosco pelo WhatsApp." };
   }
 
-  const { error } = await db.rpc("site_submit_lead", {
+  const { data: leadId, error } = await db.rpc("site_submit_lead", {
     payload: {
       kind,
       name: data.name,
@@ -132,6 +133,7 @@ export async function submitLead(kind: keyof typeof schemas, _prev: LeadState, f
       utm_campaign: form.get("utm_campaign") || undefined,
       utm_term: form.get("utm_term") || undefined,
       utm_content: form.get("utm_content") || undefined,
+      landing: String(form.get("landing") || "").slice(0, 300) || undefined,
       consent: true,
       consent_text: CONSENT_TEXT,
       client_fingerprint: fingerprint,
@@ -145,5 +147,5 @@ export async function submitLead(kind: keyof typeof schemas, _prev: LeadState, f
     console.error("site_submit_lead", error.message);
     return { status: "error", message: "Não conseguimos registrar seu envio agora. Tente novamente ou fale pelo WhatsApp." };
   }
-  return { status: "success" };
+  return { status: "success", ref: typeof leadId === "string" ? leadId : undefined };
 }

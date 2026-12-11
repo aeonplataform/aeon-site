@@ -64,6 +64,7 @@ export function PublishForm({ whatsapp, waMessage, station }: { whatsapp: string
         whatsapp={whatsapp}
         message={waMessage}
         origin="publique_sucesso"
+        leadRef={state.ref}
       />
     );
   }
@@ -79,8 +80,7 @@ export function PublishForm({ whatsapp, waMessage, station }: { whatsapp: string
         invalid.focus();
         return;
       }
-      if (step === 0) track("form_etapa", { etapa: 2 });
-      if (step === 1) track("form_etapa", { etapa: 3 });
+      if (step === 0) track("project_form_start");
     }
     setStep(to);
   }

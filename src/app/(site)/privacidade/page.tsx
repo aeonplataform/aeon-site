@@ -31,9 +31,12 @@ export default async function Privacidade() {
             <h2>2. Quais dados coletamos</h2>
             <p>
               Coletamos apenas os dados que você informa nos formulários: nome, e-mail, WhatsApp, Instagram (opcional), cidade e
-              estado (no formulário de coautoria) e as respostas sobre o seu projeto editorial. Também registramos a página de
+              estado (no formulário de coautoria), as respostas sobre o seu projeto editorial e, no Diagnóstico AEON, as cinco respostas
+              e o resultado. Quando você preenche o cadastro do Diagnóstico, registramos que ele foi iniciado, mesmo que você não
+              chegue ao fim. Também registramos a página de
               origem do envio, parâmetros de campanha (UTM), a data do envio e um identificador técnico cifrado usado para evitar
-              envios abusivos.
+              envios abusivos. Se você enviar mais de um formulário, reunimos os envios no mesmo cadastro de atendimento,
+              para não pedir as mesmas informações de novo.
             </p>
           </div>
           <div>
@@ -57,7 +60,9 @@ export default async function Privacidade() {
             <p>
               O site usa cookies essenciais para funcionar. Ferramentas de medição e anúncios, como Google Analytics e Meta Pixel,
               só são carregadas se você aceitar no aviso de cookies. Você pode mudar essa escolha a qualquer momento pelo link
-              &quot;Preferências de cookies&quot; no rodapé.
+              &quot;Preferências de cookies&quot; no rodapé. Sem esse aceite, a AEON apenas conta, sem identificar ninguém, as
+              páginas visitadas e os cliques nos botões de WhatsApp. Respostas do Diagnóstico, dados de fé, nome, e-mail e
+              telefone nunca são enviados a plataformas de anúncio.
             </p>
           </div>
           <div>

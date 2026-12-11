@@ -83,6 +83,9 @@ export default async function Configuracoes() {
             <div className="grid gap-6 md:grid-cols-2">
               <F label="Google Analytics 4 (ID)" name="ga_id" defaultValue={s.ga_id} placeholder="G-XXXXXXXXXX" />
               <F label="Meta Pixel (ID)" name="meta_pixel_id" defaultValue={s.meta_pixel_id} placeholder="000000000000000" />
+              <F label="Google Tag Manager (ID)" name="gtm_id" defaultValue={s.gtm_id} placeholder="GTM-XXXXXXX" hint="Opcional. Recebe os eventos da AEON pelo dataLayer." />
+              <F label="Google Ads (ID da conta)" name="google_ads_id" defaultValue={s.google_ads_id} placeholder="AW-000000000" />
+              <F label="Google Ads (rótulo da conversão de lead)" name="google_ads_label" defaultValue={s.google_ads_label} hint="Enviada só quando um formulário ou diagnóstico é registrado de fato." />
             </div>
           </Section>
         </AdminForm>

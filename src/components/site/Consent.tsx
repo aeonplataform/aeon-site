@@ -8,10 +8,23 @@ const KEY = "aeon_consentimento";
 type Choice = "todos" | "essenciais" | null;
 
 /** Banner de cookies (LGPD). Google Analytics e Meta Pixel só carregam após aceite. */
-export function Consent({ gaId, pixelId }: { gaId: string; pixelId: string }) {
+export function Consent({
+  gaId,
+  pixelId,
+  gtmId = "",
+  adsId = "",
+  adsLabel = "",
+}: {
+  gaId: string;
+  pixelId: string;
+  gtmId?: string;
+  adsId?: string;
+  adsLabel?: string;
+}) {
   const [choice, setChoice] = useState<Choice>(null);
   const [ready, setReady] = useState(false);
-  const hasTools = Boolean(gaId || pixelId);
+  const hasTools = Boolean(gaId || pixelId || gtmId || adsId);
+  const gtagId = gaId || adsId;
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- leitura única do localStorage após hidratar
@@ -31,11 +44,24 @@ export function Consent({ gaId, pixelId }: { gaId: string; pixelId: string }) {
 
   return (
     <>
-      {allowed && gaId && (
+      {allowed && (gtagId || gtmId) && (
+        <Script id="aeon-datalayer" strategy="afterInteractive">
+          {`window.dataLayer=window.dataLayer||[];window.__aeonAds=${JSON.stringify(adsId && adsLabel ? `${adsId}/${adsLabel}` : "")};`}
+        </Script>
+      )}
+      {allowed && gtmId && (
+        <Script id="gtm" strategy="afterInteractive">
+          {`window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id='+${JSON.stringify(encodeURIComponent(gtmId))};document.head.appendChild(s);`}
+        </Script>
+      )}
+      {allowed && gtagId && (
         <>
-          <Script src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`} strategy="afterInteractive" />
+          <Script src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gtagId)}`} strategy="afterInteractive" />
           <Script id="ga" strategy="afterInteractive">
-            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag('js',new Date());gtag('config',${JSON.stringify(gaId)});`}
+            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag('js',new Date());${[gaId, adsId]
+              .filter(Boolean)
+              .map((id) => `gtag('config',${JSON.stringify(id)});`)
+              .join("")}`}
           </Script>
         </>
       )}
