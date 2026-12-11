@@ -21,7 +21,7 @@ const inter = Inter_Tight({
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();
-  const og = s.og_image_url || "/opengraph.jpg";
+  const og = s.og_image_url || "/og/aeon.jpg";
   return {
     metadataBase: new URL(SITE_URL),
     title: { default: s.seo_title, template: "%s | AEON" },
@@ -50,6 +50,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-BR" className={`${bodoni.variable} ${inter.variable}`}>
       <body>
+        {/* Links de redefinição de senha do AEON OS chegam na raiz do domínio: encaminha para a página certa. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){if(location.pathname!=='/')return;var h=new URLSearchParams(location.hash.slice(1)),q=new URLSearchParams(location.search);if(h.get('type')==='recovery'||(h.has('access_token')&&h.has('refresh_token'))||q.has('code')||q.has('token_hash')||q.get('type')==='recovery'||h.has('error_code')){location.replace('/redefinir-senha.html'+location.search+location.hash)}})();`,
+          }}
+        />
         <noscript>
           <style>{`.reveal,.scatter-chip,.born,.flow-step{opacity:1!important;transform:none!important}.author-photo{-webkit-mask:none!important;mask:none!important}.draw path{stroke-dashoffset:0!important}`}</style>
         </noscript>

@@ -66,6 +66,13 @@ export function Header() {
               {item.label}
             </Link>
           ))}
+          {/* Página independente (fora do app): link comum */}
+          <a
+            href="/diagnostico"
+            className={`text-[0.8rem] tracking-[0.12em] uppercase transition-colors ${light ? "text-cream hover:text-cream/70" : "text-ink hover:text-blue"}`}
+          >
+            Diagnóstico
+          </a>
           <Link href="/publique" className={`btn min-h-11 px-5 text-[0.72rem] ${light ? "btn-light" : "btn-primary"}`}>
             Apresentar meu projeto
           </Link>
@@ -106,6 +113,12 @@ export function Header() {
                 </Link>
               </li>
             ))}
+            <li>
+              <a href="/diagnostico" className="flex items-baseline gap-4 border-b border-line py-4 font-display text-[1.85rem] leading-none text-ink">
+                <span className="font-sans text-[0.7rem] tracking-[0.2em] text-blue">0{NAV.length + 3}</span>
+                Diagnóstico AEON
+              </a>
+            </li>
           </ul>
           <Link href="/publique" className="btn btn-primary mt-10 w-full">
             Apresentar meu projeto

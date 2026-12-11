@@ -160,6 +160,14 @@ export default async function Home() {
             <p className="mt-6 text-cream/75">Leva menos de um minuto. No final, você recebe uma recomendação inicial de caminho.</p>
           </div>
           <MessageMap whatsapp={settings.whatsapp} frontStatus={frontStatus} />
+          <div className="reveal mx-auto mt-12 flex max-w-3xl flex-col items-center gap-4 border-t border-cream/15 pt-10 text-center sm:flex-row sm:justify-between sm:text-left">
+            <p className="serif text-[1.25rem] leading-snug text-cream md:text-[1.4rem]">
+              Quer uma leitura mais completa? Faça o <em>Diagnóstico AEON</em>.
+            </p>
+            <a href="/diagnostico" className="btn btn-light shrink-0">
+              Fazer o diagnóstico
+            </a>
+          </div>
         </div>
       </section>
 

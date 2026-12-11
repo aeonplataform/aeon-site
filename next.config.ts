@@ -26,6 +26,14 @@ const nextConfig: NextConfig = {
       { source: "/admin/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
     ];
   },
+  async rewrites() {
+    return [
+      // Diagnóstico AEON: página independente em /diagnostico (arquivos em public/diagnostico)
+      { source: "/diagnostico", destination: "/diagnostico/index.html" },
+      // Endereços antigos de imagens do diagnóstico continuam funcionando
+      { source: "/assets/:path*", destination: "/diagnostico/assets/:path*" },
+    ];
+  },
   async redirects() {
     // Endereços do AEON OS que existiam em aeonplataform.com.br continuam levando ao painel de gestão.
     return [
@@ -36,6 +44,8 @@ const nextConfig: NextConfig = {
       { source: "/servicos.html", destination: "/ecossistema", permanent: true },
       { source: "/editora.html", destination: "/", permanent: true },
       { source: "/privacidade.html", destination: "/privacidade", permanent: true },
+      { source: "/diagnostico.html", destination: "/diagnostico", permanent: true },
+      { source: "/diagnostico/index.html", destination: "/diagnostico", permanent: true },
     ];
   },
 };

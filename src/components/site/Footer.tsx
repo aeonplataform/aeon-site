@@ -24,6 +24,7 @@ export function Footer({ settings }: { settings: Settings }) {
           <ul className="space-y-3">
             <li><Link className="hover:text-cream" href="/livros">Obras</Link></li>
             <li><Link className="hover:text-cream" href="/publique">Apresentar meu projeto</Link></li>
+            <li><a className="hover:text-cream" href="/diagnostico">Diagnóstico AEON</a></li>
             <li><Link className="hover:text-cream" href="/contato">Contato</Link></li>
           </ul>
         </nav>

@@ -21,7 +21,8 @@ export const DEFAULT_SETTINGS: Settings = {
   founder_bio: FOUNDER_BIO,
   founder_photo_url: "/images/larissa-juliana.webp",
   cofounder_name: "Thierry",
-  cofounder_bio: "",
+  cofounder_bio:
+    "Thierry compartilha da convicção de que grandes mensagens precisam de estruturas sólidas para alcançar seu propósito.\n\nAo lado de Larissa Juliana, participa da construção da AEON com uma visão que une propósito, estratégia e excelência, acreditando que aquilo que nasce no coração de Deus merece ser desenvolvido com intencionalidade, responsabilidade e cuidado.\n\nJuntos, carregam o desejo de construir um ecossistema que não apenas materialize mensagens, mas estabeleça legados capazes de atravessar gerações.",
   cofounder_photo_url: "",
   founders_photo_url: "/images/fundadores/larissa-e-thierry.webp",
   home_strip: [

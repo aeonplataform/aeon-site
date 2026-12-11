@@ -1,0 +1,11 @@
+/* Diagnóstico AEON no computador: a experiência continua em coluna, com a marca ao redor. */
+body{background:linear-gradient(180deg,#dfe8ef 0%,#e9e5e1 45%,#f1e6d9 100%) fixed}
+.top a{display:inline-flex}
+.side{display:none}
+@media (min-width:1100px){
+  .side{display:block;position:fixed;left:max(40px,calc(50vw - 240px - 380px));top:50%;transform:translateY(-50%);width:300px;color:#254b64}
+  .side-k{margin:0 0 18px;font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:700;color:#44729a}
+  .side-t{margin:0;font-family:"Bodoni Moda",Didot,Georgia,serif;font-style:italic;font-size:30px;line-height:1.2;color:#173c56}
+  .side-d{margin:18px 0 26px;font-size:14px;line-height:1.6;color:#55677a}
+  .side-a{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:#173c56;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px}
+}
