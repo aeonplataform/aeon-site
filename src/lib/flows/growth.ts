@@ -149,7 +149,7 @@ export const growth: Flow = {
     {
       id: "investimento",
       kind: "single",
-      title: "O acompanhamento exige investimento mensal. Você está considerando investir a partir de R$ 2.797 para desenvolver seus projetos?",
+      title: "O acompanhamento exige investimento mensal. Você está considerando investir em um acompanhamento assim para desenvolver seus projetos?",
       hint: "Sua resposta não encerra a conversa. Ela só nos ajuda a indicar o caminho certo.",
       options: ["Sim, estou considerando", "Talvez, quero entender melhor a proposta", NOT_NOW],
       note: (a) =>
