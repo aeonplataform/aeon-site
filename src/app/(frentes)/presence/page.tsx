@@ -7,8 +7,8 @@ import { ContentLab } from "@/components/presence/ContentLab";
 import { Hero } from "@/components/presence/Hero";
 import { Journey } from "@/components/presence/Journey";
 import { Organize } from "@/components/presence/Organize";
+import { Paths } from "@/components/presence/Paths";
 import { Pillars } from "@/components/presence/Pillars";
-import { Plans } from "@/components/presence/Plans";
 import "./presence.css";
 
 const title = "AEON Presence: gestão estratégica de presença digital";
@@ -33,7 +33,7 @@ export default function Presence() {
       <Pillars />
       <ContentLab />
       <Journey />
-      <Plans />
+      <Paths />
       <AiPreview />
       <Cases />
       <section className="pr-final" aria-labelledby="presence-final">

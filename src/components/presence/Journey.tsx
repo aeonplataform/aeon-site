@@ -76,7 +76,7 @@ const ART = [
     {Array.from({ length: 28 }, (_, d) => (
       <i key={d} data-on={[1, 3, 5, 8, 10, 12, 15, 17, 19, 22, 24, 26].includes(d) ? (d % 3) + 1 : 0} />
     ))}
-    <small>Doze pautas no mês</small>
+    <small>Pautas do mês</small>
   </div>,
   <div key="4" className="pr-a pr-a-make">
     <span>Roteiro</span>
