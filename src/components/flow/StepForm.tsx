@@ -71,7 +71,7 @@ export function StepForm({ product, onDone, success, initial, className = "" }: 
   useEffect(() => {
     if (at < 0 && state !== "done") return;
     heading.current?.focus({ preventScroll: true });
-    heading.current?.closest(".flow")?.scrollIntoView({ block: "start", behavior: "auto" });
+    heading.current?.closest(".flow")?.scrollIntoView({ block: "start", behavior: "instant" });
   }, [at, state]);
 
   const save = useCallback(
