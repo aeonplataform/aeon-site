@@ -3,7 +3,7 @@ import type { Flow } from "./types";
 /** Candidatura ao 12 Vozes. A seleção é feita por pessoas da equipe AEON, nunca automaticamente. */
 export const dozevozes: Flow = {
   product: "12vozes",
-  version: "1",
+  version: "2",
   minutes: 8,
   intro: {
     title: "Queremos conhecer a mulher por trás da mensagem.",
@@ -62,8 +62,8 @@ export const dozevozes: Flow = {
     {
       id: "investimento",
       kind: "single",
-      title: "Você está considerando investir em um programa de desenvolvimento autoral e coautoria na faixa de R$ 3.999 a R$ 4.999?",
-      options: ["Sim, estou considerando", "Tenho interesse, mas preciso conhecer as condições", "Não neste momento"],
+      title: "O 12 Vozes é um programa pago de desenvolvimento autoral e coautoria. Você está disposta a investir para participar?",
+      options: ["Sim, estou disposta", "Tenho interesse, mas preciso conhecer as condições", "Não neste momento"],
     },
   ],
 };
