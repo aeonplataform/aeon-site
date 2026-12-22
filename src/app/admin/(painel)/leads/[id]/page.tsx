@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { AdminForm, DeleteButton } from "@/components/admin/ui";
 import { deleteLead, updateLead } from "@/lib/admin/actions";
 import { requireStaff } from "@/lib/admin/auth";
-import { LEAD_KIND, LEAD_STATUS, type Lead, type LeadStatus } from "@/lib/types";
+import { LEAD_KIND, LEAD_STATUS, leadAnswers, type Lead, type LeadStatus } from "@/lib/types";
 
 export default async function LeadPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -24,7 +24,7 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
     ["Instagram", l.instagram],
     ["Cidade e estado", l.city_state],
     ["Projeto de coautoria", project],
-    ...Object.entries(l.answers ?? {}),
+    ...leadAnswers(l),
   ];
   const origin: [string, string | null][] = [
     ["Data de entrada", new Date(l.created_at).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })],
