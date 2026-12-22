@@ -7,7 +7,10 @@ import { useEffect, useState } from "react";
 const KEY = "aeon_consentimento";
 type Choice = "todos" | "essenciais" | null;
 
-/** Banner de cookies (LGPD). Google Analytics e Meta Pixel só carregam após aceite. */
+/**
+ * Banner de cookies (LGPD). Google Analytics e Meta Pixel só carregam após aceite.
+ * autoConfig desligado: o Pixel não lê sozinho textos de botões, que nos formulários são respostas da pessoa.
+ */
 export function Consent({
   gaId,
   pixelId,
@@ -67,7 +70,7 @@ export function Consent({
       )}
       {allowed && pixelId && (
         <Script id="meta-pixel" strategy="afterInteractive">
-          {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',${JSON.stringify(pixelId)});fbq('track','PageView');`}
+          {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('set','autoConfig',false,${JSON.stringify(pixelId)});fbq('init',${JSON.stringify(pixelId)});fbq('track','PageView');`}
         </Script>
       )}
 
