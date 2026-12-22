@@ -43,7 +43,7 @@ export function Experience() {
             </div>
           ))}
         </div>
-        <p className="vz-note mt-3 hidden min-h-[1.3rem] text-[#6b584e] lg:block">{EXPERIENCE[stage].image.caption}</p>
+        <p className="vz-note mt-3 hidden text-[#6b584e] lg:block">Imagens conceituais.</p>
         <div className="flex items-center justify-between lg:mt-3">
           <div className="vz-meter">
             {WAVE.map((h, i) => (
@@ -57,12 +57,9 @@ export function Experience() {
       <div className="lg:col-span-7">
         {EXPERIENCE.map((s, g) => (
           <section key={s.title} aria-label={s.title} className={g ? "mt-20 lg:mt-36" : "mt-6 lg:mt-[12vh]"}>
-            <figure className="mb-8 lg:mb-0">
-              <div className="relative aspect-[5/4] overflow-hidden lg:hidden">
+            <div className="relative mb-8 aspect-[5/4] overflow-hidden lg:hidden">
                 <Image src={s.image.src} alt={s.image.alt} fill sizes="(min-width: 1024px) 1px, 100vw" className="object-cover" style={{ objectPosition: s.image.position }} />
               </div>
-              {s.image.caption && <figcaption className="vz-note mt-3 text-[#6b584e] lg:sr-only">{s.image.caption}</figcaption>}
-            </figure>
             <h3 className="vz-label text-[#6b584e]">{s.title}</h3>
             <ul className="mt-5">
               {s.items.map((item, i) => {

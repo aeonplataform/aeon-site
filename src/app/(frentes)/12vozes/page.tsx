@@ -71,7 +71,7 @@ export default function DozeVozes() {
       <section className="lg:grid lg:grid-cols-12">
         <div className="relative aspect-[4/5] overflow-hidden sm:aspect-[16/11] lg:sticky lg:top-20 lg:col-span-5 lg:aspect-auto lg:h-[calc(100svh-5rem)]">
           <div className="absolute inset-0">
-            <Image src={img("leitura")} alt="Mãos de uma mulher segurando um livro aberto, na penumbra" fill sizes="(min-width: 1024px) 42vw, 100vw" className="vz-drift object-cover" />
+            <Image src={img("livro-aberto")} alt="Mãos de uma mulher segurando um livro aberto, na penumbra" fill sizes="(min-width: 1024px) 42vw, 100vw" className="vz-drift object-cover" />
           </div>
         </div>
         <div className="px-5 py-20 md:px-12 md:py-32 lg:col-span-7 lg:px-20 lg:py-44">
@@ -170,11 +170,11 @@ export default function DozeVozes() {
         <div className="wrap py-24 md:py-40">
           <h2 className="vz-title vz-h2 max-w-4xl text-[#2a1021]">Para mulheres cristãs que carregam uma mensagem e desejam compartilhá-la.</h2>
           <div className="mt-14 gap-16 md:mt-24 lg:grid lg:grid-cols-12">
-            <figure className="hidden lg:col-span-4 lg:block">
+            <figure className="mb-14 lg:col-span-4 lg:mb-0">
               <div className="relative aspect-[4/5] overflow-hidden">
-                <Image src="/images/autoras/zetty-solidade.webp" alt="Zetty Solidade sorrindo com o seu livro nas mãos" fill sizes="(min-width: 1024px) 30vw, 1px" className="object-cover object-[50%_35%]" />
+                <Image src={img("juntas")} alt="Duas mulheres lado a lado, de braços entrelaçados" fill sizes="(min-width: 1024px) 30vw, 100vw" className="object-cover object-[50%_40%]" />
               </div>
-              <figcaption className="vz-note mt-3 text-[#6b584e]">Zetty Solidade, autora publicada pela AEON</figcaption>
+              <figcaption className="vz-note mt-3 text-[#6b584e]">Imagem conceitual.</figcaption>
             </figure>
             <div className="lg:col-span-7 lg:col-start-6">
               <p className="text-[1.05rem] font-semibold text-[#2a1021]">Mulheres que querem:</p>

@@ -104,12 +104,14 @@ header[data-front="12vozes"] .btn-primary:hover {
   line-height: 0.93;
 }
 
-/* As doze vozes: sete rostos e cinco linhas ainda sem dona */
+/* Doze linhas, uma imagem só: cada linha revela a sua parte da mesma cena */
 .vz-wave {
+  --gap: 5px;
+  container-type: size;
   display: flex;
-  height: clamp(230px, 38svh, 330px);
+  height: clamp(270px, 42svh, 370px);
   align-items: center;
-  gap: 5px;
+  gap: var(--gap);
 }
 .vz-bar {
   position: relative;
@@ -120,22 +122,29 @@ header[data-front="12vozes"] .btn-primary:hover {
   border-radius: 999px;
   animation: vz-grow 1.3s var(--ease-editorial) both;
   animation-delay: calc(var(--i) * 70ms + 200ms);
-  transition: flex-grow 1.1s var(--ease-editorial);
 }
-.vz-bar.is-on {
-  flex-grow: 3.6;
+.vz-slice {
+  position: absolute;
+  top: calc((100 - var(--n)) * -0.5cqh);
+  left: calc(var(--i) * (100cqw + var(--gap)) / -12);
+  width: 100cqw;
+  height: 100cqh;
 }
-.vz-bar-open {
-  flex: 0 0 3px;
-  background: var(--vz-gold);
+.vz-scene {
+  opacity: 0;
+  transition: opacity 1.1s var(--ease-editorial);
+  transition-delay: calc(var(--i) * 70ms);
+}
+.vz-scene.is-on {
+  opacity: 1;
 }
 @media (min-width: 768px) {
   .vz-hero h1 {
     font-size: min(8vw, 8rem);
   }
   .vz-wave {
-    height: clamp(380px, 62svh, 600px);
-    gap: 10px;
+    --gap: 10px;
+    height: clamp(420px, 68svh, 660px);
   }
 }
 @keyframes vz-grow {
@@ -268,7 +277,7 @@ header[data-front="12vozes"] .btn-primary:hover {
   .vz-bar {
     animation: none;
   }
-  .vz-bar,
+  .vz-scene,
   .vz-step,
   .vz-swap,
   .vz-meter span {
