@@ -10,6 +10,8 @@ export type Product = {
   formPath: string;
   resultPath?: string;
   cta: string;
+  /** Versão curta da chamada, para o cabeçalho em telas estreitas. */
+  ctaShort: string;
   /** Texto curto usado na página Ecossistema. */
   summary: string;
 };
@@ -23,6 +25,7 @@ export const PRODUCTS: Record<ProductKey, Product> = {
     formPath: "/presence/diagnostico",
     resultPath: "/presence/resultado",
     cta: "Fazer meu diagnóstico",
+    ctaShort: "Diagnóstico",
     summary: "Posicionamento, narrativa e conteúdo para quem carrega uma mensagem e quer comunicá-la com clareza no digital.",
   },
   growth: {
@@ -33,6 +36,7 @@ export const PRODUCTS: Record<ProductKey, Product> = {
     formPath: "/growth/analise-estrategica",
     resultPath: "/growth/resultado",
     cta: "Solicitar minha análise",
+    ctaShort: "Análise",
     summary: "Acompanhamento para transformar visão em projetos, metodologias e produtos bem estruturados.",
   },
   studio: {
@@ -42,6 +46,7 @@ export const PRODUCTS: Record<ProductKey, Product> = {
     path: "/studio",
     formPath: "/studio/orcamento",
     cta: "Solicitar orçamento",
+    ctaShort: "Orçamento",
     summary: "Sites, páginas de vendas, identidades visuais e plataformas à altura do que você entrega.",
   },
   "12vozes": {
@@ -51,6 +56,7 @@ export const PRODUCTS: Record<ProductKey, Product> = {
     path: "/12vozes",
     formPath: "/12vozes/candidatura",
     cta: "Quero me candidatar",
+    ctaShort: "Candidatura",
     summary: "Doze mulheres, uma obra coletiva e uma jornada para desenvolver a própria voz.",
   },
 };
