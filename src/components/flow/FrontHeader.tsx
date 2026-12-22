@@ -29,7 +29,10 @@ export function FrontHeader() {
         </div>
         {landing && (
           <CtaLink product={product.key} place="cabecalho" className="btn btn-primary min-h-11 shrink-0 px-4 text-[0.72rem] md:px-6">
-            {product.cta}
+            <span className="sm:hidden" aria-hidden>
+              {product.ctaShort}
+            </span>
+            <span className="sr-only sm:not-sr-only">{product.cta}</span>
           </CtaLink>
         )}
       </div>
