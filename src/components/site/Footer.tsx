@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PRODUCTS } from "@/lib/products";
 import type { Settings } from "@/lib/types";
 import { CookiePreferencesButton } from "./Consent";
 import { Logo } from "./Logo";
@@ -20,6 +21,9 @@ export function Footer({ settings }: { settings: Settings }) {
             <li><Link className="hover:text-cream" href="/sobre">Sobre a AEON</Link></li>
             <li><Link className="hover:text-cream" href="/metodo">Método AEON</Link></li>
             <li><Link className="hover:text-cream" href="/ecossistema">Ecossistema</Link></li>
+            {Object.values(PRODUCTS).map((p) => (
+              <li key={p.key}><Link className="hover:text-cream" href={p.path}>{p.name}</Link></li>
+            ))}
           </ul>
           <ul className="space-y-3">
             <li><Link className="hover:text-cream" href="/livros">Obras</Link></li>

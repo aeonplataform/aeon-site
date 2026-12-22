@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { LEAD_KIND, LEAD_STATUS, type Lead } from "@/lib/types";
+import { LEAD_KIND, LEAD_STATUS, leadAnswers, type Lead } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
@@ -27,7 +27,8 @@ export async function GET(request: NextRequest) {
   if (error) return new NextResponse(error.message, { status: 500 });
 
   const leads = (data ?? []) as Lead[];
-  const answerKeys = [...new Set(leads.flatMap((l) => Object.keys(l.answers ?? {})))];
+  const answers = new Map(leads.map((l) => [l.id, Object.fromEntries(leadAnswers(l))]));
+  const answerKeys = [...new Set([...answers.values()].flatMap((a) => Object.keys(a)))];
   const header = [
     "Data de entrada", "Tipo", "Status", "Nome", "E-mail", "WhatsApp", "Instagram", "Cidade/UF",
     ...answerKeys,
@@ -37,7 +38,7 @@ export async function GET(request: NextRequest) {
     [
       new Date(l.created_at).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" }),
       LEAD_KIND[l.kind], LEAD_STATUS[l.status], l.name, l.email, l.whatsapp, l.instagram, l.city_state,
-      ...answerKeys.map((k) => l.answers?.[k]),
+      ...answerKeys.map((k) => answers.get(l.id)?.[k]),
       l.source_page, l.referrer, l.utm_source, l.utm_medium, l.utm_campaign, l.utm_term, l.utm_content, l.notes,
     ].map(cell).join(";"),
   );

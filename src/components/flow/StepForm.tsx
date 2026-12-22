@@ -20,6 +20,8 @@ type Props = {
   onDone?: string;
   /** Confirmação mostrada no lugar do formulário, quando não há devolutiva. */
   success?: React.ReactNode;
+  /** Respostas já marcadas ao começar (exemplo: a oferta em que a pessoa clicou). A pergunta continua aparecendo. */
+  initial?: Answers;
   className?: string;
 };
 
@@ -36,7 +38,7 @@ function readDraft(flow: Flow): Draft | null {
 }
 
 /** Formulário com uma pergunta por vez. As perguntas vêm de src/lib/flows e são validadas de novo no servidor. */
-export function StepForm({ product, onDone, success, className = "" }: Props) {
+export function StepForm({ product, onDone, success, initial, className = "" }: Props) {
   const flow = FLOWS[product];
   const router = useRouter();
   // -1 é a tela inicial; depois das perguntas vem a concordância.
@@ -96,7 +98,7 @@ export function StepForm({ product, onDone, success, className = "" }: Props) {
       setAnswers(from.answers);
       go(Math.min(Math.max(from.at, 0), visibleSteps(flow, from.answers).length));
     } else {
-      setAnswers({});
+      setAnswers(initial ?? {});
       go(0);
     }
     setDraft(null);

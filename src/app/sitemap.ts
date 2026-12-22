@@ -1,13 +1,14 @@
 import type { MetadataRoute } from "next";
 import { getBooks, getCoauthorships } from "@/lib/data";
 import { SITE_URL } from "@/lib/env";
+import { PRODUCTS } from "@/lib/products";
 
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [books, projects] = await Promise.all([getBooks(), getCoauthorships()]);
   const now = new Date();
-  const paths = ["", "/sobre", "/metodo", "/ecossistema", "/livros", "/publique", "/contato", "/privacidade", "/diagnostico", "/links"];
+  const paths = ["", "/sobre", "/metodo", "/ecossistema", "/livros", "/publique", "/contato", "/privacidade", "/diagnostico", "/links", ...Object.values(PRODUCTS).map((p) => p.path)];
   if (projects.some((p) => p.is_current)) paths.push("/coautoria");
   const pages = paths.map((p) => ({
     url: `${SITE_URL}${p}`,

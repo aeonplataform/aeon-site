@@ -140,8 +140,18 @@ export const LEAD_KIND = {
   mapeamento: "Mapeamento",
   coautoria: "Coautoria",
   contato: "Contato",
+  presence: "Presence",
+  growth: "Growth",
+  studio: "Studio",
+  "12vozes": "12 Vozes",
 } as const;
 export type LeadKind = keyof typeof LEAD_KIND;
+
+/** Respostas legíveis de um lead, sem repetir os dados de contato. */
+export function leadAnswers(l: Pick<Lead, "answers" | "answers_view">): [string, string][] {
+  if (l.answers_view?.length) return l.answers_view.filter((v) => !["nome", "whatsapp", "email"].includes(v.id)).map((v) => [v.q, v.a]);
+  return Object.entries(l.answers ?? {}).map(([k, v]) => [k, String(v)]);
+}
 
 export type Lead = {
   id: string;
@@ -152,7 +162,9 @@ export type Lead = {
   whatsapp: string | null;
   instagram: string | null;
   city_state: string | null;
-  answers: Record<string, string>;
+  answers: Record<string, unknown>;
+  /** Perguntas e respostas na ordem do formulário (frentes comerciais). */
+  answers_view?: { id: string; q: string; a: string }[];
   coauthorship_id: string | null;
   source_page: string | null;
   referrer: string | null;

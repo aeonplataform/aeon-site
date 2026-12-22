@@ -4,6 +4,7 @@ import { EcosystemOrbit } from "@/components/site/EcosystemOrbit";
 import { ClosingPaths } from "@/components/site/ui";
 import { WhatsAppLink } from "@/components/site/WhatsAppLink";
 import { getFronts, getSettings } from "@/lib/data";
+import { PRODUCTS } from "@/lib/products";
 
 export const revalidate = 60;
 
@@ -111,6 +112,30 @@ export default async function Ecossistema() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section aria-labelledby="novas-frentes" className="paper">
+        <div className="wrap grid gap-12 py-24 md:py-32 lg:grid-cols-12">
+          <div className="reveal lg:col-span-4">
+            <p className="eyebrow">Além do livro</p>
+            <h2 id="novas-frentes" className="display mt-6 text-[2.2rem] leading-tight md:text-[2.8rem]">
+              Outros caminhos para o que você <em>carrega.</em>
+            </h2>
+          </div>
+          <ul className="border-t border-ink/15 lg:col-span-7 lg:col-start-6">
+            {Object.values(PRODUCTS).map((p) => (
+              <li key={p.key} className="reveal border-b border-ink/15">
+                <Link href={p.path} className="group link-arrow grid gap-2 py-7 sm:grid-cols-[11rem_1fr_auto] sm:items-baseline sm:gap-8">
+                  <span className="display text-[1.45rem] leading-tight">{p.name}</span>
+                  <span className="text-muted">{p.summary}</span>
+                  <span aria-hidden className="hidden text-ink sm:block">
+                    →
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
