@@ -1,0 +1,426 @@
+/* Devolutiva do Presence: leitura calma, como uma carta editorial. */
+.prr {
+  overflow-x: clip;
+  background: linear-gradient(180deg, #dfe9f0, #fff6f6 44rem);
+}
+.prr .display em {
+  font-weight: 400;
+}
+.prr-demo {
+  padding: 0.6rem 1rem;
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--color-ink);
+  background: var(--color-sand);
+}
+.prr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 2rem;
+}
+.prr-small {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+/* Avisos: sem acesso, em análise e recebido */
+.prr-notice {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+  min-height: calc(100svh - 5rem);
+  padding-block: 3.5rem;
+}
+.prr-notice .display {
+  max-width: 14ch;
+  margin: 1rem 0 1.5rem;
+  font-size: clamp(2.3rem, 1.5rem + 3.4vw, 4.4rem);
+  line-height: 1.02;
+}
+.prr-notice p:not(.eyebrow) {
+  max-width: 34rem;
+  margin-top: 1rem;
+  line-height: 1.65;
+}
+.prr-ripple {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(72vw, 420px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+.prr-ripple span {
+  display: grid;
+  place-items: center;
+  width: 30%;
+  aspect-ratio: 1;
+  padding: 0.6rem;
+  border-radius: 50%;
+  font-size: 1.05rem;
+  font-style: italic;
+  line-height: 1.1;
+  text-align: center;
+  color: var(--color-cream);
+  background: var(--color-ink);
+}
+.prr-ripple i {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--color-sky);
+  border-radius: 50%;
+  opacity: 0.35;
+}
+.prr-ripple i:nth-child(2) {
+  inset: 12%;
+  opacity: 0.6;
+}
+.prr-ripple i:nth-child(3) {
+  inset: 24%;
+}
+
+/* Abertura */
+.prr-head {
+  padding-block: 3rem 3.5rem;
+}
+.prr-head .display {
+  margin: 1.1rem 0 2rem;
+  font-size: clamp(2.6rem, 1.6rem + 4.6vw, 5.6rem);
+  line-height: 0.98;
+  overflow-wrap: anywhere;
+}
+.prr-head .display em {
+  display: block;
+}
+.prr-lead {
+  max-width: 46rem;
+  font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.45rem);
+  line-height: 1.6;
+  color: var(--color-ink);
+}
+
+/* Dimensões */
+.prr-map {
+  padding-block: 2rem 5rem;
+}
+.prr-map .display {
+  font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.6rem);
+  line-height: 1.08;
+}
+.prr-map-fig {
+  max-width: 460px;
+  margin: 0 auto 2.5rem;
+}
+.pr-rings-fig {
+  width: 100%;
+  overflow: visible;
+}
+.pr-rings-fig path {
+  fill: none;
+  stroke: #c9d6e0;
+  stroke-width: 20;
+}
+.pr-rings-fig .is-on {
+  stroke: var(--color-sky);
+}
+.pr-rings-fig g path:nth-child(2).is-on {
+  stroke: #3f7090;
+}
+.pr-rings-fig g path:nth-child(3).is-on {
+  stroke: var(--color-ink);
+}
+.pr-rings-fig .is-guide {
+  stroke: none;
+}
+.pr-rings-fig .is-core {
+  fill: var(--color-ink);
+}
+.pr-rings-fig text {
+  font-family: var(--font-accent);
+  font-size: 16px;
+  font-style: italic;
+  text-anchor: middle;
+  fill: var(--color-cream);
+}
+.pr-rings-fig .is-label {
+  font-family: var(--font-title);
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 600;
+  fill: var(--color-ink);
+}
+.prr-dim {
+  padding-block: 1.35rem;
+  border-bottom: 1px solid var(--color-line);
+}
+.prr-dim dt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1.5rem;
+  font-family: var(--font-title);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+.prr-dim dd {
+  max-width: 40rem;
+  margin: 0.5rem 0 0;
+  line-height: 1.6;
+}
+.prr-level {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--color-deep);
+}
+.prr-level svg {
+  width: 44px;
+  fill: #c9d6e0;
+}
+.prr-level .is-on {
+  fill: var(--color-ink);
+}
+
+/* Pontos fortes */
+.prr-strong {
+  color: var(--color-cream);
+  background:
+    linear-gradient(90deg, rgb(23 60 86 / 0.94), rgb(23 60 86 / 0.72)),
+    url("/images/marca/waves.webp") center / cover,
+    var(--color-ink);
+}
+.prr-strong .wrap {
+  padding-block: 4.5rem;
+}
+.prr-strong h2 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-sand);
+}
+.prr-strong ul {
+  display: grid;
+  gap: 2.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.prr-strong h3 {
+  max-width: 18ch;
+  font-size: clamp(1.8rem, 1.4rem + 1.6vw, 2.7rem);
+  line-height: 1.12;
+  color: inherit;
+}
+.prr-strong li p {
+  max-width: 32rem;
+  margin-top: 0.9rem;
+  line-height: 1.6;
+}
+
+/* Gargalos e oportunidades */
+.prr-two {
+  display: grid;
+  gap: 3.5rem;
+  padding-block: 5rem;
+}
+.prr-list .display {
+  font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.6rem);
+  line-height: 1.08;
+}
+.prr-list ul {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.prr-list li {
+  padding: 1.3rem 0 1.3rem 1.4rem;
+  border-left: 3px solid var(--color-sand);
+}
+.prr-list li + li {
+  margin-top: 0.75rem;
+}
+.prr-list.is-oportunidades li {
+  border-color: var(--color-sky);
+}
+.prr-list h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+}
+.prr-list li p {
+  margin-top: 0.4rem;
+  line-height: 1.6;
+}
+
+/* Direcionamento */
+.prr-dir {
+  background: linear-gradient(180deg, #f1e6d9, var(--color-sand));
+}
+.prr-dir .wrap {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: 5rem;
+}
+.prr-dir .display {
+  font-size: clamp(2.2rem, 1.6rem + 2.8vw, 4rem);
+  line-height: 1;
+}
+.prr-dir p {
+  max-width: 44rem;
+  font-size: clamp(1.1rem, 1.02rem + 0.4vw, 1.3rem);
+  line-height: 1.65;
+  color: var(--color-ink);
+}
+
+/* Próximo passo */
+.prr-next {
+  color: var(--color-cream);
+  background: linear-gradient(110deg, #234c69, #2f5f80 55%, #4a7a9c);
+}
+.prr-next .wrap {
+  display: grid;
+  gap: 3rem;
+  align-items: end;
+  padding-block: 5.5rem;
+}
+.prr-next .display {
+  max-width: 16ch;
+  font-size: clamp(2.2rem, 1.6rem + 2.6vw, 3.9rem);
+  line-height: 1.03;
+  color: inherit;
+}
+.prr-next .display + p {
+  max-width: 36rem;
+  margin-top: 1.5rem;
+  line-height: 1.65;
+}
+.prr-save {
+  color: inherit;
+  border: 1px solid rgb(255 246 246 / 0.6);
+}
+.prr-save:hover {
+  background: rgb(255 246 246 / 0.12);
+}
+.prr-path {
+  padding: 1.8rem;
+  color: var(--color-ink);
+  background: #fffdfb;
+  box-shadow: 0 40px 60px -30px rgb(18 44 64 / 0.7);
+}
+.prr-path p:first-child {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+.prr-path h3 {
+  margin: 0.35rem 0 0.9rem;
+  font-size: 1.9rem;
+  line-height: 1.1;
+}
+.prr-path p {
+  line-height: 1.6;
+}
+
+/* Fontes e limites */
+.prr-notes {
+  display: grid;
+  gap: 2rem;
+  padding-block: 3.5rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.prr-notes h2 {
+  margin-bottom: 0.6rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+.prr-notes p + p {
+  margin-top: 0.6rem;
+}
+.prr-notes ul {
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+
+@media (max-width: 640px) {
+  .prr-actions .btn {
+    width: 100%;
+    padding-inline: 0.75rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    text-align: center;
+  }
+}
+@media (min-width: 960px) {
+  .prr-notice {
+    grid-template-columns: 1.15fr 1fr;
+  }
+  .prr-map {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .prr-map-fig {
+    position: sticky;
+    top: 7rem;
+    width: 100%;
+  }
+  .prr-strong ul,
+  .prr-two,
+  .prr-notes {
+    grid-template-columns: 1fr 1fr;
+  }
+  .prr-strong ul,
+  .prr-two {
+    gap: 5rem;
+  }
+  .prr-two .is-oportunidades {
+    margin-top: 5rem;
+  }
+  .prr-dir .wrap {
+    grid-template-columns: 5fr 7fr;
+    gap: 5rem;
+  }
+  .prr-next .wrap {
+    grid-template-columns: 7fr 5fr;
+    gap: 5rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .prr-ripple.is-waiting i {
+    animation: prr-ripple 3.6s ease-out infinite;
+  }
+  .prr-ripple.is-waiting i:nth-child(2) {
+    animation-delay: 1.2s;
+  }
+  .prr-ripple.is-waiting i:nth-child(3) {
+    animation-delay: 2.4s;
+  }
+  .pr-rings-fig .is-on {
+    animation: prr-on 0.7s calc(var(--n) * 70ms) both;
+  }
+}
+@keyframes prr-ripple {
+  from {
+    transform: scale(0.35);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.05);
+    opacity: 0;
+  }
+}
+@keyframes prr-on {
+  from {
+    opacity: 0;
+  }
+}

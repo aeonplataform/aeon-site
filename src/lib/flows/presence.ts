@@ -50,7 +50,7 @@ export const presence: Flow = {
       id: "mensagem",
       kind: "textarea",
       title: "Se você pudesse resumir aquilo que comunica em uma frase, o que diria?",
-      hint: "Não precisa ser perfeita. Escreva como falaria para um amigo.",
+      hint: "Não precisa ser perfeita. Escreva como falaria para alguém próximo.",
       skip: "Ainda não tenho clareza sobre isso",
     },
     {

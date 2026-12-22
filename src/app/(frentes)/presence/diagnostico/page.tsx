@@ -3,6 +3,8 @@ import Image from "next/image";
 import { StepForm } from "@/components/flow/StepForm";
 import "./diagnostico.css";
 
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: { absolute: "Diagnóstico de presença digital | AEON Presence" },
   description: "Em poucos minutos, conte sobre sua atuação, seu momento e a maneira como você tem se comunicado.",
