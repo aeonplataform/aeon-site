@@ -1,6 +1,6 @@
 /* AEON Growth: areia, reboco e azul. A página vai do desenho (visão) à obra (construção). */
 .gr {
-  --gr-wall: #dfd3c4;
+  --gr-wall: #dbd1c7;
   --gr-sand: #e3d2bc;
   --gr-soft: #f4ece2;
   overflow-x: clip;
@@ -143,8 +143,12 @@
     top: 53%;
   }
   .gr-tag--digital {
-    left: 20%;
-    top: 85.5%;
+    left: 10%;
+    top: 84%;
+    width: min-content;
+    min-width: 5.2em;
+    text-align: center;
+    white-space: normal;
   }
   .gr-tag--mentoria {
     left: 33%;
@@ -194,6 +198,11 @@
   }
   .gr-tag {
     font-size: clamp(1rem, 1.35vw, 1.4rem);
+  }
+}
+@media (min-width: 1500px) {
+  .gr-h1 {
+    max-width: 10em;
   }
 }
 
@@ -277,7 +286,7 @@
   position: absolute;
   left: 20px;
   top: 2.2rem;
-  font-size: clamp(3rem, 1.6rem + 6.4vw, 7rem);
+  font-size: clamp(3rem, 2rem + 4vw, 5.4rem);
 }
 .gr-layer--plan .gr-pass-title {
   color: var(--color-cream);
@@ -822,7 +831,8 @@
   margin-top: 0.6rem;
   max-width: 40rem;
 }
-.gr-doc-now p {
+.gr-doc .gr-doc-now p {
+  max-width: 54rem;
   font-family: var(--font-accent);
   font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem);
   line-height: 1.35;
@@ -897,4 +907,8 @@
   .gr-poss-list h3 {
     transition: none;
   }
+}
+
+.gr-res {
+  min-height: calc(100svh - 5rem);
 }
