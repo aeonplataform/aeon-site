@@ -2,19 +2,19 @@ const IMG = "/images/studio";
 
 export type Tela = { nome: string; origem: string; img: string; alt: string; formato: "larga" | "celular" };
 
-const ESTUDO = "Estudo conceitual";
+const EXEMPLO = "Exemplo ilustrativo";
 
-/** Galeria de possibilidades. `origem` diz sempre se a tela é de um projeto real ou um estudo da AEON. */
+/** Galeria de possibilidades. `origem` diz sempre se a tela é de um projeto real ou um exemplo ilustrativo criado pela AEON. */
 export const TELAS: Tela[] = [
   { nome: "Páginas de vendas para mentorias", origem: "Projeto real, mentoria de Larissa Juliana", img: `${IMG}/tela-vendas.webp`, alt: "Seção da página de vendas da mentoria individual", formato: "larga" },
-  { nome: "Páginas para eventos e conferências", origem: ESTUDO, img: `${IMG}/tela-evento.webp`, alt: "Estudo de página de evento no celular, em tom terracota", formato: "celular" },
+  { nome: "Páginas para eventos e conferências", origem: EXEMPLO, img: `${IMG}/tela-evento.webp`, alt: "Estudo de página de evento no celular, em tom terracota", formato: "celular" },
   { nome: "Sites de igrejas e ministérios", origem: "Projeto real, Amigas na Sala", img: `${IMG}/tela-ministerio.webp`, alt: "Seção Território do site Amigas na Sala", formato: "larga" },
   { nome: "Páginas de lançamento de livros", origem: "Projeto real, site da AEON", img: `${IMG}/tela-livro.webp`, alt: "Página do livro Despertar da Noiva no celular", formato: "celular" },
-  { nome: "Páginas de cursos", origem: ESTUDO, img: `${IMG}/tela-curso.webp`, alt: "Estudo de página de curso de escrita", formato: "larga" },
-  { nome: "Sites pessoais e profissionais", origem: ESTUDO, img: `${IMG}/tela-pessoal.webp`, alt: "Estudo de site para uma profissional, no celular", formato: "celular" },
+  { nome: "Páginas de cursos", origem: EXEMPLO, img: `${IMG}/tela-curso.webp`, alt: "Estudo de página de curso de escrita", formato: "larga" },
+  { nome: "Sites pessoais e profissionais", origem: EXEMPLO, img: `${IMG}/tela-pessoal.webp`, alt: "Estudo de site para uma profissional, no celular", formato: "celular" },
   { nome: "Sites institucionais para empresas", origem: "Projeto real, site da AEON", img: `${IMG}/tela-empresa.webp`, alt: "Página do Método AEON no computador", formato: "larga" },
   { nome: "Formulários de candidatura", origem: "Projeto real, mentoria de Larissa Juliana", img: `${IMG}/tela-candidatura.webp`, alt: "Primeira pergunta do formulário de candidatura da mentoria", formato: "celular" },
-  { nome: "Portfólios digitais", origem: ESTUDO, img: `${IMG}/tela-portfolio.webp`, alt: "Estudo de portfólio para um estúdio", formato: "larga" },
+  { nome: "Portfólios digitais", origem: EXEMPLO, img: `${IMG}/tela-portfolio.webp`, alt: "Estudo de portfólio para um estúdio", formato: "larga" },
   { nome: "Plataformas de membros", origem: "Projeto real, dados fictícios", img: `${IMG}/tela-membros.webp`, alt: "Quadro de etapas do portal da cliente AEON", formato: "larga" },
   { nome: "Plataformas de gestão", origem: "Projeto real, dados fictícios", img: `${IMG}/tela-gestao.webp`, alt: "Lista de tarefas do painel AEON Gestão", formato: "larga" },
 ];
@@ -133,7 +133,6 @@ export const SITE_INCLUI = [
 export const SOLUCOES_MAIORES = [
   {
     nome: "Branding",
-    preco: "R$ 3.497",
     slug: "identidade-visual",
     texto: "Desenvolvimento de marcas pessoais, empresariais, ministeriais e autorais.",
     img: "/images/marca/caixa2.webp",
@@ -142,9 +141,8 @@ export const SOLUCOES_MAIORES = [
   },
   {
     nome: "Plataforma de membros",
-    preco: "R$ 3.997",
     slug: "plataforma-de-membros",
-    texto: "Ambientes digitais personalizados para mentorias, cursos e comunidades. O valor depende das funcionalidades contratadas.",
+    texto: "Ambientes digitais personalizados para mentorias, cursos e comunidades.",
     possibilidades: [
       "Área de boas-vindas",
       "Acesso individual",
@@ -160,7 +158,6 @@ export const SOLUCOES_MAIORES = [
   },
   {
     nome: "Plataformas de gestão",
-    preco: "R$ 5.997",
     slug: "plataforma-de-gestao",
     texto: "Sistemas personalizados para organizar projetos, clientes, processos e operações.",
     possibilidades: ["Cadastro de clientes", "Gestão de projetos", "Painéis de acompanhamento", "CRM", "Checklists", "Formulários", "Biblioteca de documentos", "Organização de tarefas"],
@@ -168,4 +165,11 @@ export const SOLUCOES_MAIORES = [
     alt: "Lista de tarefas do painel AEON Gestão",
     legenda: "AEON Gestão, com dados fictícios.",
   },
+];
+
+/** Acompanhamento após a entrega. Planos, horas e valores ficam só no painel e nas propostas. */
+export const CUIDADOS = [
+  { nome: "Cuidar", texto: "Suporte, monitoramento básico e pequenas alterações, para que tudo continue funcionando." },
+  { nome: "Atualizar", texto: "Textos, imagens e páginas acompanham as novidades do seu trabalho." },
+  { nome: "Evoluir", texto: "Análise básica de desempenho para decidir, com você, o próximo passo do projeto." },
 ];

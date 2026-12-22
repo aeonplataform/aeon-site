@@ -8,7 +8,7 @@ import "../studio.css";
 
 export const metadata: Metadata = {
   title: { absolute: "Solicitar orçamento | AEON Studio" },
-  description: "Conte o que você deseja construir e veja o valor inicial da solução escolhida.",
+  description: "Conte o que você deseja construir e receba uma proposta da equipe do AEON Studio.",
   alternates: { canonical: "/studio/orcamento" },
 };
 

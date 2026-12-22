@@ -17,26 +17,22 @@ const MARCA = SOLUCOES["identidade-visual"];
 const MEMBROS = SOLUCOES["plataforma-de-membros"];
 const GESTAO = SOLUCOES["plataforma-de-gestao"];
 
-const PRECO: Record<string, string> = {
-  [PAGINA]: "A página de vendas custa R$ 997, com até oito seções e textos inclusos.",
-  [SITE]: "O site institucional custa R$ 1.997, com até quatro páginas e textos inclusos.",
-  [MARCA]: "A identidade visual começa em R$ 3.497. O valor final depende do escopo.",
-  [MEMBROS]: "A plataforma de membros começa em R$ 3.997. O valor final depende das funcionalidades.",
-  [GESTAO]: "A plataforma de gestão começa em R$ 5.997. O valor final depende das funcionalidades.",
+const NOTA: Record<string, string> = {
+  [MEMBROS]: "Vamos fazer algumas perguntas a mais para entender a plataforma.",
+  [GESTAO]: "Vamos fazer algumas perguntas a mais para entender o sistema.",
   [SOLUCOES["ainda-nao-sei"]]: "Sem problema. Com as suas respostas, a equipe indica a solução mais adequada.",
 };
 
 const plataforma = (a: Answers) => a.solucao === MEMBROS || a.solucao === GESTAO;
-const MAIS_PAGINAS = "Mais de quatro";
 const NENHUMA = "Nenhuma por enquanto";
 
 export const studio: Flow = {
   product: "studio",
-  version: "1",
+  version: "2",
   minutes: 3,
   intro: {
     title: "Conte o que você deseja construir.",
-    text: "Poucas perguntas, e você já vê o valor inicial da solução que escolher.",
+    text: "Com as suas respostas, nossa equipe prepara uma proposta para o seu projeto.",
     button: "Começar meu orçamento",
   },
   consent: CONSENT_PLAIN,
@@ -57,7 +53,7 @@ export const studio: Flow = {
       kind: "single",
       title: "O que você deseja desenvolver?",
       options: Object.values(SOLUCOES),
-      note: (a) => (typeof a.solucao === "string" ? PRECO[a.solucao] : undefined),
+      note: (a) => (typeof a.solucao === "string" ? NOTA[a.solucao] : undefined),
     },
 
     // Soluções pontuais: uma pergunta para entender o tamanho do trabalho.
@@ -73,9 +69,8 @@ export const studio: Flow = {
       id: "site_paginas",
       kind: "single",
       title: "Quantas páginas você imagina para o site?",
-      options: ["Até quatro", MAIS_PAGINAS, "Ainda não sei"],
+      options: ["Até quatro", "Mais de quatro", "Ainda não sei"],
       when: (a) => a.solucao === SITE,
-      note: (a) => (a.site_paginas === MAIS_PAGINAS ? "O valor de R$ 1.997 inclui até quatro páginas. As demais entram na sua proposta." : undefined),
     },
     {
       id: "marca_tipo",

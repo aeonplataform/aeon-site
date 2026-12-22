@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { CtaLink } from "@/components/flow/CtaLink";
-import { PAGINA_INCLUI, PROJETOS, SITE_INCLUI, SOLUCOES_MAIORES, type Projeto } from "@/components/studio/dados";
+import { CUIDADOS, PAGINA_INCLUI, PROJETOS, SITE_INCLUI, SOLUCOES_MAIORES, type Projeto } from "@/components/studio/dados";
 import { Galeria } from "@/components/studio/Galeria";
 import { Palco } from "@/components/studio/Palco";
 import type { SolucaoSlug } from "@/lib/flows/studio";
@@ -93,8 +93,8 @@ export default function Studio() {
             O que podemos <em>criar.</em>
           </h2>
           <p>
-            Cada projeto pede um espaço próprio. As telas marcadas como estudo conceitual foram desenhadas por nós para mostrar possibilidades e
-            não representam clientes.
+            Cada projeto pede um espaço próprio. As telas marcadas como exemplo ilustrativo foram desenhadas por nós para mostrar
+            possibilidades e não representam clientes.
           </p>
         </div>
         <Galeria />
@@ -126,13 +126,12 @@ export default function Studio() {
               </div>
             </div>
             <div className="reveal">
-              <h3 className="display h-card st-oferta-nome">Página de vendas</h3>
-              <p className="st-preco">R$ 997</p>
+              <h3 className="display st-oferta-nome">Página de vendas</h3>
               <p className="st-oferta-para">Ideal para apresentar uma mentoria, serviço, curso, evento ou oferta específica.</p>
               <Inclui itens={PAGINA_INCLUI} />
               <p className="st-prazo">
-                <strong>Prazo estimado de sete dias úteis</strong>, contados após briefing completo, pagamento inicial e recebimento dos
-                materiais.
+                <strong>Prazo estimado de sete dias úteis</strong>, contados a partir da confirmação do projeto, com briefing completo e materiais
+                recebidos.
               </p>
               <CtaLink product="studio" place="oferta_pagina" href={orcamento("pagina-de-vendas")} className="btn btn-primary">
                 Quero minha página de vendas
@@ -147,15 +146,14 @@ export default function Studio() {
               ))}
             </div>
             <div className="reveal">
-              <h3 className="display h-card st-oferta-nome">Site institucional</h3>
-              <p className="st-preco">R$ 1.997</p>
+              <h3 className="display st-oferta-nome">Site institucional</h3>
               <p className="st-oferta-para">
                 Ideal para empresas, organizações, igrejas, ministérios e profissionais que precisam apresentar seu trabalho de forma completa.
               </p>
               <Inclui itens={SITE_INCLUI} />
               <p className="st-prazo">
-                <strong>Prazo estimado de quinze dias úteis</strong>, contados após briefing completo, pagamento inicial e recebimento dos
-                materiais.
+                <strong>Prazo estimado de quinze dias úteis</strong>, contados a partir da confirmação do projeto, com briefing completo e materiais
+                recebidos.
               </p>
               <CtaLink product="studio" place="oferta_site" href={orcamento("site-institucional")} className="btn btn-primary">
                 Quero meu site institucional
@@ -165,7 +163,7 @@ export default function Studio() {
 
           <div className="st-condicoes reveal">
             <p>Os dois serviços incluem trinta dias de suporte para correção de problemas dentro do escopo entregue.</p>
-            <p>Domínio, hospedagem, licenças, funcionalidades complexas e custos externos não estão inclusos nos valores anunciados.</p>
+            <p>Domínio, hospedagem, licenças, funcionalidades complexas e custos externos são tratados à parte, na sua proposta.</p>
           </div>
         </div>
       </section>
@@ -180,9 +178,7 @@ export default function Studio() {
               <details key={s.nome} name="st-solucao" open={i === 0}>
                 <summary>
                   <h3 className="display">{s.nome}</h3>
-                  <span className="st-apartir">
-                    <small>A partir de</small> {s.preco}
-                  </span>
+                  <span className="st-sinal" aria-hidden />
                 </summary>
                 <div className="st-lista-corpo">
                   <div>
@@ -209,7 +205,7 @@ export default function Studio() {
           <div className="st-maiores-pe reveal">
             <p>
               As funcionalidades são exemplos do que é possível, e não a lista de um pacote fixo. Integrações avançadas, pagamentos, segurança,
-              permissões, grandes volumes de dados e automações complexas são avaliados tecnicamente e orçados à parte.
+              permissões, grandes volumes de dados e automações complexas passam por uma avaliação técnica antes da proposta.
             </p>
             <CtaLink product="studio" place="personalizadas" className="btn btn-light">
               Quero solicitar uma proposta personalizada
@@ -226,32 +222,15 @@ export default function Studio() {
             </h2>
             <p className="lead">Após a entrega, você pode contratar nosso acompanhamento digital.</p>
           </div>
-          <div className="st-planos reveal">
-            <article>
-              <p className="st-horas" aria-hidden>
-                1h
-              </p>
-              <div>
-                <h3 className="display h-card">Cuidado Digital</h3>
-                <p className="st-mensal">R$ 197 mensais</p>
-                <p>Suporte, monitoramento básico e pequenas alterações, limitadas a uma hora mensal.</p>
-              </div>
-            </article>
-            <article>
-              <p className="st-horas" aria-hidden>
-                3h
-              </p>
-              <div>
-                <h3 className="display h-card">Evolução Digital</h3>
-                <p className="st-mensal">R$ 497 mensais</p>
-                <p>Suporte, atualizações, análise básica de desempenho e evolução de conteúdo, limitadas a três horas mensais.</p>
-              </div>
-            </article>
-          </div>
-          <p className="st-cuidado-nota reveal">
-            Infraestrutura, licenças, horas excedentes e funcionalidades adicionais são orçadas separadamente. Plataformas personalizadas mais
-            complexas recebem uma proposta própria de manutenção.
-          </p>
+          <ul className="st-ritmo reveal">
+            {CUIDADOS.map((c) => (
+              <li key={c.nome}>
+                <h3 className="display h-card">{c.nome}</h3>
+                <p>{c.texto}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="st-cuidado-nota reveal">Plataformas personalizadas mais complexas recebem uma proposta própria de manutenção.</p>
         </div>
       </section>
 

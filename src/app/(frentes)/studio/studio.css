@@ -488,16 +488,8 @@
   margin-top: 3.5rem;
 }
 .st-oferta-nome {
-  font-size: clamp(1.7rem, 1.4rem + 1vw, 2.3rem);
-}
-.st-preco {
-  margin-top: 0.4rem;
-  font-family: var(--font-accent);
-  font-size: clamp(3.9rem, 2.4rem + 7vw, 7rem);
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: var(--color-ink);
-  font-variant-numeric: lining-nums;
+  font-size: clamp(2.7rem, 1.6rem + 5vw, 5.4rem);
+  line-height: 0.96;
 }
 .st-oferta-para {
   max-width: 34rem;
@@ -630,7 +622,6 @@
 }
 .st-lista summary {
   display: flex;
-  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 0.4rem 2rem;
@@ -648,17 +639,29 @@
 .st-lista details[open] h3 {
   color: var(--color-sand);
 }
-.st-apartir {
-  font-family: var(--font-accent);
-  font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.9rem);
-  color: var(--color-cream);
-  font-variant-numeric: lining-nums;
+.st-sinal {
+  position: relative;
+  flex: none;
+  align-self: center;
+  width: 1.5rem;
+  height: 1.5rem;
 }
-.st-apartir small {
-  margin-right: 0.35rem;
-  font-family: var(--font-sans);
-  font-size: 0.86rem;
-  color: rgb(255 246 246 / 0.78);
+.st-sinal::before,
+.st-sinal::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--color-sand);
+  transition: transform 0.5s var(--ease-editorial);
+}
+.st-sinal::after {
+  transform: rotate(90deg);
+}
+.st-lista details[open] .st-sinal::after {
+  transform: none;
 }
 .st-lista-corpo {
   display: grid;
@@ -728,29 +731,22 @@
   display: grid;
   gap: 1.25rem;
 }
-.st-planos {
+.st-ritmo {
   display: grid;
-  gap: 2.5rem;
+  gap: 2rem;
   margin-top: 3rem;
 }
-.st-planos article {
-  display: grid;
-  grid-template-columns: 5.6rem 1fr;
-  gap: 1rem;
+.st-ritmo li {
+  padding-top: 1.25rem;
+  border-top: 1px solid rgb(115 66 33 / 0.35);
 }
-.st-horas {
-  font-family: var(--font-accent);
-  font-style: italic;
-  font-size: 4.2rem;
-  line-height: 0.9;
-  letter-spacing: -0.04em;
+.st-ritmo h3 {
+  font-size: clamp(1.9rem, 1.4rem + 1.6vw, 3rem);
   color: var(--color-brown);
-  font-variant-numeric: lining-nums;
 }
-.st-mensal {
-  margin-block: 0.35rem 0.7rem;
-  font-weight: 600;
-  color: var(--color-brown);
+.st-ritmo p {
+  max-width: 26rem;
+  margin-top: 0.7rem;
 }
 .st-cuidado-nota {
   max-width: 44rem;
@@ -766,16 +762,16 @@
     align-items: end;
     gap: 4rem;
   }
-  .st-planos {
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
+  .st-ritmo {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
     margin-top: 5rem;
   }
-  .st-planos article {
-    grid-template-columns: 11rem 1fr;
+  .st-ritmo li:nth-child(2) {
+    margin-top: 3.5rem;
   }
-  .st-horas {
-    font-size: 8.5rem;
+  .st-ritmo li:nth-child(3) {
+    margin-top: 7rem;
   }
 }
 
