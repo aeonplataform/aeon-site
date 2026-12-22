@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { CtaLink } from "@/components/flow/CtaLink";
 import { CUIDADOS, PAGINA_INCLUI, PROJETOS, SITE_INCLUI, SOLUCOES_MAIORES, type Projeto } from "@/components/studio/dados";
+import { Exemplos } from "@/components/studio/Exemplos";
 import { Galeria } from "@/components/studio/Galeria";
 import { Palco } from "@/components/studio/Palco";
 import type { SolucaoSlug } from "@/lib/flows/studio";
@@ -112,6 +113,8 @@ export default function Studio() {
           ))}
         </div>
       </section>
+
+      <Exemplos />
 
       <section id="ofertas" className="st-ofertas paper" aria-labelledby="st-estrutura">
         <div className="wrap">

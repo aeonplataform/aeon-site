@@ -173,3 +173,39 @@ export const CUIDADOS = [
   { nome: "Atualizar", texto: "Textos, imagens e páginas acompanham as novidades do seu trabalho." },
   { nome: "Evoluir", texto: "Análise básica de desempenho para decidir, com você, o próximo passo do projeto." },
 ];
+
+/** Projetos conceituais, sempre identificados como exemplo ilustrativo. Trocar pelos reais quando existirem. */
+export const EXEMPLOS = [
+  {
+    id: "mentoria",
+    nome: "Mentoria",
+    texto: "Uma página que acolhe antes de explicar, mostra o caminho e leva à candidatura.",
+    alt: "Exemplo de página de mentoria em computador e celular, em azul claro e verde escuro",
+    solucao: "pagina-de-vendas",
+    cta: "Quero uma página assim",
+  },
+  {
+    id: "igreja",
+    nome: "Igreja",
+    texto: "Quem nunca visitou encontra horários, endereço e a sensação de já ser esperado.",
+    alt: "Exemplo de site de igreja em computador e celular, com uma capela iluminada pelo fim da tarde",
+    solucao: "site-institucional",
+    cta: "Quero um site assim",
+  },
+  {
+    id: "empresa",
+    nome: "Empresa",
+    texto: "O trabalho aparece grande, com espaço para ser visto, e o contato fica a um toque.",
+    alt: "Exemplo de site de escritório de arquitetura em computador e celular, com uma casa ao entardecer",
+    solucao: "site-institucional",
+    cta: "Quero um site assim",
+  },
+  {
+    id: "evento",
+    nome: "Evento",
+    texto: "A página já tem o clima do encontro, com programação e inscrição sempre à mão.",
+    alt: "Exemplo de página de evento em computador e celular, com um palco diante de um grande sol laranja",
+    solucao: "pagina-de-vendas",
+    cta: "Quero uma página assim",
+  },
+] as const;
