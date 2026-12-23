@@ -1,5 +1,5 @@
 import { CONSENT_PLAIN } from "./base";
-import type { Flow } from "./types";
+import type { Answers, Flow } from "./types";
 
 export const SOLUCOES = {
   "pagina-de-vendas": "Página de vendas",
@@ -39,9 +39,12 @@ export const SOLUCAO_DO_INTERESSE: Record<string, SolucaoSlug> = {
   "plataforma-de-gestao": "plataforma-de-gestao",
 };
 
+const PLATAFORMAS: readonly string[] = [SOLUCOES["plataforma-de-membros"], SOLUCOES["plataforma-de-gestao"], SOLUCOES["outra-plataforma"]];
+const querPlataforma = (a: Answers) => Array.isArray(a.solucoes) && a.solucoes.some((s) => typeof s === "string" && PLATAFORMAS.includes(s));
+
 export const studio: Flow = {
   product: "studio",
-  version: "3",
+  version: "4",
   minutes: 3,
   intro: {
     title: "O que você deseja construir?",
@@ -69,6 +72,15 @@ export const studio: Flow = {
       hint: "Pode escolher mais de uma.",
       options: Object.values(SOLUCOES),
       exclusive: SOLUCOES["ainda-nao-sei"],
+    },
+    {
+      id: "necessidades",
+      kind: "multi",
+      title: "O que a sua plataforma precisa ter?",
+      hint: "Escolha o que já imagina. Os detalhes ficam para a conversa.",
+      options: ["Aulas e materiais", "Acesso individual para cada pessoa", "Clientes e projetos", "Tarefas e processos", "CRM", "Dashboards", "Pagamentos ou outras integrações", "Ainda não sei"],
+      exclusive: "Ainda não sei",
+      when: querPlataforma,
     },
     {
       id: "objetivo",
