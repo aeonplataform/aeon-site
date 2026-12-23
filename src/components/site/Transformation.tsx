@@ -213,11 +213,11 @@ export function Transformation() {
               </div>
             </div>
             <div className="px-5 pt-1 pb-6 sm:px-8">
-              <p className="text-[0.72rem] tracking-[0.2em] text-muted uppercase">
+              <p className="text-[0.72rem] tracking-[0.2em] text-text uppercase">
                 {m.n} · {m.element}
               </p>
               <p className="display mt-2 text-[1.75rem] leading-none">{m.name}</p>
-              <p className="mt-2 text-[0.96rem] leading-relaxed text-muted">{CAPTIONS[i]}</p>
+              <p className="mt-2 text-[0.96rem] leading-relaxed text-text">{CAPTIONS[i]}</p>
             </div>
           </li>
         ))}

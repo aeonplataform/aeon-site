@@ -1,17 +1,18 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ClosingPaths, authorsOf } from "@/components/site/ui";
 import { getBooks, getSettings } from "@/lib/data";
 import type { Book } from "@/lib/types";
+import { pageMeta } from "@/lib/seo";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: "Obras",
-  description: "Portfólio editorial da AEON: mensagens que ganharam forma e seguem alcançando pessoas.",
-  alternates: { canonical: "/livros" },
-};
+export const generateMetadata = () =>
+  pageMeta({
+    title: "Obras e autoras",
+    description: "Portfólio editorial da AEON: mensagens que ganharam forma e seguem alcançando pessoas.",
+    path: "/livros",
+  });
 
 function Work({ book, size = "md", priority }: { book: Book; size?: "lg" | "md"; priority?: boolean }) {
   const author = book.authors[0];

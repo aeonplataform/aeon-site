@@ -83,6 +83,10 @@ body {
     text-transform: uppercase;
     color: var(--color-blue);
   }
+  /* Sobre a areia, o azul comum perde contraste em letras pequenas. */
+  .bg-sand-light .eyebrow {
+    color: var(--color-deep);
+  }
 
   /* Títulos: Helios em negrito */
   .display {

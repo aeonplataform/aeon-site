@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { PublishForm } from "@/components/forms/PublishForm";
@@ -6,15 +5,16 @@ import { FaqList, SectionLabel } from "@/components/site/ui";
 import { WhatsAppLink } from "@/components/site/WhatsAppLink";
 import { FAQ, FRAGMENTS, METHOD } from "@/lib/content";
 import { getSettings } from "@/lib/data";
+import { pageMeta } from "@/lib/seo";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: "Apresente seu projeto",
-  description:
-    "Você não precisa chegar com um livro pronto. Conte o que você carrega: ministrações, esboços, estudos, anotações ou uma mensagem que ainda não sabe definir.",
-  alternates: { canonical: "/publique" },
-};
+export const generateMetadata = () =>
+  pageMeta({
+    title: "Apresente seu projeto",
+    description: "Você não precisa chegar com um livro pronto. Conte o que você carrega: ministrações, esboços, estudos, anotações ou uma mensagem que ainda não sabe definir.",
+    path: "/publique",
+  });
 
 export default async function Publique({ searchParams }: { searchParams: Promise<{ estacao?: string }> }) {
   const [s, { estacao }] = await Promise.all([getSettings(), searchParams]);

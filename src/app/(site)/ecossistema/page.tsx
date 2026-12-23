@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { TrackedLink } from "@/components/site/TrackedLink";
 import { EcosystemOrbit } from "@/components/site/EcosystemOrbit";
@@ -6,15 +5,17 @@ import { ClosingPaths } from "@/components/site/ui";
 import { WhatsAppLink } from "@/components/site/WhatsAppLink";
 import { AREAS } from "@/lib/areas";
 import { getFronts, getSettings } from "@/lib/data";
+import { pageMeta } from "@/lib/seo";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: "Ecossistema AEON",
-  description:
-    "Conheça as cinco frentes da AEON: Editora, Move, Growth, Studio e Movimento 12 Vozes. Uma mensagem no centro e tudo o que ela pode se tornar.",
-  alternates: { canonical: "/ecossistema" },
-};
+export const generateMetadata = () =>
+  pageMeta({
+    title: "Ecossistema AEON: as cinco frentes",
+    absolute: true,
+    description: "Conheça as cinco frentes da AEON: Editora, Move, Growth, Studio e Movimento 12 Vozes. Uma mensagem no centro e tudo o que ela pode se tornar.",
+    path: "/ecossistema",
+  });
 
 const UNFOLD = [
   { from: "Uma ministração", to: ["um livro", "uma série de conteúdos", "um encontro"] },
