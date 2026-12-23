@@ -10,14 +10,15 @@ export function Candidatura() {
 function Confirmation() {
   return (
     <>
-      <h1 className="vz-title text-[clamp(2.4rem,1.6rem+3.6vw,4rem)] text-[#2a1021]">Sua candidatura foi recebida.</h1>
-      <p className="mt-6 text-[1.1rem] leading-relaxed">Obrigada por compartilhar um pouco da sua história e da mensagem que carrega.</p>
-      <p className="mt-4 text-[1.1rem] leading-relaxed">
-        Nossa equipe avaliará suas respostas e entrará em contato caso exista alinhamento com o projeto e disponibilidade para a primeira edição.
+      <h1 className="vz-title text-[clamp(2.4rem,1.6rem+3.6vw,4rem)] text-[#2a1021]">Sua história merece ser ouvida.</h1>
+      <p className="mt-6 text-[1.1rem] leading-relaxed">
+        Recebemos sua candidatura. Nossa equipe irá conhecer suas respostas e entrar em contato para conversar sobre a possibilidade de construirmos essa
+        história juntas.
       </p>
+      <p className="mt-4 text-[1.1rem] leading-relaxed">Obrigada por compartilhar um pouco daquilo que você carrega.</p>
       <p className="mt-10">
-        <Link href="/livros" className="link-line font-semibold text-[#2a1021]">
-          Conhecer as obras publicadas pela AEON
+        <Link href="/12vozes" className="link-line font-semibold text-[#2a1021]">
+          Voltar para a página do movimento
         </Link>
       </p>
     </>
