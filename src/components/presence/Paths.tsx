@@ -9,63 +9,60 @@ type Plan = {
   image: string;
   alt: string;
   includes: string;
-  /** Entregáveis com quantidade definida. */
-  counted: [string, string, string?][];
   items: string[];
-  note?: string;
+  /** Quem faz o quê nesta modalidade. */
+  role: string;
   cta: string;
 };
 
+/** Sem quantidades nem valores: volumes de produção e condições ficam na proposta comercial, depois do diagnóstico. */
 const PLANS: Plan[] = [
   {
     key: "estrategia",
     name: "Estratégia",
-    promise: "Tenha uma equipe pensando estrategicamente na sua comunicação.",
-    who: "Para quem deseja receber direcionamento, planejamento e acompanhamento para produzir seus conteúdos com clareza e intencionalidade.",
-    image: "/images/move/estrategia.webp",
-    alt: "Exemplo ilustrativo de documento de direção estratégica, calendário editorial com 12 pautas e roteiro de Reels sobre uma mesa",
-    includes: "O que está incluso",
-    counted: [
-      ["12", "pautas estratégicas"],
-      ["4", "roteiros de Reels", "incluídos nas 12 pautas"],
-      ["1", "consultoria estratégica mensal"],
-    ],
+    promise: "Inteligência estratégica para quem deseja comunicar com clareza, intencionalidade e direção.",
+    who: "Para quem deseja contar com uma equipe pensando estrategicamente em sua comunicação, desenvolvendo seu posicionamento e direcionando sua produção de conteúdo.",
+    image: "/images/move/estrategia-mesa.webp",
+    alt: "Exemplo ilustrativo de documento de direção estratégica, calendário editorial e roteiro sobre uma mesa",
+    includes: "O que desenvolvemos com você",
     items: [
-      "Diagnóstico estratégico de perfil",
-      "Construção do posicionamento",
-      "Definição de público, narrativa e tom de voz",
+      "Diagnóstico estratégico da presença digital",
+      "Mapeamento da mensagem e do posicionamento",
+      "Construção da narrativa e do tom de voz",
+      "Inteligência de conteúdo e pesquisa de tendências",
       "Estruturação da linha editorial",
-      "Planejamento mensal",
-      "Textos e legendas",
-      "Pesquisa de tendências e referências",
-      "Direcionamento para criação de conteúdo",
-      "Análise de desempenho",
-      "Suporte estratégico",
-      "Acesso à AEON IA, quando a ferramenta for disponibilizada",
+      "Planejamento estratégico de comunicação",
+      "Desenvolvimento de pautas, roteiros e narrativas",
+      "Copywriting estratégico",
+      "Direcionamento criativo",
+      "Consultoria e acompanhamento contínuo",
+      "Análise de desempenho e direcionamento de melhorias",
+      "Acesso à AEON IA, quando disponibilizada",
     ],
-    note: "Nesta modalidade, a AEON desenvolve a estratégia e os direcionamentos, enquanto o cliente ou sua equipe realiza a execução criativa e as publicações.",
+    role: "Nós desenvolvemos a estratégia. Você assume a execução da sua comunicação com clareza e direção.",
     cta: "Quero desenvolver minha estratégia",
   },
   {
     key: "gestao",
     name: "Gestão",
-    promise: "Você traz sua mensagem. Nossa equipe cuida da estratégia e da criação.",
-    who: "Para quem deseja contar com uma equipe estratégica e criativa responsável pelo desenvolvimento dos seus materiais de comunicação.",
+    promise: "Uma equipe estratégica e criativa desenvolvendo sua presença digital com você.",
+    who: "Para quem deseja ir além do direcionamento estratégico e contar com uma equipe especializada na materialização da sua comunicação.",
     image: "/images/move/gestao.webp",
-    alt: "Exemplo ilustrativo de perfil organizado no celular, carrossel, post, capas de Reels e templates de stories",
-    includes: "Inclui tudo do Move Estratégia, mais",
-    counted: [
-      ["4", "carrosséis mensais"],
-      ["4", "posts estáticos mensais"],
-      ["4", "capas de Reels"],
-      ["6", "templates de stories"],
-    ],
+    alt: "Exemplo ilustrativo de perfil organizado no celular e materiais de comunicação com a mesma direção visual",
+    includes: "Inclui toda a experiência do Move Estratégia, além de",
     items: [
+      "Gestão estratégica da comunicação",
       "Direção criativa personalizada",
-      "Artes iniciais para destaques",
-      "Organização visual do perfil",
-      "Produção criativa dos conteúdos planejados",
+      "Produção e desenvolvimento de conteúdos",
+      "Design e desenvolvimento de materiais digitais",
+      "Criação de carrosséis, artes e materiais de comunicação",
+      "Curadoria e organização visual do perfil",
+      "Desenvolvimento da comunicação de campanhas",
+      "Assessoria estratégica de presença digital",
+      "Acompanhamento da produção criativa",
+      "Análise, otimização e evolução contínua",
     ],
+    role: "Você se concentra naquilo que faz de melhor. Nossa equipe transforma sua mensagem em uma comunicação estratégica, consistente e profissional.",
     cta: "Quero uma equipe cuidando da minha comunicação",
   },
 ];
@@ -95,17 +92,6 @@ export function Paths() {
               </header>
               <div className="pr-plan-in">
                 <h4>{p.includes}:</h4>
-                <ul className="pr-plan-count">
-                  {p.counted.map(([n, what, extra]) => (
-                    <li key={what}>
-                      <b>{n}</b>{" "}
-                      <span>
-                        {what}
-                        {extra && <small>, {extra}</small>}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
                 <ul className="pr-plan-list">
                   {p.items.map((i) => (
                     <li key={i}>{i}</li>
@@ -113,7 +99,7 @@ export function Paths() {
                 </ul>
               </div>
               <footer>
-                {p.note && <p>{p.note}</p>}
+                <p>{p.role}</p>
                 <CtaLink product="presence" interest={p.key} place={`modalidade_${p.key}`} className={`btn ${p.key === "gestao" ? "btn-light" : "btn-primary"}`}>
                   {p.cta}
                 </CtaLink>
@@ -127,8 +113,8 @@ export function Paths() {
             Acompanhamento contínuo com <em>ciclo inicial de três meses.</em>
           </p>
           <p>
-            Edição de vídeos, agendamento, publicação e operação de social media podem ser incluídos de acordo com a necessidade do
-            cliente.
+            Serviços de edição audiovisual, agendamento, publicação e operação de mídias sociais poderão ser incorporados conforme a
+            necessidade de cada cliente.
           </p>
           <p className="pr-plans-fine">As imagens são composições ilustrativas criadas pela AEON.</p>
         </div>
