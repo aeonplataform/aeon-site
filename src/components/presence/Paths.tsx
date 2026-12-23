@@ -67,6 +67,28 @@ const PLANS: Plan[] = [
   },
 ];
 
+/** O que muda entre as duas, em uma olhada. O segundo valor diz se a Estratégia também inclui. */
+const COMPARE: [string, boolean][] = [
+  ["Inteligência estratégica", true],
+  ["Posicionamento e comunicação", true],
+  ["Consultoria e assessoria", true],
+  ["Planejamento de conteúdo", true],
+  ["Direção criativa", true],
+  ["Produção visual pela AEON", false],
+  ["Execução criativa pela AEON", false],
+];
+
+function Mark({ on }: { on: boolean }) {
+  return (
+    <>
+      <svg aria-hidden viewBox="0 0 24 24" className={on ? "is-yes" : "is-no"}>
+        <path d={on ? "M4.5 12.5l5 5 10-11" : "M7 12h10"} />
+      </svg>
+      <span className="sr-only">{on ? "Inclui" : "Não inclui"}</span>
+    </>
+  );
+}
+
 /** As duas modalidades, com tudo à vista e sem valores: condições comerciais ficam na proposta. */
 export function Paths() {
   return (
@@ -106,6 +128,39 @@ export function Paths() {
               </footer>
             </article>
           ))}
+        </div>
+
+        <div className="pr-compare">
+          <p className="serif">
+            Na Estratégia, somos a inteligência por trás da comunicação. Na Gestão, somos a inteligência <em>e a equipe que dá forma a ela.</em>
+          </p>
+          <table>
+            <caption className="sr-only">Comparação entre Move Estratégia e Move Gestão</caption>
+            <thead>
+              <tr>
+                <td />
+                <th scope="col">
+                  <small>Move</small> Estratégia
+                </th>
+                <th scope="col">
+                  <small>Move</small> Gestão
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {COMPARE.map(([name, both]) => (
+                <tr key={name}>
+                  <th scope="row">{name}</th>
+                  <td>
+                    <Mark on={both} />
+                  </td>
+                  <td>
+                    <Mark on />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
 
         <div className="pr-plans-note">

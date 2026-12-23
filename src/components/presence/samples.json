@@ -1,0 +1,423 @@
+{
+  "mentora": {
+    "rotulo": "Mentora",
+    "nome": "Marina",
+    "respostas": {
+      "instagram": "@marina.exemplo",
+      "area": "Mentoria",
+      "mensagem": "Ajudo mulheres a reorganizar a vida e os projetos depois de uma grande mudança.",
+      "frequencia": "Algumas vezes por mês",
+      "funciona": [
+        "As pessoas entendem com facilidade o que eu faço",
+        "As pessoas respondem e conversam comigo",
+        "Tenho um serviço, produto ou projeto definido"
+      ],
+      "dificuldades": [
+        "Saber o que publicar",
+        "Encontrar tempo ou equipe para produzir",
+        "Transformar interesse em oportunidades"
+      ],
+      "objetivo": "Atrair clientes, alunos ou pacientes",
+      "modalidade": "Estratégia: a AEON direciona e eu cuido da execução"
+    },
+    "resultado": {
+      "percepcao": "Você resume o que comunica assim: “Ajudo mulheres a reorganizar a vida e os projetos depois de uma grande mudança”. Suas respostas mostram que a clareza da mensagem e a conexão com o público já são pontos firmes, enquanto a estratégia de conteúdo ainda pede cuidado. Para atrair as pessoas certas para o seu trabalho, organizar esse ponto faz diferença.",
+      "dimensoes": [
+        {
+          "id": "posicionamento",
+          "nivel": "estruturado",
+          "atendidos": 3,
+          "leitura": "Você sabe dizer o que comunica e percebe que as pessoas entendem. Essa clareza pode conduzir todo o resto."
+        },
+        {
+          "id": "identidade",
+          "nivel": "direcionamento",
+          "atendidos": 2,
+          "leitura": "Sua imagem já tem pontos de apoio e ainda pede uma direção única, para que tudo seja reconhecido como seu."
+        },
+        {
+          "id": "conteudo",
+          "nivel": "desenvolvimento",
+          "atendidos": 0,
+          "leitura": "Sem temas definidos, cada publicação começa do zero e a constância fica difícil de sustentar."
+        },
+        {
+          "id": "conexao",
+          "nivel": "estruturado",
+          "atendidos": 3,
+          "leitura": "As pessoas respondem ao que você publica. Essa conversa é um sinal valioso para escolher os próximos temas."
+        },
+        {
+          "id": "conversao",
+          "nivel": "desenvolvimento",
+          "atendidos": 1,
+          "leitura": "Quem se interessa pelo que você faz ainda não encontra com facilidade o que fazer em seguida."
+        }
+      ],
+      "fortes": [
+        {
+          "titulo": "Uma mensagem que as pessoas entendem",
+          "texto": "Você percebe que quem chega compreende o que você faz. Isso dá base para tudo o que vier depois."
+        },
+        {
+          "titulo": "Um público que responde",
+          "texto": "Quando as pessoas conversam com você, elas mostram o que importa para elas e quais temas merecem espaço."
+        }
+      ],
+      "gargalo": {
+        "titulo": "Falta uma linha editorial que sustente a constância",
+        "texto": "O tempo é curto, e decidir o que dizer consome boa parte dele. Sem uma linha definida, boas ideias ficam guardadas e o público não consegue acompanhar uma sequência."
+      },
+      "oportunidades": [
+        {
+          "titulo": "Criar caminhos mais claros de conversão",
+          "texto": "Deixar sempre à vista como a mentoria funciona e qual é a primeira conversa encurta a distância entre acompanhar você e dar o próximo passo."
+        },
+        {
+          "titulo": "Dar unidade à sua imagem",
+          "texto": "Uma direção visual simples faz com que cada material seja reconhecido como seu antes mesmo da leitura."
+        }
+      ],
+      "recomendacao": "Defina três temas que saiam direto da sua mensagem e publique em torno deles durante um mês. Você já tem de onde partir: o que você ensina nos encontros pode virar roteiros, carrosséis e textos, sem começar do zero a cada publicação.",
+      "caminho": "estrategia",
+      "modo": "criterios",
+      "imagens": 2
+    }
+  },
+  "terapeuta": {
+    "rotulo": "Terapeuta",
+    "nome": "Renata",
+    "respostas": {
+      "instagram": "@renata.exemplo",
+      "area": "Terapia ou psicologia",
+      "mensagem": "Acompanho adultos que vivem ansiosos e querem entender o que sentem.",
+      "frequencia": "Raramente",
+      "funciona": [
+        "Tenho um serviço, produto ou projeto definido",
+        "Quem se interessa sabe qual é o próximo passo",
+        "Meu visual combina com o meu trabalho"
+      ],
+      "dificuldades": [
+        "Gravar vídeos ou aparecer",
+        "Criar conexão com o público"
+      ],
+      "objetivo": "Ter mais reconhecimento na minha área",
+      "modalidade": "Gestão: a AEON direciona e também produz"
+    },
+    "resultado": {
+      "percepcao": "Você resume o que comunica assim: “Acompanho adultos que vivem ansiosos e querem entender o que sentem”. Suas respostas mostram que a identidade visual e o caminho comercial já são pontos firmes, enquanto a conexão com o público ainda pede cuidado. Para ter mais reconhecimento na sua área, organizar esse ponto faz diferença.",
+      "dimensoes": [
+        {
+          "id": "posicionamento",
+          "nivel": "direcionamento",
+          "atendidos": 2,
+          "leitura": "Já existe uma direção, mas ela ainda não chega inteira a quem encontra você pela primeira vez."
+        },
+        {
+          "id": "identidade",
+          "nivel": "estruturado",
+          "atendidos": 3,
+          "leitura": "Você sente que o seu visual representa o seu trabalho. É uma base que vale preservar em cada material."
+        },
+        {
+          "id": "conteudo",
+          "nivel": "desenvolvimento",
+          "atendidos": 1,
+          "leitura": "Sem temas definidos, cada publicação começa do zero e a constância fica difícil de sustentar."
+        },
+        {
+          "id": "conexao",
+          "nivel": "desenvolvimento",
+          "atendidos": 0,
+          "leitura": "A conversa com o público ainda é pequena. Falta mostrar que você entende o que essa pessoa está vivendo."
+        },
+        {
+          "id": "conversao",
+          "nivel": "estruturado",
+          "atendidos": 3,
+          "leitura": "Você tem o que oferecer e um caminho para quem se interessa. Vale deixar esse convite sempre visível."
+        }
+      ],
+      "fortes": [
+        {
+          "titulo": "Uma mensagem que já tem forma",
+          "texto": "Você consegue dizer em poucas palavras o que comunica. Esse é o ponto de partida de um bom posicionamento."
+        },
+        {
+          "titulo": "Algo concreto a oferecer",
+          "texto": "Existe um trabalho definido por trás da comunicação, o que permite direcionar cada conteúdo com propósito."
+        }
+      ],
+      "gargalo": {
+        "titulo": "Sua mensagem ainda precisa se aproximar das pessoas",
+        "texto": "As pessoas se aproximam quando se reconhecem no que leem. E parte dessa distância vem da dificuldade de aparecer, que diminui quando você sabe exatamente o que vai dizer. O que falta é partir da situação de quem procura cuidado, e não apenas da informação que você quer transmitir."
+      },
+      "oportunidades": [
+        {
+          "titulo": "Desenvolver uma linha editorial direcionada",
+          "texto": "Poucos temas, bem escolhidos, dão ritmo à produção: as dúvidas que aparecem antes de um primeiro atendimento podem virar conteúdos educativos, sempre sem expor histórias de pacientes."
+        },
+        {
+          "titulo": "Fortalecer a clareza da sua apresentação",
+          "texto": "Uma apresentação curta e direta ajuda quem chega a entender, em poucos segundos, se está no lugar certo."
+        }
+      ],
+      "recomendacao": "Comece os próximos conteúdos por uma cena ou pergunta que essa pessoa vive de verdade e termine com um convite simples para responder. Observe quais temas geram conversa e volte a eles.",
+      "caminho": "gestao",
+      "modo": "criterios",
+      "imagens": 0
+    }
+  },
+  "igreja": {
+    "rotulo": "Igreja ou ministério",
+    "nome": "Paulo",
+    "respostas": {
+      "instagram": "@igreja.exemplo",
+      "area": "Igreja ou ministério",
+      "mensagem": "Somos uma igreja de bairro que acolhe famílias e quer caminhar perto delas.",
+      "frequencia": "Toda semana",
+      "funciona": [
+        "As pessoas respondem e conversam comigo",
+        "Sei o que publicar nas próximas semanas"
+      ],
+      "dificuldades": [
+        "Ter um visual que represente meu trabalho",
+        "Encontrar tempo ou equipe para produzir"
+      ],
+      "objetivo": "Reunir e fortalecer uma comunidade",
+      "modalidade": "Gestão: a AEON direciona e também produz"
+    },
+    "resultado": {
+      "percepcao": "Você resume o que comunica assim: “Somos uma igreja de bairro que acolhe famílias e quer caminhar perto delas”. Suas respostas mostram que a conexão com o público já é um ponto firme, enquanto a identidade visual ainda pede cuidado. Para reunir e fortalecer uma comunidade, organizar esse ponto faz diferença.",
+      "dimensoes": [
+        {
+          "id": "posicionamento",
+          "nivel": "direcionamento",
+          "atendidos": 2,
+          "leitura": "Já existe uma direção, mas ela ainda não chega inteira a quem encontra você pela primeira vez."
+        },
+        {
+          "id": "identidade",
+          "nivel": "desenvolvimento",
+          "atendidos": 1,
+          "leitura": "O seu visual ainda não acompanha a qualidade do que você faz, e isso influencia a primeira impressão."
+        },
+        {
+          "id": "conteudo",
+          "nivel": "direcionamento",
+          "atendidos": 2,
+          "leitura": "O conteúdo acontece, mas ainda falta uma linha que ligue uma publicação à outra."
+        },
+        {
+          "id": "conexao",
+          "nivel": "estruturado",
+          "atendidos": 3,
+          "leitura": "As pessoas respondem ao que você publica. Essa conversa é um sinal valioso para escolher os próximos temas."
+        },
+        {
+          "id": "conversao",
+          "nivel": "desenvolvimento",
+          "atendidos": 1,
+          "leitura": "Quem se interessa pelo que você faz ainda não encontra com facilidade o que fazer em seguida."
+        }
+      ],
+      "fortes": [
+        {
+          "titulo": "Uma mensagem que já tem forma",
+          "texto": "Você consegue dizer em poucas palavras o que comunica. Esse é o ponto de partida de um bom posicionamento."
+        },
+        {
+          "titulo": "Um público que responde",
+          "texto": "Quando as pessoas conversam com você, elas mostram o que importa para elas e quais temas merecem espaço."
+        }
+      ],
+      "gargalo": {
+        "titulo": "Sua imagem ainda não acompanha o seu trabalho",
+        "texto": "Antes de ler, as pessoas veem. Quando o visual não traduz a qualidade do que você faz, a mensagem precisa se esforçar mais para ser levada a sério."
+      },
+      "oportunidades": [
+        {
+          "titulo": "Criar caminhos mais claros de participação",
+          "texto": "Deixar sempre à vista como visitar, participar ou pedir ajuda encurta a distância entre acompanhar você e dar o próximo passo."
+        },
+        {
+          "titulo": "Desenvolver uma linha editorial direcionada",
+          "texto": "Poucos temas, bem escolhidos, dão ritmo à produção: uma mensagem já ministrada pode virar uma série curta de textos e vídeos ao longo da semana."
+        },
+        {
+          "titulo": "Fortalecer a clareza da sua apresentação",
+          "texto": "Uma apresentação curta e direta ajuda quem chega a entender, em poucos segundos, se está no lugar certo."
+        }
+      ],
+      "recomendacao": "Escolha uma paleta curta, uma ou duas letras e um estilo de foto, e aplique primeiro na imagem de perfil, nos destaques e nas próximas nove publicações. A unidade já muda a percepção de quem chega.",
+      "caminho": "gestao",
+      "modo": "criterios",
+      "imagens": 0
+    }
+  },
+  "escritora": {
+    "rotulo": "Escritora",
+    "nome": "Helena",
+    "respostas": {
+      "instagram": "Ainda não tenho um perfil profissional",
+      "area": "Autoria",
+      "mensagem": "Ainda não tenho clareza sobre isso",
+      "funciona": [
+        "Tenho um serviço, produto ou projeto definido"
+      ],
+      "dificuldades": [
+        "Explicar com clareza o que eu faço",
+        "Gravar vídeos ou aparecer"
+      ],
+      "objetivo": "Lançar um projeto, livro ou produto",
+      "modalidade": "Ainda não sei, quero uma orientação"
+    },
+    "resultado": {
+      "percepcao": "Você ainda está encontrando as palavras para resumir o que comunica, e começar por essa pergunta já é um bom sinal. Suas respostas mostram uma presença em construção, em que a clareza da mensagem pede cuidado primeiro. Para preparar um lançamento, organizar esse ponto faz diferença.",
+      "dimensoes": [
+        {
+          "id": "posicionamento",
+          "nivel": "desenvolvimento",
+          "atendidos": 0,
+          "leitura": "O que você faz ainda precisa caber em uma apresentação simples, que alguém entenda em poucos segundos."
+        },
+        {
+          "id": "identidade",
+          "nivel": "desenvolvimento",
+          "atendidos": 1,
+          "leitura": "O seu visual ainda não acompanha a qualidade do que você faz, e isso influencia a primeira impressão."
+        },
+        {
+          "id": "conteudo",
+          "nivel": "desenvolvimento",
+          "atendidos": 1,
+          "leitura": "Sem temas definidos, cada publicação começa do zero e a constância fica difícil de sustentar."
+        },
+        {
+          "id": "conexao",
+          "nivel": "desenvolvimento",
+          "atendidos": 0,
+          "leitura": "A conversa com o público ainda é pequena. Falta mostrar que você entende o que essa pessoa está vivendo."
+        },
+        {
+          "id": "conversao",
+          "nivel": "direcionamento",
+          "atendidos": 2,
+          "leitura": "Existe interesse possível, mas o trajeto entre acompanhar você e dar o próximo passo ainda tem lacunas."
+        }
+      ],
+      "fortes": [
+        {
+          "titulo": "Algo concreto a oferecer",
+          "texto": "Existe um trabalho definido por trás da comunicação, o que permite direcionar cada conteúdo com propósito."
+        },
+        {
+          "titulo": "Consciência do seu momento",
+          "texto": "Você sabe que deseja preparar um lançamento e reconhece o que ainda dificulta esse caminho. Isso torna a estratégia mais precisa."
+        }
+      ],
+      "gargalo": {
+        "titulo": "Sua mensagem precisa ficar clara à primeira vista",
+        "texto": "Ela tem potencial de conexão, mas ainda precisa de uma estrutura de posicionamento que ajude as pessoas a compreender quem você é, o que faz e como pode contribuir com elas. Enquanto isso não estiver definido, o restante da comunicação trabalha com esforço dobrado."
+      },
+      "oportunidades": [
+        {
+          "titulo": "Aproximar a mensagem de quem você quer alcançar",
+          "texto": "Falar a partir do que vive quem lê você torna a conversa mais natural e mostra quais assuntos merecem voltar."
+        },
+        {
+          "titulo": "Desenvolver uma linha editorial direcionada",
+          "texto": "Poucos temas, bem escolhidos, dão ritmo à produção: os bastidores da escrita, os temas e as perguntas do seu texto podem virar conversas ao longo do mês."
+        },
+        {
+          "titulo": "Dar unidade à sua imagem",
+          "texto": "Uma direção visual simples faz com que cada material seja reconhecido como seu antes mesmo da leitura."
+        }
+      ],
+      "recomendacao": "Escreva em uma única frase sobre o que você escreve, para quem e o que essa leitura desperta. Use essa frase na apresentação do seu perfil e como filtro para decidir o que publicar nas próximas semanas.",
+      "caminho": "conversa",
+      "modo": "criterios",
+      "imagens": 0
+    }
+  },
+  "empreendedor": {
+    "rotulo": "Empreendedor",
+    "nome": "Rafael",
+    "respostas": {
+      "instagram": "@rafael.exemplo",
+      "area": "Empreendedorismo",
+      "mensagem": "Faço móveis sob medida para quem quer uma casa funcional e bonita.",
+      "frequencia": "Toda semana",
+      "funciona": [
+        "As pessoas entendem com facilidade o que eu faço",
+        "Meu visual combina com o meu trabalho",
+        "Sei o que publicar nas próximas semanas",
+        "Tenho um serviço, produto ou projeto definido"
+      ],
+      "dificuldades": [
+        "Transformar interesse em oportunidades"
+      ],
+      "objetivo": "Atrair clientes, alunos ou pacientes",
+      "modalidade": "Estratégia: a AEON direciona e eu cuido da execução"
+    },
+    "resultado": {
+      "percepcao": "Você resume o que comunica assim: “Faço móveis sob medida para quem quer uma casa funcional e bonita”. Suas respostas mostram que boa parte da base está firme, enquanto o caminho comercial ainda pede cuidado. Para atrair as pessoas certas para o seu trabalho, organizar esse ponto faz diferença.",
+      "dimensoes": [
+        {
+          "id": "posicionamento",
+          "nivel": "estruturado",
+          "atendidos": 3,
+          "leitura": "Você sabe dizer o que comunica e percebe que as pessoas entendem. Essa clareza pode conduzir todo o resto."
+        },
+        {
+          "id": "identidade",
+          "nivel": "estruturado",
+          "atendidos": 3,
+          "leitura": "Você sente que o seu visual representa o seu trabalho. É uma base que vale preservar em cada material."
+        },
+        {
+          "id": "conteudo",
+          "nivel": "estruturado",
+          "atendidos": 3,
+          "leitura": "Você publica com ritmo e sabe o que vem a seguir. O próximo cuidado é dar profundidade a esse caminho."
+        },
+        {
+          "id": "conexao",
+          "nivel": "direcionamento",
+          "atendidos": 2,
+          "leitura": "Existe abertura para o diálogo, mas a sua comunicação ainda pode convidar mais as pessoas a participar."
+        },
+        {
+          "id": "conversao",
+          "nivel": "desenvolvimento",
+          "atendidos": 1,
+          "leitura": "Quem se interessa pelo que você faz ainda não encontra com facilidade o que fazer em seguida."
+        }
+      ],
+      "fortes": [
+        {
+          "titulo": "Uma mensagem que as pessoas entendem",
+          "texto": "Você percebe que quem chega compreende o que você faz. Isso dá base para tudo o que vier depois."
+        },
+        {
+          "titulo": "Presença constante",
+          "texto": "Publicar toda semana já faz parte da sua rotina, e esse é um dos hábitos mais difíceis de construir."
+        }
+      ],
+      "gargalo": {
+        "titulo": "O interesse das pessoas não encontra um próximo passo",
+        "texto": "Quem acompanha você pode até querer avançar, mas não vê com clareza o que está disponível nem por onde começar. É nesse intervalo que boas oportunidades se perdem."
+      },
+      "oportunidades": [
+        {
+          "titulo": "Aproximar a mensagem de quem você quer alcançar",
+          "texto": "Falar a partir do que vive quem pensa em comprar de você torna a conversa mais natural e mostra quais assuntos merecem voltar."
+        }
+      ],
+      "recomendacao": "Escolha um único convite principal e deixe-o visível no perfil e ao final dos conteúdos: o que você oferece, para quem serve e como pedir. Um caminho simples funciona melhor do que várias opções ao mesmo tempo.",
+      "caminho": "estrategia",
+      "modo": "criterios",
+      "imagens": 0
+    }
+  }
+}

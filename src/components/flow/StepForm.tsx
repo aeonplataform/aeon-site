@@ -97,12 +97,13 @@ export function StepForm({ product, onDone, success, initial, className = "" }: 
     // Oferta em que a pessoa clicou agora; sem clique novo, vale a do rascunho.
     const clicked = new URLSearchParams(location.search).get("interesse") ?? undefined;
     interest.current = interestOf(PRODUCTS[product], clicked) ? clicked : from?.interest;
+    const marked = clicked && interest.current === clicked ? flow.interest?.answer(clicked) : undefined;
     track("form_start", { section: product });
     if (from) {
-      setAnswers(from.answers);
+      setAnswers({ ...from.answers, ...marked });
       go(Math.min(Math.max(from.at, 0), visibleSteps(flow, from.answers).length));
     } else {
-      setAnswers(initial ?? {});
+      setAnswers({ ...initial, ...marked });
       go(0);
     }
     setDraft(null);
