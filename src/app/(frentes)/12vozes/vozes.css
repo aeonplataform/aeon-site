@@ -85,7 +85,15 @@
 header[data-front="12vozes"] {
   background: rgba(248, 241, 232, 0.96);
 }
+header[data-front="12vozes"] a,
 header[data-front="12vozes"] .btn-primary {
+  color: #2a1021;
+}
+header[data-front="12vozes"] img {
+  filter: brightness(0) opacity(0.86);
+}
+header[data-front="12vozes"] .btn-primary {
+  color: #f8f1e8;
   background: #2a1021;
 }
 header[data-front="12vozes"] .btn-primary:hover {
@@ -140,7 +148,7 @@ header[data-front="12vozes"] .btn-primary:hover {
 }
 @media (min-width: 768px) {
   .vz-hero h1 {
-    font-size: min(8vw, 8rem);
+    font-size: min(7.6vw, 7.6rem);
   }
   .vz-wave {
     --gap: 10px;
@@ -172,10 +180,15 @@ header[data-front="12vozes"] .btn-primary:hover {
       animation-timeline: view();
       animation-range: entry 10% cover 50%;
     }
-    .vz-dim {
-      animation: vz-dim linear both;
+    .vz-enter {
+      animation: vz-enter linear both;
       animation-timeline: view();
-      animation-range: entry 35% cover 48%;
+      animation-range: entry 10% cover 55%;
+    }
+    .vz-curtain {
+      animation: vz-open linear both;
+      animation-timeline: view();
+      animation-range: entry 25% cover 50%;
     }
     .vz-drift {
       animation: vz-drift linear both;
@@ -201,12 +214,20 @@ header[data-front="12vozes"] .btn-primary:hover {
     stroke-dashoffset: 0;
   }
 }
-@keyframes vz-dim {
+@keyframes vz-enter {
   from {
-    opacity: 0.82;
+    transform: scale(1);
   }
   to {
-    opacity: 0;
+    transform: scale(1.09);
+  }
+}
+@keyframes vz-open {
+  from {
+    transform: translateX(0) scaleX(var(--side));
+  }
+  to {
+    transform: translateX(var(--open)) scaleX(var(--side));
   }
 }
 @keyframes vz-drift {
@@ -217,11 +238,53 @@ header[data-front="12vozes"] .btn-primary:hover {
     transform: translateY(4%) scale(1.1);
   }
 }
-.vz-dim {
-  opacity: 0;
+/* Cortinas do encontro: abertas por padrão, só a rolagem as move */
+.vz-curtain {
+  position: absolute;
+  inset-block: -2%;
+  width: 52%;
+  transform: translateX(var(--open)) scaleX(var(--side));
+}
+.vz-curtain-l {
+  --side: 1;
+  --open: -84%;
+  left: 0;
+}
+.vz-curtain-r {
+  --side: -1;
+  --open: 84%;
+  right: 0;
 }
 
-/* A experiência: a linha lida por último acende uma nova voz */
+/* As linhas somem atrás do texto, para não atrapalhar a leitura */
+.vz-strings {
+  -webkit-mask-image: radial-gradient(ellipse 48% 40% at 50% 52%, transparent 62%, #000 100%);
+  mask-image: radial-gradient(ellipse 48% 40% at 50% 52%, transparent 62%, #000 100%);
+}
+
+/* Linhas atrás do retrato */
+.vz-rays {
+  display: flex;
+  align-items: flex-end;
+  gap: 2.4%;
+}
+.vz-rays span {
+  flex: 1;
+  border-radius: 999px 999px 0 0;
+  background: linear-gradient(180deg, #cbb3a4, rgba(203, 179, 164, 0));
+}
+
+/* Encerramento */
+.vz-end {
+  background: radial-gradient(ellipse 60% 60% at 50% 60%, #fffaf3, var(--vz-cream) 70%);
+}
+.vz-meter-end {
+  width: max-content;
+  height: 4.5rem;
+  gap: 8px;
+}
+
+/* A jornada: cada pilar acende três das doze linhas */
 .vz-meter {
   display: flex;
   height: 2.5rem;
@@ -271,6 +334,9 @@ header[data-front="12vozes"] .btn-primary:hover {
   --flow-line: #a08c7f;
   --flow-title-font: var(--font-accent);
   --flow-title-weight: 400;
+  --flow-field: #fffaf3;
+  --flow-field-ink: #46323d;
+  --flow-on-accent: var(--vz-cream);
 }
 
 @media (prefers-reduced-motion: reduce) {

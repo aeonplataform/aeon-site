@@ -5,8 +5,8 @@ import { img } from "@/components/12vozes/data";
 import "../vozes.css";
 
 export const metadata: Metadata = {
-  title: "Candidatura 12 Vozes",
-  description: "Envie sua candidatura para a primeira edição do 12 Vozes, um movimento AEON. A seleção é feita pela nossa equipe.",
+  title: "Candidatura | Chamadas para Mais",
+  description: "Envie sua candidatura para Chamadas para Mais, projeto de coautoria do Movimento 12 Vozes, da AEON. A seleção é feita pela nossa equipe.",
   alternates: { canonical: "/12vozes/candidatura" },
 };
 
