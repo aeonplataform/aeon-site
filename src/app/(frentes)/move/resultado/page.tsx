@@ -10,7 +10,7 @@ import { type ProductResult, readResult } from "@/lib/result";
 import "./resultado.css";
 
 export const metadata: Metadata = {
-  title: { absolute: "Minha devolutiva | AEON Presence" },
+  title: { absolute: "Minha devolutiva | AEON Move" },
   robots: { index: false, follow: false },
 };
 
@@ -53,7 +53,7 @@ export default async function Resultado({ searchParams }: { searchParams: Promis
           <p className="prr-small">Recebido em {longDate(found.createdAt)}.</p>
         </Notice>
       ) : (
-        <Devolutiva found={found} reading={reading} pdf={demo ? "/presence/resultado/pdf?exemplo=pronta" : "/presence/resultado/pdf"} talk={talk("Quero conversar com um especialista", "btn btn-light")} />
+        <Devolutiva found={found} reading={reading} pdf={demo ? "/move/resultado/pdf?exemplo=pronta" : "/move/resultado/pdf"} talk={talk("Quero conversar com um especialista", "btn btn-light")} />
       )}
     </div>
   );
@@ -63,7 +63,7 @@ function Notice({ title, waiting, children }: { title: React.ReactNode; waiting?
   return (
     <section className="prr-notice wrap">
       <div>
-        <p className="eyebrow">Diagnóstico AEON Presence</p>
+        <p className="eyebrow">Diagnóstico AEON Move</p>
         <h1 className="display">{title}</h1>
         {children}
       </div>
@@ -81,7 +81,7 @@ function Devolutiva({ found, reading, pdf, talk }: { found: ProductResult; readi
   return (
     <>
       <header className="prr-head wrap">
-        <p className="eyebrow">Diagnóstico AEON Presence, {longDate(found.createdAt)}</p>
+        <p className="eyebrow">Diagnóstico AEON Move, {longDate(found.createdAt)}</p>
         <h1 className="display">
           {found.firstName}, este é o <em>seu momento.</em>
         </h1>

@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { ProductResult } from "@/lib/result";
 
-/** Formato da análise gravada pelo roteiro do Presence. */
+/** Formato da análise gravada pelo roteiro do Move. */
 const item = z.object({ titulo: z.string(), texto: z.string() });
 const LEVELS = ["desenvolvimento", "direcionamento", "estruturado"] as const;
 const DIMENSIONS = ["clareza", "narrativa", "consistencia", "conexao", "autoridade", "conversao"] as const;
@@ -35,8 +35,8 @@ export const DIMENSION_LABEL: Record<(typeof DIMENSIONS)[number], { name: string
 };
 
 export const PATH_LABEL: Record<Reading["recomendacao"]["caminho"], string> = {
-  estrategia: "Presence Estratégia",
-  gestao: "Presence Gestão",
+  estrategia: "AEON Move Estratégia",
+  gestao: "AEON Move Gestão",
   conversa: "Uma conversa com a nossa equipe",
 };
 

@@ -17,7 +17,7 @@ export function Paths() {
               <Image src="/images/links/diagnostico.webp" alt="Caderno, envelopes e caneta da AEON sobre a mesa" fill sizes="(min-width: 960px) 50vw, 100vw" />
             </div>
             <div className="pr-path-text">
-              <h3 className="display">Presence Estratégia</h3>
+              <h3 className="display">Move Estratégia</h3>
               <p className="serif">
                 Você produz, <em>sabendo o que dizer.</em>
               </p>
@@ -26,7 +26,7 @@ export function Paths() {
                 Começamos pelo mapa da sua mensagem, pelo tom de voz e pela linha editorial. A cada mês, você recebe pautas, roteiros
                 de Reels, textos e legendas, e conversa com a gente sobre o que funcionou e o que vem depois.
               </p>
-              <CtaLink product="presence" place="modalidade_estrategia" className="btn btn-primary">
+              <CtaLink product="presence" place="modalidade_estrategia" interest="estrategia" className="btn btn-primary">
                 Quero começar pela estratégia
               </CtaLink>
             </div>
@@ -48,16 +48,16 @@ export function Paths() {
               </div>
             </div>
             <div className="pr-path-text">
-              <h3 className="display">Presence Gestão</h3>
+              <h3 className="display">Move Gestão</h3>
               <p className="serif">
                 Você traz a mensagem, <em>nós damos forma a ela.</em>
               </p>
               <p>Para quem deseja contar com a nossa equipe estratégica e criativa na produção dos materiais de comunicação.</p>
               <p>
-                Inclui tudo o que existe no Presence Estratégia, e a nossa equipe também cria carrosséis, posts, capas de Reels,
+                Inclui tudo o que existe no Move Estratégia, e a nossa equipe também cria carrosséis, posts, capas de Reels,
                 stories e destaques, com direção visual para que tudo pareça seu.
               </p>
-              <CtaLink product="presence" place="modalidade_gestao" className="btn btn-light">
+              <CtaLink product="presence" place="modalidade_gestao" interest="gestao" className="btn btn-light">
                 Quero a equipe comigo
               </CtaLink>
             </div>

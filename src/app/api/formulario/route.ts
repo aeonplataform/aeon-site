@@ -4,7 +4,7 @@ import { SUPABASE_KEY, SUPABASE_URL } from "@/lib/env";
 import { FLOWS } from "@/lib/flows";
 import type { Answer, UploadedFile } from "@/lib/flows/types";
 import { checkFlow, visibleSteps } from "@/lib/flows/validate";
-import { isProduct, PRODUCTS } from "@/lib/products";
+import { interestOf, isProduct, PRODUCTS } from "@/lib/products";
 import { clientFingerprint, noStore, readJson, sameOrigin } from "@/lib/request";
 import { RESULT_COOKIE_OPTIONS, resultCookie, TOKEN } from "@/lib/result";
 import { publicClient } from "@/lib/supabase/public";
@@ -41,6 +41,16 @@ export async function POST(req: Request) {
   const view = visibleSteps(flow, answers)
     .filter((s) => answers[s.id] !== undefined)
     .map((s) => ({ id: s.id, q: s.title, a: readable(answers[s.id]!) }));
+  // Contexto que a pessoa não digita: a oferta em que clicou e o projeto da frente.
+  const interest = interestOf(product, body.interest);
+  if (interest) {
+    answers.interesse = interest;
+    view.unshift({ id: "interesse", q: product.interestLabel ?? "Interesse", a: interest });
+  }
+  if (product.project) {
+    answers.projeto = product.project;
+    view.unshift({ id: "projeto", q: "Projeto", a: product.project });
+  }
   const files = flow.steps.flatMap((s) => (s.kind === "files" ? ((answers[s.id] as UploadedFile[] | undefined) ?? []) : []));
   const origin = (body.origin && typeof body.origin === "object" ? body.origin : {}) as Record<string, unknown>;
 

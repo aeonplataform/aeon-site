@@ -9,6 +9,11 @@ export type Product = {
   path: string;
   formPath: string;
   resultPath?: string;
+  /** Ofertas da página. O botão leva `?interesse=<chave>` e o formulário registra o nome junto com as respostas. */
+  interests?: Record<string, string>;
+  interestLabel?: string;
+  /** Projeto em andamento dentro da frente, gravado em todo envio. */
+  project?: string;
   cta: string;
   /** Versão curta da chamada, para o cabeçalho em telas estreitas. */
   ctaShort: string;
@@ -17,13 +22,16 @@ export type Product = {
 };
 
 export const PRODUCTS: Record<ProductKey, Product> = {
+  // A chave continua "presence", o primeiro nome desta frente: registros, acessos e contratos antigos usam essa chave.
   presence: {
     key: "presence",
-    name: "AEON Presence",
-    tagline: "Gestão estratégica de presença digital",
-    path: "/presence",
-    formPath: "/presence/diagnostico",
-    resultPath: "/presence/resultado",
+    name: "AEON Move",
+    tagline: "Programa de posicionamento e gestão estratégica de presença digital",
+    path: "/move",
+    formPath: "/move/diagnostico",
+    resultPath: "/move/resultado",
+    interests: { estrategia: "AEON Move Estratégia", gestao: "AEON Move Gestão" },
+    interestLabel: "Modalidade de interesse",
     cta: "Fazer meu diagnóstico",
     ctaShort: "Diagnóstico",
     summary: "Posicionamento, narrativa e conteúdo para quem carrega uma mensagem e quer comunicá-la com clareza no digital.",
@@ -45,6 +53,14 @@ export const PRODUCTS: Record<ProductKey, Product> = {
     tagline: "Soluções criativas e digitais",
     path: "/studio",
     formPath: "/studio/orcamento",
+    interests: {
+      "pagina-de-vendas": "Página de vendas",
+      "site-institucional": "Site institucional",
+      "identidade-visual": "Branding e identidade visual",
+      plataforma: "Plataforma personalizada",
+      acompanhamento: "Acompanhamento contínuo",
+    },
+    interestLabel: "Serviço em que clicou",
     cta: "Solicitar orçamento",
     ctaShort: "Orçamento",
     summary: "Sites, páginas de vendas, identidades visuais e plataformas à altura do que você entrega.",
@@ -55,6 +71,7 @@ export const PRODUCTS: Record<ProductKey, Product> = {
     tagline: "Movimento de desenvolvimento autoral e coautoria",
     path: "/12vozes",
     formPath: "/12vozes/candidatura",
+    project: "Chamadas para Mais",
     cta: "Quero me candidatar",
     ctaShort: "Candidatura",
     summary: "Doze mulheres, uma obra coletiva e uma jornada para desenvolver a própria voz.",
@@ -65,6 +82,11 @@ export const isProduct = (v: unknown): v is ProductKey => typeof v === "string" 
 
 /** Produto a que uma página pertence, a partir do endereço. */
 export function productFromPath(pathname: string | null | undefined): Product | undefined {
-  const first = (pathname || "").split("/")[1];
-  return isProduct(first) ? PRODUCTS[first] : undefined;
+  const first = `/${(pathname || "").split("/")[1]}`;
+  return Object.values(PRODUCTS).find((p) => p.path === first);
+}
+
+/** Nome da oferta indicada no endereço, se ela existir nesta frente. */
+export function interestOf(product: Product, key: unknown): string | undefined {
+  return typeof key === "string" && product.interests && Object.hasOwn(product.interests, key) ? product.interests[key] : undefined;
 }

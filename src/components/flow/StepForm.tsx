@@ -6,7 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FLOWS } from "@/lib/flows";
 import type { Answer, Answers, Flow, Step, UploadedFile } from "@/lib/flows/types";
 import { checkStep, isOther, OTHER_PREFIX, visibleSteps } from "@/lib/flows/validate";
-import type { ProductKey } from "@/lib/products";
+import { interestOf, PRODUCTS, type ProductKey } from "@/lib/products";
 import { readOrigin, track } from "@/lib/track";
 import { FileStep, type Picked } from "./FileStep";
 import { uploadFiles } from "./upload";
@@ -25,7 +25,7 @@ type Props = {
   className?: string;
 };
 
-type Draft = { v: string; answers: Answers; at: number; key: string };
+type Draft = { v: string; answers: Answers; at: number; key: string; interest?: string };
 const draftKey = (p: ProductKey) => `aeon_rascunho_${p}`;
 
 function readDraft(flow: Flow): Draft | null {
@@ -51,6 +51,7 @@ export function StepForm({ product, onDone, success, initial, className = "" }: 
   const [draft, setDraft] = useState<Draft | null>(null);
   const [back, setBack] = useState(false);
   const requestKey = useRef("");
+  const interest = useRef<string>(undefined);
   const honey = useRef<HTMLInputElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const advance = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -78,7 +79,7 @@ export function StepForm({ product, onDone, success, initial, className = "" }: 
     (a: Answers, index: number) => {
       try {
         const text = Object.fromEntries(Object.entries(a).filter(([id]) => flow.steps.find((s) => s.id === id)?.kind !== "files"));
-        sessionStorage.setItem(draftKey(product), JSON.stringify({ v: flow.version, answers: text, at: index, key: requestKey.current }));
+        sessionStorage.setItem(draftKey(product), JSON.stringify({ v: flow.version, answers: text, at: index, key: requestKey.current, interest: interest.current }));
       } catch {}
     },
     [flow, product],
@@ -93,6 +94,9 @@ export function StepForm({ product, onDone, success, initial, className = "" }: 
 
   const start = (from?: Draft) => {
     requestKey.current = from?.key || crypto.randomUUID();
+    // Oferta em que a pessoa clicou agora; sem clique novo, vale a do rascunho.
+    const clicked = new URLSearchParams(location.search).get("interesse") ?? undefined;
+    interest.current = interestOf(PRODUCTS[product], clicked) ? clicked : from?.interest;
     track("form_start", { section: product });
     if (from) {
       setAnswers(from.answers);
@@ -163,6 +167,7 @@ export function StepForm({ product, onDone, success, initial, className = "" }: 
           product,
           request_key: requestKey.current,
           answers: final,
+          interest: interest.current,
           consent: true,
           origin: readOrigin(),
           source_page: location.pathname,

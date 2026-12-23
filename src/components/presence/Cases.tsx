@@ -11,7 +11,7 @@ export function Cases() {
             Mensagens reais que já <em>ganharam forma.</em>
           </h2>
           <p>
-            O Presence é uma frente nova da AEON. Os trabalhos abaixo são projetos autorais e editoriais que já realizamos, com o
+            O Move é uma frente nova da AEON. Os trabalhos abaixo são projetos autorais e editoriais que já realizamos, com o
             mesmo cuidado que levamos para a sua comunicação.
           </p>
         </div>
