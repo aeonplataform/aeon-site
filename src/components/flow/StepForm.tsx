@@ -38,6 +38,26 @@ function readDraft(flow: Flow): Draft | null {
 }
 
 /** Formulário com uma pergunta por vez. As perguntas vêm de src/lib/flows e são validadas de novo no servidor. */
+/** Soma as opções marcadas pelo botão às que já estavam no rascunho. `added` é a primeira pergunta alterada. */
+function withInitial(flow: Flow, answers: Answers, initial: Answers = {}) {
+  const merged = { ...answers };
+  let added: string | undefined;
+  for (const step of flow.steps) {
+    const extra = initial[step.id];
+    const old = answers[step.id];
+    if (step.kind !== "multi" || !Array.isArray(extra)) continue;
+    if (!Array.isArray(old)) {
+      merged[step.id] = extra;
+      continue;
+    }
+    const list = [...new Set([...(old as string[]).filter((o) => o !== step.exclusive), ...(extra as string[])])];
+    if (list.length === old.length && list.every((o) => (old as string[]).includes(o))) continue;
+    merged[step.id] = list;
+    added ??= step.id;
+  }
+  return { answers: merged, added };
+}
+
 export function StepForm({ product, onDone, success, initial, className = "" }: Props) {
   const flow = FLOWS[product];
   const router = useRouter();
@@ -99,8 +119,12 @@ export function StepForm({ product, onDone, success, initial, className = "" }: 
     interest.current = interestOf(PRODUCTS[product], clicked) ? clicked : from?.interest;
     track("form_start", { section: product });
     if (from) {
-      setAnswers(from.answers);
-      go(Math.min(Math.max(from.at, 0), visibleSteps(flow, from.answers).length));
+      const { answers: kept, added } = interest.current === from.interest ? { answers: from.answers, added: undefined } : withInitial(flow, from.answers, initial);
+      const list = visibleSteps(flow, kept);
+      // Um serviço novo entra no rascunho. Se a pergunta já tinha passado, volta a ela para a pessoa conferir.
+      const limit = added ? list.findIndex((s) => s.id === added) : list.length;
+      setAnswers(kept);
+      go(Math.min(Math.max(from.at, 0), limit));
     } else {
       setAnswers(initial ?? {});
       go(0);
