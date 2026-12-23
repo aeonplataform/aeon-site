@@ -29,7 +29,7 @@ const reading = {
     "Comece por uma linha editorial pequena, com três temas que saiam direto da sua mensagem: o que essa mulher está sentindo, o que ela pode reorganizar agora e como é caminhar acompanhada. Com os temas definidos, a pergunta deixa de ser o que postar e passa a ser qual deles vem primeiro.",
   recomendacao: {
     caminho: "estrategia",
-    texto: "Você pediu estratégia e direcionamento, e as suas respostas mostram que a base existe. O Presence Estratégia organiza posicionamento, pautas e roteiros para que você produza com clareza sobre o que dizer.",
+    texto: "Você pediu estratégia e direcionamento, e as suas respostas mostram que a base existe. O AEON Move Estratégia organiza posicionamento, pautas e roteiros para que você produza com clareza sobre o que dizer.",
   },
   confirmar: ["Como a sua bio e os seus destaques apresentam a mentoria hoje.", "Quais publicações já geraram conversa com possíveis alunas."],
 };

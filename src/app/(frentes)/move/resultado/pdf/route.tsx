@@ -51,10 +51,10 @@ function Item({ titulo, texto, color }: { titulo: string; texto: string; color: 
 function Devolutiva({ found, r }: { found: ProductResult; r: Reading }) {
   const date = longDate(found.createdAt);
   return (
-    <Document title="Diagnóstico AEON Presence" author="AEON" language="pt-BR">
+    <Document title="Diagnóstico AEON Move" author="AEON" language="pt-BR">
       <Page size="A4" style={s.page}>
         <View style={s.foot} fixed>
-          <Text>AEON Presence. Análise inicial de {date}.</Text>
+          <Text>AEON Move. Análise inicial de {date}.</Text>
           <Text render={({ pageNumber, totalPages }) => `${pageNumber} de ${totalPages}`} />
         </View>
         <View style={s.cover}>
@@ -62,7 +62,7 @@ function Devolutiva({ found, r }: { found: ProductResult; r: Reading }) {
           <Image src={path.join(process.cwd(), "public/images/aeon-logo-branco.png")} style={s.logo} />
           <View style={s.row}>
             <View style={{ width: 330 }}>
-              <Text style={s.kicker}>Diagnóstico AEON Presence, {date}</Text>
+              <Text style={s.kicker}>Diagnóstico AEON Move, {date}</Text>
               <Text style={s.h1}>
                 {found.firstName}, este é o <Text style={s.em}>seu momento.</Text>
               </Text>
@@ -157,7 +157,7 @@ export async function GET(req: Request) {
   const demo = sample(new URL(req.url).searchParams.get("exemplo") ?? undefined);
   const found = demo ?? (await readResult("presence"));
   const reading = found && readingOf(found);
-  if (!found || !reading) return new Response(null, { status: 303, headers: { ...noStore, Location: "/presence/resultado" } });
+  if (!found || !reading) return new Response(null, { status: 303, headers: { ...noStore, Location: "/move/resultado" } });
   const pdf = await renderToBuffer(<Devolutiva found={found} r={reading} />);
   return new Response(new Uint8Array(pdf), {
     headers: {

@@ -140,10 +140,10 @@ export const LEAD_KIND = {
   mapeamento: "Mapeamento",
   coautoria: "Coautoria",
   contato: "Contato",
-  presence: "Presence",
+  presence: "Move",
   growth: "Growth",
   studio: "Studio",
-  "12vozes": "12 Vozes",
+  "12vozes": "Movimento 12 Vozes",
 } as const;
 export type LeadKind = keyof typeof LEAD_KIND;
 

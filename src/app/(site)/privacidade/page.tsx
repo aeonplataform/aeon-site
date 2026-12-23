@@ -39,8 +39,8 @@ export default async function Privacidade() {
               para não pedir as mesmas informações de novo.
             </p>
             <p className="mt-4">
-              Nos formulários do AEON Presence, do AEON Growth, do AEON Studio e do 12 Vozes, coletamos também o que você contar
-              sobre sua atuação, seus projetos, seus objetivos e a faixa de investimento considerada. No Presence, você pode enviar
+              Nos formulários do AEON Move, do AEON Growth, do AEON Studio e do 12 Vozes, coletamos também o que você contar
+              sobre sua atuação, seus projetos, seus objetivos e a faixa de investimento considerada. No Move, você pode enviar
               até três capturas de tela do seu perfil; pedimos que elas não mostrem informações privadas de outras pessoas. No 12
               Vozes, coletamos ainda idade, cidade e um pouco da sua história. Enquanto você responde, o rascunho fica somente no
               seu navegador e é apagado depois do envio ou ao fechar a aba.
@@ -57,7 +57,7 @@ export default async function Privacidade() {
           <div>
             <h2>4. Análise com inteligência artificial</h2>
             <p>
-              As devolutivas do diagnóstico Presence e da análise Growth são geradas com apoio de inteligência artificial, a partir das
+              As devolutivas do diagnóstico Move e da análise Growth são geradas com apoio de inteligência artificial, a partir das
               respostas e das imagens que você enviar. WhatsApp e e-mail não são enviados para essa análise. É uma leitura
               inicial: nenhuma contratação, recusa ou seleção é decidida de forma automática, e você pode pedir que uma pessoa da equipe
               revise o resultado. As candidaturas do 12 Vozes são avaliadas pela equipe. A devolutiva só abre com um acesso individual,

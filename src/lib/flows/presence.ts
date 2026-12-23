@@ -1,6 +1,6 @@
 import type { Answers, Flow } from "./types";
 
-/** Diagnóstico Presence. Perguntas em dados: o navegador e o servidor validam por este mesmo arquivo. */
+/** Diagnóstico AEON Move. Perguntas em dados: o navegador e o servidor validam por este mesmo arquivo. */
 const SEM_PERFIL = "Ainda não tenho um perfil profissional";
 const temPerfil = (a: Answers) => a.instagram !== SEM_PERFIL;
 const jaProduz = (a: Answers) => a.producao !== "Ainda não comecei";

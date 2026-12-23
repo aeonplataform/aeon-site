@@ -109,8 +109,8 @@ export default function GrowthPage() {
             </p>
             <p className="gr-turn-note">
               Procura apoio para comunicar o que já faz? Esse é o trabalho do{" "}
-              <Link href="/presence" className="gr-link">
-                AEON Presence
+              <Link href="/move" className="gr-link">
+                AEON Move
               </Link>
               . O Growth cuida daquilo que será construído.
             </p>

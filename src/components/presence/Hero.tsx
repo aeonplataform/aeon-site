@@ -10,7 +10,7 @@ export function Hero() {
       <div className="wrap pr-hero-grid">
         <div className="pr-hero-head">
           <p className="rise eyebrow pr-hero-eyebrow">
-            AEON Presence <span aria-hidden>·</span> Gestão estratégica de presença digital
+            AEON Move <span aria-hidden>·</span> Gestão estratégica de presença digital
           </p>
           <h1 id="presence-titulo" className="rise rise-delay display pr-hero-title">
             Sua mensagem pode alcançar <em>muito mais pessoas.</em>

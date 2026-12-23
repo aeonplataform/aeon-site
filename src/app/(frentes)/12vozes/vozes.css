@@ -350,3 +350,9 @@ header[data-front="12vozes"] .btn-primary:hover {
     transition: none;
   }
 }
+
+/* Rodapé: fica fora de .vz, por isso traz as próprias cores. */
+.vz-rodape {
+  background: #2a1021;
+  color: #ebdfd1;
+}

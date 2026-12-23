@@ -9,9 +9,9 @@ import { Journey } from "@/components/presence/Journey";
 import { Organize } from "@/components/presence/Organize";
 import { Paths } from "@/components/presence/Paths";
 import { Pillars } from "@/components/presence/Pillars";
-import "./presence.css";
+import "./move.css";
 
-const title = "AEON Presence: gestão estratégica de presença digital";
+const title = "AEON Move: gestão estratégica de presença digital";
 const description =
   "Posicionamento, narrativa e conteúdo para quem carrega uma mensagem e quer comunicá-la com clareza. Faça o diagnóstico da sua presença digital.";
 
@@ -20,12 +20,12 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
-  alternates: { canonical: "/presence" },
-  openGraph: { type: "website", locale: "pt_BR", siteName: "AEON", url: "/presence", title, description, images: [{ url: "/images/presence/og.jpg", width: 1200, height: 630, alt: "AEON Presence" }] },
+  alternates: { canonical: "/move" },
+  openGraph: { type: "website", locale: "pt_BR", siteName: "AEON", url: "/move", title, description, images: [{ url: "/images/presence/og.jpg", width: 1200, height: 630, alt: "AEON Presence" }] },
   twitter: { card: "summary_large_image", title, description, images: ["/images/presence/og.jpg"] },
 };
 
-export default function Presence() {
+export default function Move() {
   return (
     <div className="pr">
       <Hero />

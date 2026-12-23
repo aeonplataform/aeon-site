@@ -34,7 +34,7 @@ const nextConfig: NextConfig = {
       },
       // Devolutivas individuais: fora dos buscadores e sem cópia em cache.
       {
-        source: "/:p(presence|growth)/resultado",
+        source: "/:p(move|growth)/resultado",
         headers: [
           { key: "X-Robots-Tag", value: "noindex, nofollow" },
           { key: "Cache-Control", value: "private, no-store" },
@@ -58,6 +58,9 @@ const nextConfig: NextConfig = {
       { source: "/:p(os|gestao|gestao-previa|operacoes|criativo|equipe).html", destination: "https://gestao.aeonplataform.com.br/", permanent: true },
       { source: "/portal", destination: "https://gestao.aeonplataform.com.br/portal.html", permanent: true },
       { source: "/portal.html", destination: "https://gestao.aeonplataform.com.br/portal.html", permanent: true },
+      // O AEON Presence passou a se chamar AEON Move. Campanha e acesso à devolutiva seguem no endereço novo.
+      { source: "/presence", destination: "/move", permanent: true },
+      { source: "/presence/:path*", destination: "/move/:path*", permanent: true },
       { source: "/servicos.html", destination: "/ecossistema", permanent: true },
       { source: "/editora.html", destination: "/", permanent: true },
       { source: "/privacidade.html", destination: "/privacidade", permanent: true },
