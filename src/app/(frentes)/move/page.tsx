@@ -1,19 +1,18 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { CtaLink } from "@/components/flow/CtaLink";
 import { AiPreview } from "@/components/presence/AiPreview";
-import { Cases } from "@/components/presence/Cases";
 import { ContentLab } from "@/components/presence/ContentLab";
 import { Hero } from "@/components/presence/Hero";
 import { Journey } from "@/components/presence/Journey";
 import { Organize } from "@/components/presence/Organize";
 import { Paths } from "@/components/presence/Paths";
 import { Pillars } from "@/components/presence/Pillars";
+import { Team } from "@/components/presence/Team";
 import "./move.css";
 
-const title = "AEON Move: gestão estratégica de presença digital";
+const title = "AEON Move: posicionamento e gestão estratégica de presença digital";
 const description =
-  "Posicionamento, narrativa e conteúdo para quem carrega uma mensagem e quer comunicá-la com clareza. Faça o diagnóstico da sua presença digital.";
+  "Agência de marketing digital para quem carrega uma mensagem: posicionamento, estratégia, criação de conteúdo e acompanhamento contínuo. Faça o Diagnóstico AEON Move.";
 
 export const revalidate = 60;
 
@@ -21,8 +20,8 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: "/move" },
-  openGraph: { type: "website", locale: "pt_BR", siteName: "AEON", url: "/move", title, description, images: [{ url: "/images/presence/og.jpg", width: 1200, height: 630, alt: "AEON Presence" }] },
-  twitter: { card: "summary_large_image", title, description, images: ["/images/presence/og.jpg"] },
+  openGraph: { type: "website", locale: "pt_BR", siteName: "AEON", url: "/move", title, description, images: [{ url: "/images/move/og.jpg", width: 1200, height: 630, alt: "AEON Move" }] },
+  twitter: { card: "summary_large_image", title, description, images: ["/images/move/og.jpg"] },
 };
 
 export default function Move() {
@@ -33,33 +32,21 @@ export default function Move() {
       <Pillars />
       <ContentLab />
       <Journey />
+      <Team />
       <Paths />
       <AiPreview />
-      <Cases />
       <section className="pr-final" aria-labelledby="presence-final">
-        <div className="wrap pr-final-grid">
-          <div className="reveal pr-final-copy">
-            <h2 id="presence-final" className="display h-section">
-              O que sua mensagem poderia alcançar se tivesse a <em>estratégia certa?</em>
-            </h2>
-            <p>
-              Queremos conhecer seu perfil, compreender o momento que você está vivendo e identificar oportunidades para fortalecer
-              sua comunicação.
-            </p>
-            <p>Faça nosso diagnóstico de presença digital e descubra por onde começar.</p>
-            <CtaLink product="presence" place="final" className="btn btn-light">
-              Quero fazer meu diagnóstico
-            </CtaLink>
-          </div>
-          <div className="pr-final-photo">
-            <Image
-              src="/images/presence/larissa-caminhando.webp"
-              alt="Larissa Juliana, fundadora da AEON, com seu livro nas mãos"
-              width={600}
-              height={1260}
-              sizes="(min-width: 1024px) 30vw, 60vw"
-            />
-          </div>
+        <div className="wrap reveal">
+          <h2 id="presence-final" className="display">
+            O que sua mensagem poderia alcançar se tivesse a <em>estratégia certa?</em>
+          </h2>
+          <p>
+            Queremos conhecer seu perfil, compreender seus desafios e identificar as oportunidades que existem na sua comunicação.
+          </p>
+          <p>Faça nosso diagnóstico e descubra como podemos ajudar você a desenvolver sua presença digital.</p>
+          <CtaLink product="presence" place="final" className="btn btn-light">
+            Quero fazer meu diagnóstico
+          </CtaLink>
         </div>
       </section>
     </div>

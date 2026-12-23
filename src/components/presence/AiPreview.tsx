@@ -5,39 +5,24 @@ import { useState } from "react";
 /** Interface conceitual da AEON IA. A ferramenta ainda está em desenvolvimento e a tela diz isso. */
 const TOOLS: { name: string; ask: [string, string]; out: [string, string][] }[] = [
   {
-    name: "Transformar uma ideia em conteúdo",
-    ask: ["Qual é a ideia?", "Descansar também é obedecer"],
-    out: [["Ângulo", "O cansaço que a gente chama de compromisso"], ["Formato", "Carrossel de seis páginas"], ["Abertura", "Você descansa ou só para quando adoece?"]],
+    name: "Conteúdo",
+    ask: ["Qual é a ideia?", "Explicar como é o primeiro atendimento"],
+    out: [["Ângulo", "O que a pessoa imagina e o que acontece de verdade"], ["Formato", "Carrossel de seis páginas"], ["Abertura", "Você sabe o que esperar da primeira conversa?"]],
   },
   {
-    name: "Criar um roteiro de Reels",
+    name: "Roteiro",
     ask: ["Sobre o que você quer falar?", "Limites dentro da família"],
     out: [["Gancho", "Dizer não também pode ser cuidado"], ["Desenvolvimento", "Uma cena do dia a dia e o que ela ensina"], ["Convite", "Envie para quem precisa ouvir isso"]],
   },
   {
-    name: "Criar um carrossel",
+    name: "Carrossel",
     ask: ["Qual ensino você quer dividir?", "Três sinais de uma liderança cansada"],
     out: [["Capa", "Você lidera ou só sustenta?"], ["Páginas 2 a 5", "Um sinal por página, com exemplo"], ["Última página", "Uma pergunta para quem lê"]],
   },
   {
-    name: "Desenvolver uma narrativa",
+    name: "Narrativa",
     ask: ["Que história você quer contar?", "O começo do meu trabalho"],
     out: [["Antes", "O que você ainda não sabia"], ["Virada", "O encontro que mudou a direção"], ["Hoje", "O que essa história oferece a quem ouve"]],
-  },
-  {
-    name: "Reaproveitar uma ministração",
-    ask: ["Cole a transcrição ou o esboço", "Mensagem de domingo, 38 minutos"],
-    out: [["Frases centrais", "Cinco trechos que se sustentam sozinhos"], ["Desdobramentos", "Dois vídeos, um carrossel, uma legenda"], ["Cuidado", "Referências bíblicas para você conferir"]],
-  },
-  {
-    name: "Planejar conteúdos",
-    ask: ["Qual é o foco do mês?", "Apresentar minha mentoria"],
-    out: [["Semana 1", "Contar por que ela existe"], ["Semanas 2 e 3", "Ensinar e responder dúvidas"], ["Semana 4", "Fazer o convite"]],
-  },
-  {
-    name: "Desenvolver uma chamada para ação",
-    ask: ["O que a pessoa deve fazer?", "Me chamar para uma conversa"],
-    out: [["Direta", "Me chame e conte onde você está"], ["Suave", "Se fez sentido, a conversa continua por lá"], ["Pergunta", "O que falta para você começar?"]],
   },
 ];
 
@@ -50,16 +35,16 @@ export function AiPreview() {
         <div className="reveal pr-ai-copy">
           <p className="pr-dev">AEON IA, ferramenta em desenvolvimento</p>
           <h2 id="presence-ia" className="display h-section">
-            Sua mensagem. Sua voz. Inteligência que ajuda <em>você a criar.</em>
+            Uma inteligência que conhece a sua forma de <em>comunicar.</em>
           </h2>
           <p>
-            Imagine ter uma ferramenta que conhece seu posicionamento, sua mensagem, seu público e sua forma de comunicar.
+            A AEON IA está sendo desenvolvida para ajudar nossos clientes a criar conteúdos, roteiros, carrosséis e narrativas a
+            partir do seu próprio posicionamento, da sua mensagem e dos interesses do seu público.
           </p>
           <p>
-            A AEON IA será desenvolvida para auxiliar você na construção de roteiros, conteúdos, narrativas e novas ideias,
-            respeitando a sua identidade.
+            Uma ferramenta personalizada para trazer mais clareza, criatividade e agilidade à produção de conteúdo, como parte do
+            ecossistema que sustenta o acompanhamento do AEON Move.
           </p>
-          <p>Não para substituir sua autenticidade, mas para ajudá-lo a dar forma ao que já carrega.</p>
         </div>
         <div className="reveal pr-ai-stage">
           <div className="pr-ai-window">
