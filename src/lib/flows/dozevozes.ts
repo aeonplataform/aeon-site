@@ -4,7 +4,7 @@ import type { Flow } from "./types";
 export const dozevozes: Flow = {
   product: "12vozes",
   version: "3",
-  minutes: 8,
+  minutes: 6,
   intro: {
     title: "Queremos conhecer a mulher por trás da mensagem.",
     text: "Responda às próximas perguntas para que possamos conhecer sua história e compreender o que deseja construir através da sua voz.",
