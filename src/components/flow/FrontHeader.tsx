@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { AreasMenu } from "@/components/site/AreasMenu";
 import { Logo } from "@/components/site/Logo";
 import { productFromPath } from "@/lib/products";
 import { CtaLink } from "./CtaLink";
 
-/** Cabeçalho enxuto das frentes: marca, nome da frente e uma única chamada. Some a chamada fora da página de venda. */
+/** Cabeçalho enxuto das frentes: marca, nome da frente (que abre as outras) e uma única chamada. Some a chamada fora da página de venda. */
 export function FrontHeader() {
   const pathname = usePathname();
   const product = productFromPath(pathname);
@@ -23,9 +24,16 @@ export function FrontHeader() {
             <Logo className="h-6 w-auto md:h-7" />
           </Link>
           <span aria-hidden className="h-5 w-px shrink-0 bg-ink/25" />
-          <Link href={product.path} className="truncate text-[0.95rem] font-semibold text-ink" aria-current={landing ? "page" : undefined}>
-            {product.name.replace(/^AEON /, "")}
-          </Link>
+          {landing ? (
+            <AreasMenu place="frente" className="text-[0.95rem] font-semibold whitespace-nowrap text-ink" panelClassName="-left-24 md:left-0">
+              {product.name.replace(/^AEON /, "")}
+              <span className="sr-only">, ver as outras frentes da AEON</span>
+            </AreasMenu>
+          ) : (
+            <Link href={product.path} className="truncate text-[0.95rem] font-semibold text-ink">
+              {product.name.replace(/^AEON /, "")}
+            </Link>
+          )}
         </div>
         {landing && (
           <CtaLink product={product.key} place="cabecalho" className="btn btn-primary min-h-11 shrink-0 px-4 text-[0.72rem] md:px-6">
