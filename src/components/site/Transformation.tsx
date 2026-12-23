@@ -167,7 +167,7 @@ export function Transformation() {
               </h2>
               <ol className="mt-7 space-y-1">
                 {METHOD.map((m, i) => (
-                  <li key={m.n} className={`transition-all duration-700 ${stage === i ? "opacity-100" : "opacity-35"}`}>
+                  <li key={m.n} className={`transition-all duration-700 ${stage === i ? "opacity-100" : "opacity-70"}`}>
                     <p className="flex items-baseline gap-4">
                       <span className="w-6 text-[0.72rem] tracking-[0.16em] text-muted tabular-nums">{m.n}</span>
                       <span className={`display leading-none transition-all duration-700 ${stage === i ? "text-[2.3rem]" : "text-[1.25rem]"}`}>{m.name}</span>
