@@ -1,75 +1,137 @@
 import Image from "next/image";
 import { CtaLink } from "@/components/flow/CtaLink";
-import { Handover } from "./Handover";
 
-/** As duas modalidades, sem valores: condições comerciais ficam na proposta. */
+type Plan = {
+  key: "estrategia" | "gestao";
+  name: string;
+  promise: string;
+  who: string;
+  image: string;
+  alt: string;
+  includes: string;
+  /** Entregáveis com quantidade definida. */
+  counted: [string, string, string?][];
+  items: string[];
+  note?: string;
+  cta: string;
+};
+
+const PLANS: Plan[] = [
+  {
+    key: "estrategia",
+    name: "Estratégia",
+    promise: "Tenha uma equipe pensando estrategicamente na sua comunicação.",
+    who: "Para quem deseja receber direcionamento, planejamento e acompanhamento para produzir seus conteúdos com clareza e intencionalidade.",
+    image: "/images/move/estrategia.webp",
+    alt: "Exemplo ilustrativo de documento de direção estratégica, calendário editorial com 12 pautas e roteiro de Reels sobre uma mesa",
+    includes: "O que está incluso",
+    counted: [
+      ["12", "pautas estratégicas"],
+      ["4", "roteiros de Reels", "incluídos nas 12 pautas"],
+      ["1", "consultoria estratégica mensal"],
+    ],
+    items: [
+      "Diagnóstico estratégico de perfil",
+      "Construção do posicionamento",
+      "Definição de público, narrativa e tom de voz",
+      "Estruturação da linha editorial",
+      "Planejamento mensal",
+      "Textos e legendas",
+      "Pesquisa de tendências e referências",
+      "Direcionamento para criação de conteúdo",
+      "Análise de desempenho",
+      "Suporte estratégico",
+      "Acesso à AEON IA, quando a ferramenta for disponibilizada",
+    ],
+    note: "Nesta modalidade, a AEON desenvolve a estratégia e os direcionamentos, enquanto o cliente ou sua equipe realiza a execução criativa e as publicações.",
+    cta: "Quero desenvolver minha estratégia",
+  },
+  {
+    key: "gestao",
+    name: "Gestão",
+    promise: "Você traz sua mensagem. Nossa equipe cuida da estratégia e da criação.",
+    who: "Para quem deseja contar com uma equipe estratégica e criativa responsável pelo desenvolvimento dos seus materiais de comunicação.",
+    image: "/images/move/gestao.webp",
+    alt: "Exemplo ilustrativo de perfil organizado no celular, carrossel, post, capas de Reels e templates de stories",
+    includes: "Inclui tudo do Move Estratégia, mais",
+    counted: [
+      ["4", "carrosséis mensais"],
+      ["4", "posts estáticos mensais"],
+      ["4", "capas de Reels"],
+      ["6", "templates de stories"],
+    ],
+    items: [
+      "Direção criativa personalizada",
+      "Artes iniciais para destaques",
+      "Organização visual do perfil",
+      "Produção criativa dos conteúdos planejados",
+    ],
+    cta: "Quero uma equipe cuidando da minha comunicação",
+  },
+];
+
+/** As duas modalidades, com tudo à vista e sem valores: condições comerciais ficam na proposta. */
 export function Paths() {
   return (
-    <section id="modalidades" className="paper pr-paths" aria-labelledby="presence-modalidades">
+    <section id="modalidades" className="pr-paths" aria-labelledby="presence-modalidades">
       <div className="wrap">
-        <h2 id="presence-modalidades" className="reveal display h-section max-w-[14ch]">
-          Escolha como deseja caminhar com a <em>AEON.</em>
-        </h2>
-
-        <div className="pr-path-pair">
-          <article className="reveal pr-path pr-path-a">
-            <div className="pr-path-art">
-              <Image src="/images/links/diagnostico.webp" alt="Caderno, envelopes e caneta da AEON sobre a mesa" fill sizes="(min-width: 960px) 50vw, 100vw" />
-            </div>
-            <div className="pr-path-text">
-              <h3 className="display">Move Estratégia</h3>
-              <p className="serif">
-                Você produz, <em>sabendo o que dizer.</em>
-              </p>
-              <p>Para quem deseja receber direção estratégica, planejamento e acompanhamento para produzir seus próprios conteúdos.</p>
-              <p>
-                Começamos pelo mapa da sua mensagem, pelo tom de voz e pela linha editorial. A cada mês, você recebe pautas, roteiros
-                de Reels, textos e legendas, e conversa com a gente sobre o que funcionou e o que vem depois.
-              </p>
-              <CtaLink product="presence" place="modalidade_estrategia" interest="estrategia" className="btn btn-primary">
-                Quero começar pela estratégia
-              </CtaLink>
-            </div>
-          </article>
-
-          <article className="reveal pr-path pr-path-b">
-            <div className="pr-path-art" aria-hidden>
-              <div className="pr-made pr-made-1">
-                <Image src="/images/marca/journal.webp" alt="" fill sizes="220px" />
-              </div>
-              <div className="pr-made pr-made-2">
-                <span className="display">
-                  Recomeçar não é voltar <em>ao início.</em>
-                </span>
-                <small>1 de 6</small>
-              </div>
-              <div className="pr-made pr-made-3">
-                <Image src="/images/marca/leveza.webp" alt="" fill sizes="220px" />
-              </div>
-            </div>
-            <div className="pr-path-text">
-              <h3 className="display">Move Gestão</h3>
-              <p className="serif">
-                Você traz a mensagem, <em>nós damos forma a ela.</em>
-              </p>
-              <p>Para quem deseja contar com a nossa equipe estratégica e criativa na produção dos materiais de comunicação.</p>
-              <p>
-                Inclui tudo o que existe no Move Estratégia, e a nossa equipe também cria carrosséis, posts, capas de Reels,
-                stories e destaques, com direção visual para que tudo pareça seu.
-              </p>
-              <CtaLink product="presence" place="modalidade_gestao" interest="gestao" className="btn btn-light">
-                Quero a equipe comigo
-              </CtaLink>
-            </div>
-          </article>
+        <div className="reveal pr-paths-head">
+          <h2 id="presence-modalidades" className="display h-section">
+            Escolha como deseja desenvolver sua <em>presença digital.</em>
+          </h2>
+          <p>Duas formas de trabalhar com a nossa equipe, de acordo com o que você precisa neste momento.</p>
         </div>
 
-        <Handover />
+        <div className="pr-plans">
+          {PLANS.map((p) => (
+            <article key={p.key} className={`pr-plan is-${p.key}`} aria-labelledby={`plano-${p.key}`}>
+              <Image src={p.image} alt={p.alt} width={1600} height={1040} sizes="(min-width: 960px) 600px, 100vw" className="pr-plan-img" />
+              <header>
+                <h3 id={`plano-${p.key}`} className="display">
+                  <small>AEON Move</small> {p.name}
+                </h3>
+                <p className="serif">{p.promise}</p>
+                <p>{p.who}</p>
+              </header>
+              <div className="pr-plan-in">
+                <h4>{p.includes}:</h4>
+                <ul className="pr-plan-count">
+                  {p.counted.map(([n, what, extra]) => (
+                    <li key={what}>
+                      <b>{n}</b>{" "}
+                      <span>
+                        {what}
+                        {extra && <small>, {extra}</small>}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <ul className="pr-plan-list">
+                  {p.items.map((i) => (
+                    <li key={i}>{i}</li>
+                  ))}
+                </ul>
+              </div>
+              <footer>
+                {p.note && <p>{p.note}</p>}
+                <CtaLink product="presence" interest={p.key} place={`modalidade_${p.key}`} className={`btn ${p.key === "gestao" ? "btn-light" : "btn-primary"}`}>
+                  {p.cta}
+                </CtaLink>
+              </footer>
+            </article>
+          ))}
+        </div>
 
-        <p className="reveal pr-path-note">
-          Nas duas modalidades, caminhamos juntos por pelo menos três meses, com possibilidade de continuar por seis ou doze. As duas
-          também podem ser personalizadas, e os detalhes chegam na sua proposta.
-        </p>
+        <div className="pr-plans-note">
+          <p className="serif">
+            Acompanhamento contínuo com <em>ciclo inicial de três meses.</em>
+          </p>
+          <p>
+            Edição de vídeos, agendamento, publicação e operação de social media podem ser incluídos de acordo com a necessidade do
+            cliente.
+          </p>
+          <p className="pr-plans-fine">As imagens são composições ilustrativas criadas pela AEON.</p>
+        </div>
       </div>
     </section>
   );

@@ -7,7 +7,7 @@ const jaProduz = (a: Answers) => a.producao !== "Ainda não comecei";
 
 export const presence: Flow = {
   product: "presence",
-  version: "presence-1",
+  version: "presence-2",
   minutes: 6,
   intro: {
     title: "Vamos conhecer a sua mensagem?",
@@ -119,8 +119,13 @@ export const presence: Flow = {
     {
       id: "investimento",
       kind: "single",
-      title: "Qual faixa de investimento mensal você está considerando para desenvolver sua presença digital?",
-      options: ["Até R$ 1.000", "Entre R$ 1.000 e R$ 2.000", "Entre R$ 2.000 e R$ 3.000", "Acima de R$ 3.000", "Estou avaliando possibilidades"],
+      title: "Como está seu planejamento de investimento mensal para desenvolver sua presença digital?",
+      options: [
+        "Já tenho um valor mensal definido",
+        "Tenho uma ideia de valor e quero avaliar a proposta",
+        "Quero conhecer a proposta antes de definir",
+        "Estou avaliando possibilidades",
+      ],
     },
     {
       id: "materiais",

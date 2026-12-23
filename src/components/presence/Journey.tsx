@@ -19,7 +19,9 @@ const STEPS = [
 
 export function Journey() {
   const body = useRef<HTMLOListElement>(null);
-  const paint = useCallback((p: number) => body.current?.style.setProperty("--walk", p.toFixed(3)), []);
+  const walk = useRef<SVGSVGElement>(null);
+  // Só a linha percorrida muda: a variável fica nela para não recalcular a lista inteira a cada quadro.
+  const paint = useCallback((p: number) => walk.current?.style.setProperty("--walk", p.toFixed(3)), []);
   useScrollProgress(body, paint, true, "pass");
 
   return (
@@ -35,7 +37,7 @@ export function Journey() {
         <ol ref={body} className="pr-way-list">
           <li aria-hidden className="pr-way-line">
             {["is-base", "is-walk"].map((c) => (
-              <svg key={c} className={c} viewBox="0 0 100 500" preserveAspectRatio="none">
+              <svg key={c} ref={c === "is-walk" ? walk : undefined} className={c} viewBox="0 0 100 500" preserveAspectRatio="none">
                 <path d="M50 0 C 50 30, 8 40, 8 80 S 92 130, 92 180 S 8 230, 8 280 S 92 330, 92 380 S 50 460, 50 500" />
               </svg>
             ))}

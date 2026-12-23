@@ -31,3 +31,7 @@
     padding-left: 4vw;
   }
 }
+.pr-diag-name {
+  position: relative;
+  padding-top: 1.5rem;
+}

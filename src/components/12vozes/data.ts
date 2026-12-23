@@ -9,33 +9,27 @@ export const SCENES = [
   { src: img("pausa"), position: "54% 40%" },
 ];
 
-export type Stage = {
-  title: string;
-  image: { src: string; alt: string; position?: string };
-  items: string[];
-};
+export type Pillar = { title: string; text: string; image: { src: string; alt: string; position: string } };
 
-export const EXPERIENCE: Stage[] = [
+export const PILLARS: Pillar[] = [
   {
-    title: "A mensagem",
-    image: { src: img("caderno"), alt: "Mão de uma mulher segurando um caderno e uma xícara de café", position: "50% 50%" },
-    items: ["Desenvolvimento da mensagem", "Acompanhamento estratégico", "Escrita e desenvolvimento do capítulo"],
-  },
-  {
-    title: "A voz",
+    title: "Sua mensagem",
+    text: "Identifique aquilo que você carrega, organize suas experiências e encontre clareza sobre a mensagem que deseja compartilhar.",
     image: { src: img("movimento"), alt: "Mulher de perfil, com o cabelo em movimento, contra um fundo claro", position: "62% 50%" },
-    items: ["Formação em posicionamento", "Workshop de branding autoral", "Comunidade de autoras"],
   },
   {
-    title: "A obra e o encontro",
+    title: "Sua escrita",
+    text: "Receba direcionamento para estruturar, desenvolver e aperfeiçoar seu capítulo, mesmo que nunca tenha escrito um livro.",
+    image: { src: img("escrevendo"), alt: "Mulher escrevendo no computador, sentada entre lençóis claros", position: "50% 45%" },
+  },
+  {
+    title: "Seu posicionamento",
+    text: "Aprenda a comunicar sua mensagem com intencionalidade, fortalecer sua identidade autoral e reconhecer novas possibilidades para sua voz.",
+    image: { src: img("juntas"), alt: "Duas mulheres lado a lado, de braços entrelaçados", position: "50% 40%" },
+  },
+  {
+    title: "Sua publicação",
+    text: "Viva a experiência de se tornar coautora de um livro, acompanhando o desenvolvimento da obra e celebrando sua publicação.",
     image: { src: img("paginas"), alt: "Mulher de blazer folheando um livro aberto", position: "50% 40%" },
-    items: [
-      "Publicação do livro",
-      "Summit presencial de lançamento",
-      "Fotografia profissional",
-      "Momento de palco",
-      "Produção de conteúdo audiovisual",
-      "Conversas gravadas com as autoras",
-    ],
   },
 ];

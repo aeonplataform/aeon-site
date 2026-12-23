@@ -9,19 +9,23 @@ export function Hero() {
       <div aria-hidden className="pr-hero-set" />
       <div className="wrap pr-hero-grid">
         <div className="pr-hero-head">
-          <p className="rise eyebrow pr-hero-eyebrow">
-            AEON Move <span aria-hidden>·</span> Gestão estratégica de presença digital
+          <p className="rise pr-hero-eyebrow">
+            <b>AEON Move</b>
+            <span>Programa de posicionamento e gestão estratégica de presença digital.</span>
           </p>
           <h1 id="presence-titulo" className="rise rise-delay display pr-hero-title">
             Sua mensagem pode alcançar <em>muito mais pessoas.</em>
           </h1>
+          <p className="rise rise-delay-2 pr-hero-lead">
+            Somos uma agência de marketing digital que desenvolve seu posicionamento, organiza sua comunicação e transforma aquilo
+            que você carrega em conteúdos estratégicos.
+          </p>
         </div>
 
         <div className="rise rise-delay-2 pr-hero-cta">
           <CtaLink product="presence" place="hero" className="btn btn-light">
             Quero analisar minha presença digital
           </CtaLink>
-          <p>Conheça as oportunidades que podem estar passando despercebidas na sua comunicação.</p>
         </div>
 
         <HeroMotion>
@@ -36,7 +40,7 @@ export function Hero() {
                 <div className="pr-phone-screen">
                   <Image src="/images/marca/leveza.webp" alt="" fill sizes="220px" className="object-cover" />
                   <span className="pr-play" />
-                  <p>O que você viveu pode orientar alguém hoje.</p>
+                  <p>Como funciona o meu trabalho</p>
                   <i />
                 </div>
               </div>
@@ -81,22 +85,22 @@ export function Hero() {
             <div className="pr-obj pr-obj-script" data-depth="1.5">
               <div className="pr-sheet">
                 <small>Roteiro</small>
-                <b>Quando recomeçar parece tarde</b>
+                <b>O que perguntam antes de começar</b>
                 <p>
-                  <span>Gancho</span>Não é atraso. É outra estação.
+                  <span>Gancho</span>A dúvida que mais escuto.
                 </p>
                 <p>
-                  <span>História</span>O dia em que eu quase desisti.
+                  <span>História</span>Como é o primeiro encontro.
                 </p>
                 <p>
-                  <span>Convite</span>Me conta onde você está agora.
+                  <span>Convite</span>Me escreva a sua pergunta.
                 </p>
               </div>
             </div>
             <div className="pr-obj pr-obj-carousel" data-depth="1.9">
               <div className="pr-fan">
                 <div className="pr-card pr-card-a">
-                  Recomeçar não é voltar <em>ao início.</em>
+                  5 dúvidas <em>antes de começar</em>
                 </div>
                 <div className="pr-card pr-card-b">2</div>
                 <div className="pr-card pr-card-c">3</div>
@@ -107,13 +111,10 @@ export function Hero() {
 
         <div className="pr-hero-text">
           <p>
-            Talvez você tenha conhecimento, uma história, experiências e algo muito relevante para compartilhar. Mas ainda não
-            encontrou uma maneira clara, estratégica e consistente de comunicar tudo isso.
+            Da estratégia à criação, ajudamos você a construir uma presença digital que fortaleça sua autoridade, gere conexão e abra
+            novas oportunidades.
           </p>
-          <p>
-            Nós ajudamos você a desenvolver seu posicionamento, organizar sua comunicação e transformar aquilo que carrega em
-            conteúdos que geram conexão e abrem novas oportunidades.
-          </p>
+          <p className="pr-hero-sign">Colocamos sua mensagem em movimento.</p>
         </div>
       </div>
     </section>
