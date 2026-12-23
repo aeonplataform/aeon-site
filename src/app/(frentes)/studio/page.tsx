@@ -1,16 +1,23 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { CtaLink } from "@/components/flow/CtaLink";
-import { CUIDADOS, PAGINA_INCLUI, PROJETOS, SITE_INCLUI, SOLUCOES_MAIORES, type Projeto } from "@/components/studio/dados";
-import { Exemplos } from "@/components/studio/Exemplos";
-import { Galeria } from "@/components/studio/Galeria";
-import { Palco } from "@/components/studio/Palco";
-import type { SolucaoSlug } from "@/lib/flows/studio";
+import {
+  ACOMPANHAMENTO,
+  COMPLEMENTARES,
+  DIFERENCIAIS,
+  METODOLOGIA,
+  OFERTAS_COM_VALOR,
+  OFERTAS_SOB_PROPOSTA,
+  PROJETOS,
+  PUBLICOS,
+  type Oferta,
+} from "@/components/studio/dados";
+import { Vitrine } from "@/components/studio/Vitrine";
 import "./studio.css";
 
 export const revalidate = 3600;
 
-const DESCRICAO = "Sites, páginas de vendas, plataformas e identidades visuais que traduzem seu trabalho e comunicam seu valor. Da estratégia ao design, do texto à implementação.";
+const DESCRICAO = "Criamos sites, páginas de vendas e plataformas personalizadas para transformar suas ideias em experiências digitais que comunicam, conectam e geram novas oportunidades.";
 
 export const metadata: Metadata = {
   title: { absolute: "AEON Studio | Sites, páginas de vendas e plataformas" },
@@ -21,269 +28,262 @@ export const metadata: Metadata = {
     locale: "pt_BR",
     siteName: "AEON",
     url: "/studio",
-    title: "AEON Studio | Uma presença digital à altura do que você entrega",
+    title: "AEON Studio | Sua visão merece ganhar forma",
     description: DESCRICAO,
-    images: [{ url: "/images/studio/og.jpg", width: 1200, height: 630, alt: "Projetos do AEON Studio em computador, tablet e celular" }],
+    images: [{ url: "/images/studio/og.jpg", width: 1200, height: 630, alt: "Projetos da AEON Studio em monitor, notebook e celular" }],
   },
   twitter: { card: "summary_large_image", images: ["/images/studio/og.jpg"] },
 };
-
-const orcamento = (s: SolucaoSlug) => `/studio/orcamento?solucao=${s}`;
 
 export default function Studio() {
   return (
     <div className="studio">
       <section className="st-hero">
-        <div className="wrap st-hero-grid">
-          <div className="st-hero-texto">
-            <p className="st-marca rise">AEON Studio</p>
-            <h1 className="display rise rise-delay">
-              Seu projeto merece uma presença digital <em>à altura do que você entrega.</em>
-            </h1>
-            <p className="st-hero-lead rise rise-delay">
-              Desenvolvemos sites, páginas de vendas, plataformas e identidades visuais que traduzem seu trabalho, comunicam seu valor e
-              facilitam a chegada de novas pessoas até você.
-            </p>
-            <div className="rise rise-delay-2">
-              <CtaLink product="studio" place="hero" className="btn btn-primary">
-                Quero desenvolver meu projeto
-              </CtaLink>
-            </div>
-          </div>
-          <Palco />
-        </div>
-        <p className="wrap st-hero-pe serif">Da estratégia ao design. Do texto à implementação.</p>
-      </section>
-
-      <section className="st-chegada paper">
-        <div className="wrap st-chegada-grid">
-          <div className="reveal">
-            <h2 className="display h-section">
-              A forma como você se apresenta também comunica o <em>valor</em> do seu trabalho.
-            </h2>
-            <p className="lead mt-7 max-w-xl">Uma pessoa pode conhecer seu Instagram, ouvir falar do seu trabalho ou receber uma indicação.</p>
-            <p className="lead mt-4 max-w-xl">
-              Mas, quando desejar entender melhor o que você oferece, precisa encontrar uma apresentação profissional, clara e confiável.
-            </p>
-            <p className="serif mt-8 text-[1.6rem] md:text-[2rem]">Nós desenvolvemos esse espaço para você.</p>
-          </div>
-          <figure className="st-conversa reveal">
-            <ol>
-              <li>Oi! Uma amiga me indicou o seu trabalho e fui olhar o seu Instagram.</li>
-              <li>Gostei muito. Onde consigo entender melhor como funciona?</li>
-              <li className="st-minha">
-                <span className="st-cartao">
-                  <Image src="/images/studio/tela-mentoria.webp" alt="Página da mentoria individual com Larissa Juliana" width={960} height={600} sizes="20rem" />
-                  <span>
-                    <strong>Mentoria Individual</strong>
-                    <small>Larissa Juliana</small>
-                  </span>
-                </span>
-                Está tudo explicado aqui.
-              </li>
-              <li>Era isso que eu precisava ver.</li>
-            </ol>
-            <figcaption>Conversa ilustrativa. A página enviada é um projeto real.</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section className="st-galeria" aria-labelledby="st-criar">
-        <div className="wrap st-galeria-topo reveal">
-          <h2 id="st-criar" className="display h-section">
-            O que podemos <em>criar.</em>
-          </h2>
-          <p>
-            Cada projeto pede um espaço próprio. As telas marcadas como exemplo ilustrativo foram desenhadas por nós para mostrar
-            possibilidades e não representam clientes.
+        <picture className="st-hero-cena">
+          <source media="(min-width: 900px)" srcSet="/images/studio/abertura.webp" width={2400} height={1350} />
+          <img
+            src="/images/studio/abertura-celular.webp"
+            alt="Site da AEON em um monitor, página da Mentoria Individual de Larissa Juliana em um notebook e Amigas na Sala em um celular"
+            width={1200}
+            height={1080}
+            fetchPriority="high"
+          />
+        </picture>
+        <div className="wrap st-hero-texto">
+          <p className="st-marca rise">
+            <strong>AEON Studio</strong>
+            Desenvolvimento criativo e soluções digitais.
           </p>
+          <h1 className="display rise rise-delay">
+            Sua visão merece <em>ganhar forma.</em>
+          </h1>
+          <p className="st-hero-lead rise rise-delay">
+            Criamos sites, páginas de vendas e plataformas personalizadas para transformar suas ideias em experiências digitais que comunicam,
+            conectam e geram novas oportunidades.
+          </p>
+          <div className="st-botoes rise rise-delay-2">
+            <CtaLink product="studio" place="hero" className="btn btn-primary">
+              Quero desenvolver meu projeto
+            </CtaLink>
+            <a href="#solucoes" className="btn btn-ghost">
+              Conheça nossas soluções
+            </a>
+          </div>
         </div>
-        <Galeria />
       </section>
 
-      <section id="projetos" data-view="view_portfolio" aria-labelledby="st-projetos" className="st-portfolio">
-        <div className="wrap reveal">
-          <h2 id="st-projetos" className="display st-portfolio-titulo">
+      <section id="projetos" data-view="view_portfolio" aria-labelledby="st-projetos">
+        <div className="wrap st-projetos-topo reveal">
+          <h2 id="st-projetos" className="display h-section">
             Projetos que já ganharam <em>forma.</em>
           </h2>
+          <p>Da estratégia ao desenvolvimento, construímos soluções alinhadas à identidade e aos objetivos do seu projeto.</p>
         </div>
-        <div className="st-projetos">
-          {PROJETOS.map((p) => (
-            <ProjetoBloco key={p.id} p={p} />
-          ))}
-        </div>
+        {PROJETOS.map((p) => (
+          <article key={p.id} className={`st-projeto st-projeto--${p.id}`}>
+            <div className="st-projeto-cena">
+              <Image src={p.img} alt={p.alt} width={1800} height={1350} sizes="(min-width: 900px) 66vw, 100vw" />
+            </div>
+            <div className="st-projeto-texto reveal">
+              <p className="st-tipo">Projeto real. {p.tipo}</p>
+              <h3 className="display">{p.nome}</h3>
+              <p>{p.texto}</p>
+              {p.link && (
+                <a href={p.link.href} className="link-line" {...(p.link.externo ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                  {p.link.label}
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
       </section>
 
-      <Exemplos />
-
-      <section id="ofertas" className="st-ofertas paper" aria-labelledby="st-estrutura">
+      <section className="st-valor paper">
         <div className="wrap">
-          <h2 id="st-estrutura" className="display h-section reveal max-w-4xl">
-            Escolha a estrutura que seu projeto <em>precisa.</em>
+          <h2 className="display h-section reveal">
+            O valor do que você faz precisa ser <em>percebido.</em>
           </h2>
-
-          <article className="st-oferta">
-            <div className="st-rolo reveal" aria-hidden>
-              <div>
-                <Image src="/images/studio/pagina-inteira.webp" alt="" width={520} height={9000} sizes="(min-width: 1024px) 20rem, 60vw" />
-              </div>
-            </div>
-            <div className="reveal">
-              <h3 className="display st-oferta-nome">Página de vendas</h3>
-              <p className="st-oferta-para">Ideal para apresentar uma mentoria, serviço, curso, evento ou oferta específica.</p>
-              <Inclui itens={PAGINA_INCLUI} />
-              <p className="st-prazo">
-                <strong>Prazo estimado de sete dias úteis</strong>, contados a partir da confirmação do projeto, com briefing completo e materiais
-                recebidos.
-              </p>
-              <CtaLink product="studio" place="oferta_pagina" href={orcamento("pagina-de-vendas")} className="btn btn-primary">
-                Quero minha página de vendas
-              </CtaLink>
-            </div>
-          </article>
-
-          <article className="st-oferta st-oferta--site">
-            <div className="st-leque reveal" aria-hidden>
-              {[4, 3, 2, 1].map((n) => (
-                <Image key={n} src={`/images/studio/pagina-${n}.webp`} alt="" width={620} height={799} sizes="(min-width: 1024px) 18rem, 50vw" style={{ "--k": n - 1 } as React.CSSProperties} />
-              ))}
-            </div>
-            <div className="reveal">
-              <h3 className="display st-oferta-nome">Site institucional</h3>
-              <p className="st-oferta-para">
-                Ideal para empresas, organizações, igrejas, ministérios e profissionais que precisam apresentar seu trabalho de forma completa.
-              </p>
-              <Inclui itens={SITE_INCLUI} />
-              <p className="st-prazo">
-                <strong>Prazo estimado de quinze dias úteis</strong>, contados a partir da confirmação do projeto, com briefing completo e materiais
-                recebidos.
-              </p>
-              <CtaLink product="studio" place="oferta_site" href={orcamento("site-institucional")} className="btn btn-primary">
-                Quero meu site institucional
-              </CtaLink>
-            </div>
-          </article>
-
-          <div className="st-condicoes reveal">
-            <p>Os dois serviços incluem trinta dias de suporte para correção de problemas dentro do escopo entregue.</p>
-            <p>Domínio, hospedagem, licenças, funcionalidades complexas e custos externos são tratados à parte, na sua proposta.</p>
+          <div className="reveal">
+            <p className="lead">
+              Talvez você já tenha uma mensagem, um negócio, um ministério ou um projeto incrível, mas ainda não tenha uma estrutura digital que
+              traduza tudo aquilo que está construindo.
+            </p>
+            <p className="lead">
+              Uma comunicação confusa, uma página improvisada ou a ausência de uma presença digital profissional podem fazer com que grandes
+              oportunidades sejam perdidas.
+            </p>
+            <p className="serif">Nós ajudamos você a construir uma experiência digital à altura da sua visão.</p>
           </div>
         </div>
       </section>
 
-      <section className="st-maiores" aria-labelledby="st-maiores-titulo">
-        <div className="wrap">
-          <h2 id="st-maiores-titulo" className="display h-section reveal max-w-4xl">
-            Alguns projetos precisam de estruturas ainda <em>maiores.</em>
+      <section id="solucoes" className="st-criar" aria-labelledby="st-criar">
+        <div className="wrap st-criar-topo reveal">
+          <h2 id="st-criar" className="display h-section">
+            O que podemos criar <em>para você.</em>
           </h2>
-          <div className="st-lista reveal">
-            {SOLUCOES_MAIORES.map((s, i) => (
-              <details key={s.nome} name="st-solucao" open={i === 0}>
-                <summary>
-                  <h3 className="display">{s.nome}</h3>
-                  <span className="st-sinal" aria-hidden />
-                </summary>
-                <div className="st-lista-corpo">
-                  <div>
-                    <p className="text-[1.1rem]">{s.texto}</p>
-                    {s.possibilidades && (
-                      <>
-                        <p className="mt-6 font-semibold text-cream">Possibilidades</p>
-                        <ul>
-                          {s.possibilidades.map((x) => (
-                            <li key={x}>{x}</li>
-                          ))}
-                        </ul>
-                      </>
-                    )}
-                  </div>
-                  <figure>
-                    <Image src={s.img} alt={s.alt} width={1280} height={800} sizes="(min-width: 1024px) 34rem, 90vw" />
-                    <figcaption>{s.legenda}</figcaption>
-                  </figure>
-                </div>
-              </details>
+          <div>
+            <p className="lead">
+              Da sua primeira página de vendas ao desenvolvimento de uma plataforma personalizada, construímos soluções digitais para diferentes
+              projetos e momentos de expansão.
+            </p>
+            <p className="st-conceito">Imagens desta seção: exemplos conceituais de desenvolvimento.</p>
+          </div>
+        </div>
+        <Vitrine />
+      </section>
+
+      <section id="ofertas" className="st-ofertas" aria-labelledby="st-ofertas">
+        <div className="wrap">
+          <div className="st-ofertas-topo reveal">
+            <h2 id="st-ofertas" className="display h-section">
+              O próximo passo da sua presença digital começa <em>aqui.</em>
+            </h2>
+            <p className="lead">Escolha a solução que faz sentido para o momento do seu projeto.</p>
+          </div>
+          <div className="st-precos">
+            {OFERTAS_COM_VALOR.map((o) => (
+              <article key={o.interesse} className="st-preco reveal">
+                <h3 className="display">{o.nome}</h3>
+                <p className="st-para">{o.para}</p>
+                <p className="st-valor-entrada">
+                  <span>A PARTIR DE</span> <strong>R$&nbsp;{o.valor}</strong>
+                </p>
+                <Itens o={o} />
+                <CtaLink product="studio" place={`oferta_${o.interesse}`} interest={o.interesse} className="btn btn-light">
+                  {o.botao}
+                </CtaLink>
+              </article>
             ))}
           </div>
-          <div className="st-maiores-pe reveal">
+          <div className="st-propostas">
+            {OFERTAS_SOB_PROPOSTA.map((o) => (
+              <article key={o.interesse} className="reveal">
+                <h3 className="display">{o.nome}</h3>
+                <p className="st-para">{o.para}</p>
+                <Itens o={o} />
+                <p className="st-sob-proposta">Investimento sob proposta.</p>
+                <CtaLink product="studio" place={`oferta_${o.interesse}`} interest={o.interesse} className="btn btn-primary">
+                  {o.botao}
+                </CtaLink>
+              </article>
+            ))}
+          </div>
+          <p className="st-condicoes reveal">
+            Os investimentos são personalizados de acordo com a complexidade, as funcionalidades e os objetivos de cada projeto. Domínio, hospedagem,
+            ferramentas externas e funcionalidades adicionais serão considerados na proposta, quando necessários.
+          </p>
+        </div>
+      </section>
+
+      <section className="st-publico" aria-labelledby="st-publico">
+        <div className="wrap reveal">
+          <h2 id="st-publico">Para quem desenvolvemos</h2>
+          <ul className="display">
+            {PUBLICOS.map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="st-diferenciais" aria-labelledby="st-diferenciais">
+        <div className="wrap">
+          <h2 id="st-diferenciais" className="display h-section reveal">
+            Não entregamos apenas uma página. <em>Construímos uma experiência digital.</em>
+          </h2>
+          <ul>
+            {DIFERENCIAIS.map((d) => (
+              <li key={d.nome} className="reveal">
+                <h3 className="display">{d.nome}</h3>
+                <p>{d.texto}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="st-metodo paper" aria-labelledby="st-metodo">
+        <div className="wrap">
+          <h2 id="st-metodo" className="display h-section reveal">
+            Da sua ideia à <em>experiência digital.</em>
+          </h2>
+          <ol className="reveal">
+            {METODOLOGIA.map((m, i) => (
+              <li key={m.nome}>
+                <span aria-hidden>{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="display">{m.nome}</h3>
+                <p>{m.texto}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="st-evoluir" aria-labelledby="st-evoluir">
+        <div className="wrap st-evoluir-grade">
+          <div className="reveal">
+            <h2 id="st-evoluir" className="display">
+              Tudo o que seu projeto precisa para continuar <em>evoluindo.</em>
+            </h2>
+            <p className="mt-6">Além do desenvolvimento inicial, podemos oferecer:</p>
+            <ul className="st-complementares">
+              {COMPLEMENTARES.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ul>
+            <p>Esses serviços poderão ser contratados individualmente ou como complementos do projeto principal.</p>
+          </div>
+          <div className="st-continuo reveal">
+            <h2 className="display">
+              Seu projeto não precisa parar <em>na entrega.</em>
+            </h2>
             <p>
-              As funcionalidades são exemplos do que é possível, e não a lista de um pacote fixo. Integrações avançadas, pagamentos, segurança,
-              permissões, grandes volumes de dados e automações complexas passam por uma avaliação técnica antes da proposta.
+              Através do nosso acompanhamento contínuo, você pode contar com a AEON para realizar atualizações, melhorias, ajustes técnicos e
+              implementar novas funcionalidades conforme seu projeto evolui.
             </p>
-            <CtaLink product="studio" place="personalizadas" className="btn btn-light">
-              Quero solicitar uma proposta personalizada
+            <ul>
+              {ACOMPANHAMENTO.map((a) => (
+                <li key={a}>{a}</li>
+              ))}
+            </ul>
+            <CtaLink product="studio" place="acompanhamento" interest="acompanhamento" className="btn btn-light">
+              Conhecer o acompanhamento
             </CtaLink>
           </div>
         </div>
       </section>
 
-      <section className="st-cuidado" aria-labelledby="st-cuidado-titulo">
-        <div className="wrap">
-          <div className="st-cuidado-topo reveal">
-            <h2 id="st-cuidado-titulo" className="display h-section">
-              Seu projeto pode continuar <em>evoluindo.</em>
-            </h2>
-            <p className="lead">Após a entrega, você pode contratar nosso acompanhamento digital.</p>
-          </div>
-          <ul className="st-ritmo reveal">
-            {CUIDADOS.map((c) => (
-              <li key={c.nome}>
-                <h3 className="display h-card">{c.nome}</h3>
-                <p>{c.texto}</p>
-              </li>
-            ))}
-          </ul>
-          <p className="st-cuidado-nota reveal">Plataformas personalizadas mais complexas recebem uma proposta própria de manutenção.</p>
-        </div>
-      </section>
-
       <section className="st-final">
-        <Image src="/images/marca/ceu-mar.webp" alt="" fill sizes="100vw" className="object-cover" />
         <div className="wrap reveal">
           <h2 className="display">
-            Vamos desenvolver o espaço digital que seu projeto <em>precisa?</em>
+            O que você deseja <em>construir?</em>
           </h2>
-          <p>Conte um pouco sobre o que deseja construir. Nossa equipe poderá orientar a solução mais adequada e apresentar os próximos passos.</p>
-          <CtaLink product="studio" place="final" className="btn btn-light">
-            Quero solicitar meu orçamento
-          </CtaLink>
+          <div>
+            <p>
+              Talvez esteja na hora de dar forma àquela ideia, profissionalizar sua presença digital ou desenvolver a estrutura que seu projeto
+              precisa para crescer.
+            </p>
+            <p>Conte com a nossa equipe para transformar sua visão em uma experiência digital.</p>
+            <CtaLink product="studio" place="final" className="btn btn-light">
+              Quero iniciar meu projeto
+            </CtaLink>
+          </div>
         </div>
       </section>
     </div>
   );
 }
 
-function Inclui({ itens }: { itens: string[] }) {
+function Itens({ o }: { o: Oferta }) {
   return (
-    <ul className="st-inclui" aria-label="O que está incluso">
-      {itens.map((i) => (
-        <li key={i}>{i}</li>
-      ))}
-    </ul>
-  );
-}
-
-function ProjetoBloco({ p }: { p: Projeto }) {
-  return (
-    <article className={`st-projeto st-projeto--${p.id}`}>
-      <div className="st-projeto-cena">
-        <Image src={p.img} alt={p.alt} width={p.w} height={p.h} sizes="(min-width: 1024px) 62vw, 110vw" />
-      </div>
-      <div className="st-projeto-texto reveal">
-        <p className="st-tipo">{p.tipo}</p>
-        <h3 className="display">{p.nome}</h3>
-        <p>{p.texto}</p>
-        {p.aviso && <p className="st-aviso">{p.aviso}</p>}
-        {p.links && (
-          <p className="st-links">
-            {p.links.map((l) => (
-              <a key={l.href} href={l.href} className="link-line" {...(l.externo ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-                {l.label}
-              </a>
-            ))}
-          </p>
-        )}
-      </div>
-    </article>
+    <div className="st-itens">
+      <h4>{o.titulo}</h4>
+      <ul>
+        {o.itens.map((i) => (
+          <li key={i}>{i}</li>
+        ))}
+      </ul>
+    </div>
   );
 }
