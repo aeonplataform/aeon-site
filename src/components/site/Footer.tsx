@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PRODUCTS } from "@/lib/products";
+import { AREAS } from "@/lib/areas";
 import type { Settings } from "@/lib/types";
 import { CookiePreferencesButton } from "./Consent";
 import { Logo } from "./Logo";
@@ -10,26 +10,26 @@ export function Footer({ settings }: { settings: Settings }) {
   return (
     <footer className="bg-ink text-cream/80">
       <div className="wrap grid gap-14 py-20 md:grid-cols-12 md:py-24">
-        <div className="md:col-span-5">
+        <div className="md:col-span-4">
           <Logo light className="h-9 w-auto" />
           <p className="mt-7 max-w-sm font-display text-[1.41rem] leading-snug text-cream">
             Existem mensagens que nasceram para atravessar gerações.
           </p>
         </div>
-        <nav aria-label="Rodapé" className="grid grid-cols-2 gap-10 text-sm md:col-span-4">
+        <nav aria-label="Rodapé" className="grid grid-cols-2 gap-10 text-sm md:col-span-5 lg:grid-cols-3 lg:gap-8">
           <ul className="space-y-3">
             <li><Link className="hover:text-cream" href="/sobre">Sobre a AEON</Link></li>
             <li><Link className="hover:text-cream" href="/metodo">Método AEON</Link></li>
             <li><Link className="hover:text-cream" href="/ecossistema">Ecossistema</Link></li>
-            {Object.values(PRODUCTS).map((p) => (
-              <li key={p.key}><Link className="hover:text-cream" href={p.path}>{p.name}</Link></li>
-            ))}
-          </ul>
-          <ul className="space-y-3">
             <li><Link className="hover:text-cream" href="/livros">Obras</Link></li>
             <li><Link className="hover:text-cream" href="/publique">Apresentar meu projeto</Link></li>
             <li><a className="hover:text-cream" href="/diagnostico">Diagnóstico AEON</a></li>
             <li><Link className="hover:text-cream" href="/contato">Contato</Link></li>
+          </ul>
+          <ul className="space-y-3">
+            {AREAS.map((a) => (
+              <li key={a.key}><Link className="hover:text-cream" href={a.path}>{a.name}</Link></li>
+            ))}
           </ul>
         </nav>
         <div className="space-y-3 text-sm md:col-span-3">

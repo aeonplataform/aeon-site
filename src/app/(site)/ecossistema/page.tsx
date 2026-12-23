@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { TrackedLink } from "@/components/site/TrackedLink";
 import { EcosystemOrbit } from "@/components/site/EcosystemOrbit";
 import { ClosingPaths } from "@/components/site/ui";
 import { WhatsAppLink } from "@/components/site/WhatsAppLink";
+import { AREAS } from "@/lib/areas";
 import { getFronts, getSettings } from "@/lib/data";
-import { PRODUCTS } from "@/lib/products";
 
 export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Ecossistema AEON",
   description:
-    "Uma mensagem no centro e tudo o que ela pode se tornar: livros, conteúdos, projetos autorais, metodologias e cursos. Conheça as frentes da AEON.",
+    "Conheça as cinco frentes da AEON: Editora, Move, Growth, Studio e Movimento 12 Vozes. Uma mensagem no centro e tudo o que ela pode se tornar.",
   alternates: { canonical: "/ecossistema" },
 };
 
@@ -24,7 +25,8 @@ const UNFOLD = [
 
 export default async function Ecossistema() {
   const [s, all] = await Promise.all([getSettings(), getFronts()]);
-  const fronts = all.filter((f) => f.status === "disponivel");
+  // O que sustenta as cinco frentes. A disponibilidade de cada item é definida no painel.
+  const support = all.filter((f) => f.status === "disponivel" && f.key !== "editora");
   return (
     <>
       <section className="relative overflow-hidden bg-ink text-cream">
@@ -34,11 +36,11 @@ export default async function Ecossistema() {
             Tudo começa com uma <em>mensagem.</em>
           </h1>
           <p className="rise rise-delay lead mt-8 max-w-2xl text-cream/80">
-            O ecossistema AEON é uma estrutura de possibilidades. No centro está o que você carrega. Ao redor, os caminhos para
-            que isso se desdobre em livros, conteúdos, projetos autorais, metodologias e cursos.
+            No centro está o que você carrega. Ao redor, as cinco frentes da AEON, cada uma pronta para um desdobramento: a obra, a
+            presença digital, a expansão, os projetos digitais e a escrita coletiva.
           </p>
           <div className="mt-16">
-            <EcosystemOrbit fronts={all} whatsapp={s.whatsapp} />
+            <EcosystemOrbit />
           </div>
         </div>
       </section>
@@ -69,15 +71,61 @@ export default async function Ecossistema() {
       <section className="bg-cream">
         <div className="wrap py-24 md:py-32">
           <div className="reveal max-w-3xl">
-            <p className="eyebrow">Como a AEON acompanha</p>
-            <h2 className="display h-section mt-6">As frentes do ecossistema.</h2>
+            <p className="eyebrow">As cinco frentes</p>
+            <h2 className="display h-section mt-6">
+              Por onde a sua mensagem pode <em>seguir.</em>
+            </h2>
           </div>
           <ol className="mt-14 border-t border-ink/15">
-            {fronts.map((f, i) => (
+            {AREAS.map((a, i) => (
+              <li key={a.key} id={a.key} className="reveal grid scroll-mt-24 gap-8 border-b border-ink/15 py-14 md:py-16 lg:grid-cols-12">
+                <div className="lg:col-span-5">
+                  <p className="text-xs tracking-[0.2em] text-blue uppercase">
+                    {String(i + 1).padStart(2, "0")} · {a.hint}
+                  </p>
+                  <h3 className="display mt-4 text-[2.2rem] leading-tight md:text-[2.8rem]">{a.name}</h3>
+                  <p className="accent mt-3 text-[1.35rem] text-blue">{a.promise}</p>
+                </div>
+                <div className="lg:col-span-6 lg:col-start-7">
+                  <p className="text-lg text-muted">{a.text}</p>
+                  <p className="eyebrow mt-8 text-ink">{a.items.title}</p>
+                  <ul className="mt-4 grid gap-x-8 gap-y-2 sm:grid-cols-2">
+                    {a.items.list.map((it) => (
+                      <li key={it} className="flex gap-3 text-muted">
+                        <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brown/60" />
+                        {it}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-10 flex flex-wrap gap-3">
+                    <TrackedLink event="link_click" params={{ section: `lista_${a.key}` }} href={a.path} className="btn btn-primary">
+                      {a.cta}
+                    </TrackedLink>
+                    {a.key === "editora" && (
+                      <Link href="/livros" className="btn btn-ghost">
+                        Ver as obras
+                      </Link>
+                    )}
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="paper">
+        <div className="wrap pb-24 md:pb-32">
+          <div className="reveal max-w-3xl">
+            <p className="eyebrow">O que sustenta as frentes</p>
+            <h2 className="display h-section mt-6">Um método e uma equipe por trás de cada <em>projeto.</em></h2>
+          </div>
+          <ol className="mt-14 border-t border-ink/15">
+            {support.map((f) => (
               <li key={f.key} id={f.key} className="reveal grid scroll-mt-24 gap-8 border-b border-ink/15 py-14 md:py-16 lg:grid-cols-12">
                 <div className="lg:col-span-5">
                   <p className="text-xs tracking-[0.2em] text-blue uppercase">
-                    {String(i + 1).padStart(2, "0")} · {f.short}
+                    {f.short}
                   </p>
                   <h3 className="display mt-4 text-[2.2rem] leading-tight md:text-[2.8rem]">{f.name}</h3>
                   <p className="accent mt-3 text-[1.35rem] text-blue">{f.promise}</p>
@@ -112,30 +160,6 @@ export default async function Ecossistema() {
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      <section aria-labelledby="novas-frentes" className="paper">
-        <div className="wrap grid gap-12 py-24 md:py-32 lg:grid-cols-12">
-          <div className="reveal lg:col-span-4">
-            <p className="eyebrow">Além do livro</p>
-            <h2 id="novas-frentes" className="display mt-6 text-[2.2rem] leading-tight md:text-[2.8rem]">
-              Outros caminhos para o que você <em>carrega.</em>
-            </h2>
-          </div>
-          <ul className="border-t border-ink/15 lg:col-span-7 lg:col-start-6">
-            {Object.values(PRODUCTS).map((p) => (
-              <li key={p.key} className="reveal border-b border-ink/15">
-                <Link href={p.path} className="group link-arrow grid gap-2 py-7 sm:grid-cols-[11rem_1fr_auto] sm:items-baseline sm:gap-8">
-                  <span className="display text-[1.45rem] leading-tight">{p.name}</span>
-                  <span className="text-muted">{p.summary}</span>
-                  <span aria-hidden className="hidden text-ink sm:block">
-                    →
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 

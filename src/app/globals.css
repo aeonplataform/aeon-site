@@ -999,10 +999,6 @@ details > summary::-webkit-details-marker {
   scale: 1.08;
   box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.55);
 }
-.orbit-node.is-soon {
-  opacity: 0.55;
-  border-style: dashed;
-}
 .orbit-node-num {
   display: block;
   margin-bottom: 0.4em;
@@ -1010,14 +1006,6 @@ details > summary::-webkit-details-marker {
   font-weight: 500;
   letter-spacing: 0.2em;
   opacity: 0.7;
-}
-.orbit-node-soon {
-  display: block;
-  margin-top: 0.3em;
-  font-size: 0.65em;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 @keyframes orbit-spin {
   to {
