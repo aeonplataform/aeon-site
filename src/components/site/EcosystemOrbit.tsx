@@ -1,47 +1,22 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
-import type { Front, FrontKey, FrontStatus } from "@/lib/content";
-import { track } from "@/lib/track";
-import { whatsappUrl } from "@/lib/whatsapp";
-
-type Item = Front & { status: FrontStatus };
+import { AREAS } from "@/lib/areas";
+import { TrackedLink } from "./TrackedLink";
 
 /** Formas que uma mesma mensagem pode ganhar (não são serviços, são desdobramentos). */
 const EXPRESSIONS = ["Livros", "Conteúdos", "Projetos autorais", "Metodologias", "Encontros", "Devocionais"];
 
-/** Como cada frente se relaciona com a mensagem central. */
-const RELATION: Partial<Record<FrontKey, string>> = {
-  metodo: "É o caminho que leva a mensagem do céu à terra, em cinco movimentos.",
-  editora: "Dá à mensagem a forma de livro, com identidade própria e acabamento à altura.",
-  consultoria: "Acompanha a mensagem de perto, do centro até a arquitetura da obra.",
-  servicos: "Dá expressão à mensagem em cada detalhe: texto, design e comunicação.",
-  mentorias: "Ajuda quem carrega a mensagem a amadurecer junto com ela.",
-  plataforma: "Leva a mensagem a quem quer aprender a construir algo a partir dela.",
-};
-
-/** Nome curto e quebra de linha pensados para caber dentro do círculo. */
-function label(name: string) {
-  const n = name.replace(" AEON", "").replace("AEON ", "");
-  return n === "Serviços especializados" ? ["Serviços", "especializados"] : [n];
-}
-
 /**
- * Instalação orbital: a mensagem no centro, as frentes disponíveis girando devagar
+ * Instalação orbital: a mensagem no centro, as cinco frentes da AEON girando devagar
  * ao redor e, na borda, as formas que a mensagem pode ganhar.
- * Frentes "em breve" aparecem apagadas e não levam a contratação.
  * No celular, a mesma ideia vira uma versão editorial com menos elementos.
  */
-export function EcosystemOrbit({ fronts: all, whatsapp }: { fronts: Item[]; whatsapp: string }) {
-  const available = all.filter((x) => x.status === "disponivel");
-  const soon = all.filter((x) => x.status === "em_breve");
-  const fronts = [...available, ...soon];
+export function EcosystemOrbit() {
+  const fronts = AREAS;
   const [active, setActive] = useState(0);
   const f = fronts[active];
   const n = fronts.length;
-  const isSoon = f?.status === "em_breve";
-  const wa = f && !isSoon ? whatsappUrl(whatsapp, f.whatsapp) : null;
 
   const select = (i: number) => setActive(i);
 
@@ -96,7 +71,6 @@ export function EcosystemOrbit({ fronts: all, whatsapp }: { fronts: Item[]; what
         {fronts.map((item, i) => {
           const a = (i / n) * Math.PI * 2 - Math.PI / 2;
           const on = i === active;
-          const dim = item.status === "em_breve";
           return (
             <button
               key={item.key}
@@ -105,17 +79,12 @@ export function EcosystemOrbit({ fronts: all, whatsapp }: { fronts: Item[]; what
               onMouseEnter={() => select(i)}
               onFocus={() => select(i)}
               aria-pressed={on}
-              aria-label={`${item.name}${dim ? ", em breve" : ""}`}
-              className={`orbit-node absolute top-0 left-0 ${on ? "is-on" : ""} ${dim ? "is-soon" : ""}`}
+              aria-label={item.name}
+              className={`orbit-node absolute top-0 left-0 ${on ? "is-on" : ""}`}
               style={{ left: `${50 + Math.cos(a) * 32}%`, top: `${50 + Math.sin(a) * 32}%` }}
             >
               <span className="orbit-node-num">{String(i + 1).padStart(2, "0")}</span>
-              {label(item.name).map((l) => (
-                <span key={l} className="block">
-                  {l}
-                </span>
-              ))}
-              {dim && <span className="orbit-node-soon">em breve</span>}
+              <span className="block">{item.label}</span>
             </button>
           );
         })}
@@ -166,55 +135,31 @@ export function EcosystemOrbit({ fronts: all, whatsapp }: { fronts: Item[]; what
         </div>
       </div>
 
-      {f && (
-        <div key={f.key} className="rise lg:col-span-5" aria-live="polite">
-          <p className="text-xs tracking-[0.28em] text-cream/70 uppercase">
-            {f.short} · {isSoon ? "Em breve" : "Disponível agora"}
-          </p>
-          <h3 className="display mt-4 text-[2.3rem] text-cream md:text-[2.9rem]">{f.name}</h3>
-          <p className="accent mt-3 text-[1.5rem] leading-snug text-cream md:text-[1.8rem]">{f.promise}</p>
-          {RELATION[f.key] && (
-            <p className="mt-6 border-l border-sand/60 pl-4 text-[0.98rem] text-sand">
-              <span className="block text-[0.65rem] font-semibold tracking-[0.2em] uppercase opacity-80">Com a mensagem</span>
-              {RELATION[f.key]}
-            </p>
-          )}
-          <p className="mt-5 text-cream/85">{f.text}</p>
-          {f.items && (
-            <div className="mt-6">
-              {f.items.title && <p className="text-xs font-semibold tracking-[0.18em] text-cream/70 uppercase">{f.items.title}</p>}
-              <ul className="mt-3 grid gap-x-6 gap-y-1.5 text-sm text-cream sm:grid-cols-2">
-                {f.items.list.map((x) => (
-                  <li key={x} className="border-t border-cream/20 pt-1.5">
-                    {x}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {!isSoon && (
-            <div className="mt-8">
-              {f.key === "metodo" ? (
-                <Link href="/metodo" className="btn btn-light">
-                  {f.cta}
-                </Link>
-              ) : (
-                wa && (
-                  <a
-                    href={wa}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-light"
-                    onClick={() => track("whatsapp_click", { origin: `ecossistema_${f.key}` })}
-                  >
-                    {f.cta}
-                  </a>
-                )
-              )}
-            </div>
-          )}
+      <div key={f.key} className="rise lg:col-span-5" aria-live="polite">
+        <p className="text-xs tracking-[0.28em] text-cream/70 uppercase">{f.hint}</p>
+        <h3 className="display mt-4 text-[2.3rem] text-cream md:text-[2.9rem]">{f.name}</h3>
+        <p className="accent mt-3 text-[1.5rem] leading-snug text-cream md:text-[1.8rem]">{f.promise}</p>
+        <p className="mt-6 border-l border-sand/60 pl-4 text-[0.98rem] text-sand">
+          <span className="block text-[0.65rem] font-semibold tracking-[0.2em] uppercase opacity-80">Com a mensagem</span>
+          {f.relation}
+        </p>
+        <p className="mt-5 text-cream/85">{f.text}</p>
+        <div className="mt-6">
+          <p className="text-xs font-semibold tracking-[0.18em] text-cream/70 uppercase">{f.items.title}</p>
+          <ul className="mt-3 grid gap-x-6 gap-y-1.5 text-sm text-cream sm:grid-cols-2">
+            {f.items.list.map((x) => (
+              <li key={x} className="border-t border-cream/20 pt-1.5">
+                {x}
+              </li>
+            ))}
+          </ul>
         </div>
-      )}
+        <div className="mt-8">
+          <TrackedLink event="link_click" params={{ section: `ecossistema_${f.key}` }} href={f.path} className="btn btn-light">
+            {f.cta}
+          </TrackedLink>
+        </div>
+      </div>
     </div>
   );
 }

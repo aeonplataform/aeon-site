@@ -1,19 +1,20 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import { FoundersLetter } from "@/components/site/FoundersLetter";
 import { Reels } from "@/components/site/Reels";
 import { ClosingPaths, PageHero, SectionLabel } from "@/components/site/ui";
 import { FOUNDER_QUOTES, SIGNATURE } from "@/lib/content";
 import { getSettings } from "@/lib/data";
+import { pageMeta } from "@/lib/seo";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: "Sobre a AEON",
-  description:
-    "AEON vem do grego Aión: eras, gerações, aquilo que atravessa o tempo. Conheça a história, o propósito e a fundadora do ecossistema.",
-  alternates: { canonical: "/sobre" },
-};
+export const generateMetadata = () =>
+  pageMeta({
+    title: "Sobre a AEON",
+    absolute: true,
+    description: "AEON vem do grego Aión: eras, gerações, aquilo que atravessa o tempo. Conheça a história, o propósito e a fundadora do ecossistema.",
+    path: "/sobre",
+  });
 
 const PALETTE = [
   { name: "Céu", meaning: "Inspiração", text: "O que vem do alto e é recebido antes de ser compreendido.", color: "#5989aa" },

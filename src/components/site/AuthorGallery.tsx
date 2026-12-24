@@ -142,7 +142,7 @@ export function AuthorGallery({ items }: { items: Item[] }) {
       <span ref={cursor} aria-hidden className="drag-cursor">
         <span>Arraste</span>
       </span>
-      <ul ref={track} aria-label="Autoras e suas obras" className="author-track">
+      <ul ref={track} tabIndex={0} aria-label="Autoras e suas obras" className="author-track">
         {items.map((b, i) => {
           const author = b.authors.map((a) => a.name).join(" e ");
           return (

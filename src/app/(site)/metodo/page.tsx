@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import { EditorialArchitecture } from "@/components/site/EditorialArchitecture";
 import { MessageMap } from "@/components/site/MessageMap";
@@ -6,15 +5,17 @@ import { MethodPractice } from "@/components/site/MethodPractice";
 import { ClosingPaths } from "@/components/site/ui";
 import { METHOD } from "@/lib/content";
 import { getFronts, getSettings } from "@/lib/data";
+import { pageMeta } from "@/lib/seo";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: "Método AEON",
-  description:
-    "Discernir, organizar, estruturar, materializar e propagar. Veja o que acontece na prática em cada etapa do Método AEON e o que é arquitetura editorial.",
-  alternates: { canonical: "/metodo" },
-};
+export const generateMetadata = () =>
+  pageMeta({
+    title: "Método AEON: do discernimento à obra",
+    absolute: true,
+    description: "Discernir, organizar, estruturar, materializar e propagar. Veja o que acontece na prática em cada etapa do Método AEON e o que é arquitetura editorial.",
+    path: "/metodo",
+  });
 
 export default async function Metodo() {
   const [s, fronts] = await Promise.all([getSettings(), getFronts()]);

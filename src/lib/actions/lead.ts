@@ -1,9 +1,9 @@
 "use server";
 
-import { createHash } from "node:crypto";
 import { headers } from "next/headers";
 import { z } from "zod";
 import { CONSENT_TEXT } from "@/lib/consent";
+import { clientFingerprint } from "@/lib/request";
 import { publicClient } from "@/lib/supabase/public";
 
 export type LeadState = {
@@ -104,12 +104,7 @@ export async function submitLead(kind: keyof typeof schemas, _prev: LeadState, f
     if (v) answers[label] = k === "published_before" ? (v === "sim" ? "Sim" : "Não") : v;
   }
 
-  const h = await headers();
-  const ip = (h.get("x-forwarded-for") || "").split(",")[0].trim();
-  const fingerprint = createHash("sha256")
-    .update(`${ip}|${h.get("user-agent") || ""}|${process.env.LEAD_SALT || "aeon"}`)
-    .digest("hex")
-    .slice(0, 40);
+  const fingerprint = clientFingerprint(await headers());
 
   const db = publicClient();
   if (!db) {

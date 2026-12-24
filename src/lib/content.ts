@@ -1,3 +1,5 @@
+import { WA_EDITORA } from "./whatsapp-messages";
+
 /** Textos fixos do site, construídos a partir do Brandbook AEON 2026 e do dossiê de copywriting. */
 
 export const TAGLINE = "O que vem do alto pede forma.";
@@ -121,7 +123,7 @@ export const FRONTS: Front[] = [
     text: "O braço editorial da AEON cuida do desenvolvimento, da produção, da publicação e da distribuição de livros, conforme cada projeto. Cada obra deve carregar identidade própria, estrutura consistente e uma expressão visual à altura da mensagem.",
     items: { title: "A editora oferece", list: ["Estrutura editorial", "Produção gráfica", "Publicação de livros", "Distribuição"] },
     cta: "Quero desenvolver meu livro",
-    whatsapp: "Olá! Tenho interesse em desenvolver e publicar meu livro com a AEON.",
+    whatsapp: WA_EDITORA,
   },
   {
     key: "consultoria",

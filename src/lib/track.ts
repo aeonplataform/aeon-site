@@ -30,6 +30,11 @@ export const EVENTS = [
   "project_form_submit",
   "lead_created",
   "link_click",
+  "cta_click",
+  "form_start",
+  "form_step",
+  "form_submit",
+  "contact_request",
 ] as const;
 export type EventName = (typeof EVENTS)[number];
 
@@ -46,6 +51,7 @@ const META_EVENTS: Partial<Record<EventName, string>> = {
   lead_created: "Lead",
   diagnostic_complete: "CompleteRegistration",
   view_book: "ViewContent",
+  contact_request: "Contact",
 };
 
 /** Seção do site em que o clique aconteceu, a partir do nome usado no componente. */
@@ -87,7 +93,7 @@ function sessionId() {
 }
 
 const recent = new Map<string, number>();
-const ONCE_PER_PAGE: EventName[] = ["project_form_start", "diagnostic_start"];
+const ONCE_PER_PAGE: EventName[] = ["project_form_start", "diagnostic_start", "form_start", "form_step", "form_submit"];
 const done = new Set<string>();
 
 function send(name: EventName, section: string, ref?: { table: string; id: string }) {

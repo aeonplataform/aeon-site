@@ -1,0 +1,42 @@
+.pr-diag {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(180deg, #dfe9f0, #fff6f6 70%);
+}
+/* O papel rasgado do brandbook encosta na borda e nunca disputa com a pergunta. */
+.pr-diag-art {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  width: min(30vw, 420px);
+  height: 100%;
+  object-fit: cover;
+}
+.pr-diag-form {
+  --flow-line: #7d91a1;
+}
+/* Ao trocar de pergunta, o nome do diagnóstico continua inteiro abaixo do cabeçalho. */
+.pr-diag-form.flow,
+.pr-diag-form .flow {
+  scroll-margin-top: 8.5rem;
+}
+@media (max-width: 1099px) {
+  .pr-diag-art {
+    display: none;
+  }
+}
+@media (min-width: 1100px) {
+  .pr-diag-form {
+    max-width: calc(100% - 24vw);
+  }
+  .pr-diag-form .flow-stage {
+    margin-inline: 0 auto;
+    padding-left: 4vw;
+  }
+}
+.pr-diag-name {
+  position: relative;
+  padding-top: 1.5rem;
+}

@@ -1,17 +1,18 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { PageHero, SectionLabel } from "@/components/site/ui";
 import { WhatsAppLink } from "@/components/site/WhatsAppLink";
 import { getSettings } from "@/lib/data";
+import { pageMeta } from "@/lib/seo";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: "Contato",
-  description: "Fale com a AEON pelo WhatsApp, Instagram ou formulário. Conte o que você carrega.",
-  alternates: { canonical: "/contato" },
-};
+export const generateMetadata = () =>
+  pageMeta({
+    title: "Contato",
+    description: "Fale com a AEON pelo WhatsApp, Instagram ou formulário. Conte o que você carrega.",
+    path: "/contato",
+  });
 
 export default async function Contato() {
   const s = await getSettings();
