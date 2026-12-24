@@ -161,15 +161,15 @@ export function Transformation() {
           ))}
           <div className="wrap relative grid h-full grid-cols-12 items-center gap-8 pt-16">
             <div className="col-span-4">
-              <p className="eyebrow">04 · Transformação</p>
+              <p className="eyebrow !text-deep">04 · Transformação</p>
               <h2 className="display mt-4 text-[clamp(1.7rem,1rem+1.4vw,2.35rem)] leading-[1.08]">
                 Do que você carrega ao que você pode <em>construir.</em>
               </h2>
               <ol className="mt-7 space-y-1">
                 {METHOD.map((m, i) => (
-                  <li key={m.n} className={`transition-all duration-700 ${stage === i ? "opacity-100" : "opacity-70"}`}>
+                  <li key={m.n} className={`transition-all duration-700 ${stage === i ? "opacity-100" : "opacity-75"}`}>
                     <p className="flex items-baseline gap-4">
-                      <span className="w-6 text-[0.72rem] tracking-[0.16em] text-muted tabular-nums">{m.n}</span>
+                      <span className="w-6 text-[0.72rem] tracking-[0.16em] text-ink tabular-nums">{m.n}</span>
                       <span className={`display leading-none transition-all duration-700 ${stage === i ? "text-[2.3rem]" : "text-[1.25rem]"}`}>{m.name}</span>
                     </p>
                     <p
