@@ -10,6 +10,7 @@ import { Paths } from "@/components/presence/Paths";
 import { Pillars } from "@/components/presence/Pillars";
 import { Team } from "@/components/presence/Team";
 import { getSettings } from "@/lib/data";
+import { WA_PRODUCT } from "@/lib/whatsapp-messages";
 import "./move.css";
 
 const title = "AEON Move: posicionamento e gestão estratégica de presença digital";
@@ -26,8 +27,6 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description, images: ["/images/move/og.jpg"] },
 };
 
-const TALK = "Olá! Estou na página do AEON Move e gostaria de conversar com a equipe sobre a minha presença digital.";
-
 export default async function Move() {
   const { whatsapp } = await getSettings();
   return (
@@ -40,7 +39,7 @@ export default async function Move() {
       <Team />
       <Paths
         talk={
-          <ContactButton product="presence" place="move_modalidades" number={whatsapp} message={TALK} className="btn btn-ghost">
+          <ContactButton product="presence" place="move_modalidades" number={whatsapp} message={WA_PRODUCT.presence} className="btn btn-ghost">
             Conversar pelo WhatsApp
           </ContactButton>
         }
@@ -59,7 +58,7 @@ export default async function Move() {
             <CtaLink product="presence" place="final" className="btn btn-light">
               Quero fazer meu diagnóstico
             </CtaLink>
-            <ContactButton product="presence" place="move_final" number={whatsapp} message={TALK} className="btn btn-ghost-light">
+            <ContactButton product="presence" place="move_final" number={whatsapp} message={WA_PRODUCT.presence} className="btn btn-ghost-light">
               Conversar pelo WhatsApp
             </ContactButton>
           </div>

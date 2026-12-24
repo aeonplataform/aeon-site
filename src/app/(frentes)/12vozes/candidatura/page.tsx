@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Candidatura } from "@/components/12vozes/Candidatura";
 import { img } from "@/components/12vozes/data";
+import { getSettings } from "@/lib/data";
 import { pageMeta } from "@/lib/seo";
 import "../vozes.css";
 
@@ -12,7 +13,8 @@ export const generateMetadata = () =>
     image: "/og/12vozes.jpg",
   });
 
-export default function CandidaturaPage() {
+export default async function CandidaturaPage() {
+  const { whatsapp } = await getSettings();
   return (
     <div className="vz lg:grid lg:grid-cols-12">
       <aside className="relative hidden overflow-hidden bg-[#2a1021] text-[#f8f1e8] lg:sticky lg:top-20 lg:col-span-4 lg:block lg:h-[calc(100svh-5rem)]">
@@ -24,7 +26,7 @@ export default function CandidaturaPage() {
         </div>
       </aside>
       <div className="px-5 md:px-12 lg:col-span-8">
-        <Candidatura />
+        <Candidatura whatsapp={whatsapp} />
         <p className="vz-note mx-auto max-w-[40rem] pb-10 text-[#6b584e] lg:hidden">A participação no programa é paga. O envio da candidatura não garante a seleção.</p>
       </div>
     </div>

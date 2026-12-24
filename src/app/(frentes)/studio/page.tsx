@@ -15,6 +15,7 @@ import {
 } from "@/components/studio/dados";
 import { Vitrine } from "@/components/studio/Vitrine";
 import { getSettings } from "@/lib/data";
+import { WA_PRODUCT } from "@/lib/whatsapp-messages";
 import "./studio.css";
 
 export const revalidate = 60;
@@ -36,8 +37,6 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", images: ["/images/studio/og.jpg"] },
 };
-
-const MENSAGEM = "Olá! Conheci a AEON Studio pelo site e gostaria de conversar sobre um projeto.";
 
 export default async function Studio() {
   const { whatsapp } = await getSettings();
@@ -178,7 +177,7 @@ export default async function Studio() {
             Os investimentos são personalizados de acordo com a complexidade, as funcionalidades e os objetivos de cada projeto. Domínio, hospedagem,
             ferramentas externas e funcionalidades adicionais serão considerados na proposta, quando necessários.
           </p>
-          <ContactButton product="studio" place="ofertas_whatsapp" number={whatsapp} message={MENSAGEM} className="st-conversar">
+          <ContactButton product="studio" place="ofertas_whatsapp" number={whatsapp} message={WA_PRODUCT.studio} className="st-conversar">
             Prefere conversar antes? Fale com a nossa equipe pelo WhatsApp
           </ContactButton>
         </div>
@@ -277,7 +276,7 @@ export default async function Studio() {
               <CtaLink product="studio" place="final" className="btn btn-light">
                 Quero iniciar meu projeto
               </CtaLink>
-              <ContactButton product="studio" place="final_whatsapp" number={whatsapp} message={MENSAGEM} className="btn btn-ghost-light">
+              <ContactButton product="studio" place="final_whatsapp" number={whatsapp} message={WA_PRODUCT.studio} className="btn btn-ghost-light">
                 Conversar pelo WhatsApp
               </ContactButton>
             </div>

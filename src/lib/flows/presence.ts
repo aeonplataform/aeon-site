@@ -1,3 +1,4 @@
+import { PRODUCTS } from "@/lib/products";
 import type { Answers, Flow } from "./types";
 
 /**
@@ -27,6 +28,10 @@ export const presence: Flow = {
   interest: {
     answer: (key) => (Object.hasOwn(MODALIDADES, key) ? { modalidade: MODALIDADES[key as keyof typeof MODALIDADES] } : {}),
     key: (a) => Object.entries(MODALIDADES).find(([, v]) => v === a.modalidade)?.[0],
+  },
+  topic: (a) => {
+    const key = Object.entries(MODALIDADES).find(([, v]) => v === a.modalidade)?.[0];
+    return key && `Modalidade de interesse: ${PRODUCTS.presence.interests![key]}.`;
   },
   steps: [
     { id: "nome", kind: "name", title: "Como podemos chamar você?", hint: "Escreva seu nome completo." },

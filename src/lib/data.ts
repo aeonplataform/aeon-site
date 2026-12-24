@@ -3,6 +3,7 @@ import { publicClient } from "./supabase/public";
 import { DEFAULT_FRONT_STATUS, FRONTS, type FrontStatus } from "./content";
 import { DEFAULT_SETTINGS, FALLBACK_BOOKS } from "./defaults";
 import type { Book, Coauthorship, Settings, Testimonial } from "./types";
+import { currentMessage } from "./whatsapp-messages";
 
 const BOOK_SELECT =
   "id,slug,title,subtitle,category,synopsis,cover_url,portrait_url,portrait_alt,portrait_focus,gallery,story,process,design_notes,interior,backstage,launch,videos,purchase_url,status,featured,published,release_date,sort,site_book_authors(site_authors(id,name,slug,bio,photo_url))";
@@ -32,7 +33,8 @@ function mapBook(row: BookRow): Book {
 export function mergeSettings(stored: unknown): Settings {
   const obj = (stored ?? {}) as Record<string, unknown>;
   const clean = Object.fromEntries(Object.entries(obj).filter(([, v]) => v !== "" && v !== null)) as Partial<Settings>;
-  return { ...DEFAULT_SETTINGS, ...clean };
+  const s = { ...DEFAULT_SETTINGS, ...clean };
+  return { ...s, wa_msg_home: currentMessage(s.wa_msg_home), wa_msg_publicacao: currentMessage(s.wa_msg_publicacao) };
 }
 
 export const getSettings = cache(async (): Promise<Settings> => {

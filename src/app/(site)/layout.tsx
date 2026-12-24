@@ -4,6 +4,7 @@ import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { WhatsAppFloat } from "@/components/site/WhatsAppFloat";
 import { getSettings } from "@/lib/data";
+import { siteMessages } from "@/lib/defaults";
 import { SITE_URL } from "@/lib/env";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
@@ -27,7 +28,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <Footer settings={s} />
       <WhatsAppFloat
         number={s.whatsapp}
-        messages={{ home: s.wa_msg_home, publicacao: s.wa_msg_publicacao, coautoria: s.wa_msg_coautoria }}
+        messages={siteMessages(s)}
       />
       <Consent gaId={s.ga_id} pixelId={s.meta_pixel_id} gtmId={s.gtm_id} adsId={s.google_ads_id} adsLabel={s.google_ads_label} />
       <ClientEffects />

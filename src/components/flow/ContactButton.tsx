@@ -10,6 +10,7 @@ export function ContactButton({
   product,
   number,
   message,
+  withTopic,
   place = "devolutiva",
   className = "btn btn-primary",
   children,
@@ -17,18 +18,22 @@ export function ContactButton({
   product: ProductKey;
   number: string;
   message: string;
+  /** Acrescenta a modalidade ou o serviço que a pessoa escolheu no formulário enviado neste navegador. */
+  withTopic?: boolean;
   place?: string;
   className?: string;
   children: React.ReactNode;
 }) {
   const [ref, setRef] = useState<string>();
+  const [topic, setTopic] = useState("");
   useEffect(() => {
     try {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- dado disponível só no navegador
       setRef(sessionStorage.getItem(`aeon_envio_${product}`) || undefined);
+      if (withTopic) setTopic(sessionStorage.getItem(`aeon_assunto_${product}`) || "");
     } catch {}
-  }, [product]);
-  const href = whatsappUrl(number, message);
+  }, [product, withTopic]);
+  const href = whatsappUrl(number, topic ? `${message} ${topic}` : message);
   if (!href) return null;
   return (
     <a

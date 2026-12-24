@@ -4,8 +4,7 @@ import { CtaLink } from "@/components/flow/CtaLink";
 import { ResultPoller } from "@/components/flow/ResultPoller";
 import { parseGrowthResult } from "@/lib/growth-result";
 import type { ProductResult } from "@/lib/result";
-
-const MESSAGE = "Olá! Enviei minha análise estratégica do AEON Growth e gostaria de conversar com a equipe.";
+import { WA_SENT } from "@/lib/whatsapp-messages";
 
 function NextSteps() {
   const steps = [
@@ -46,7 +45,7 @@ export function ResultView({ data, whatsapp }: { data: ProductResult | null; wha
     );
 
   const contact = (
-    <ContactButton product="growth" number={whatsapp} message={MESSAGE} className="btn btn-primary gr-cta">
+    <ContactButton product="growth" number={whatsapp} message={WA_SENT.growth} className="btn btn-primary gr-cta">
       Conversar com a equipe
     </ContactButton>
   );
