@@ -90,7 +90,7 @@ function Mark({ on }: { on: boolean }) {
 }
 
 /** As duas modalidades, com tudo à vista e sem valores: condições comerciais ficam na proposta. */
-export function Paths() {
+export function Paths({ talk }: { talk: React.ReactNode }) {
   return (
     <section id="modalidades" className="pr-paths" aria-labelledby="presence-modalidades">
       <div className="wrap">
@@ -161,6 +161,13 @@ export function Paths() {
               ))}
             </tbody>
           </table>
+        </div>
+
+        <div className="pr-talk">
+          <p>
+            <strong>Ficou em dúvida entre as duas?</strong> Converse diretamente com a nossa equipe.
+          </p>
+          {talk}
         </div>
 
         <div className="pr-plans-note">
