@@ -26,7 +26,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: book.title,
     description,
     alternates: { canonical: `/livros/${book.slug}` },
-    openGraph: { title: book.title, description, images: book.cover_url ? [{ url: book.cover_url }] : undefined },
+    openGraph: {
+      type: "website",
+      locale: "pt_BR",
+      siteName: "AEON",
+      url: `/livros/${book.slug}`,
+      title: book.title,
+      description,
+      images: [{ url: book.cover_url || "/og/aeon.jpg" }],
+    },
+    twitter: { card: "summary_large_image", title: book.title, description, images: [book.cover_url || "/og/aeon.jpg"] },
   };
 }
 

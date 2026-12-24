@@ -1,14 +1,16 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import { StepForm } from "@/components/flow/StepForm";
+import { pageMeta } from "@/lib/seo";
 import "../growth.css";
 
-export const metadata: Metadata = {
-  title: "Análise estratégica Growth",
-  description: "Conte sua trajetória, seus projetos e o que deseja construir. A equipe da AEON analisa cada resposta.",
-  alternates: { canonical: "/growth/analise-estrategica" },
-  robots: { index: false, follow: true },
-};
+export const generateMetadata = () =>
+  pageMeta({
+    title: "Análise estratégica Growth",
+    description: "Conte sua trajetória, seus projetos e o que deseja construir. A equipe da AEON analisa cada resposta.",
+    path: "/growth/analise-estrategica",
+    image: "/images/growth/og.jpg",
+    index: false,
+  });
 
 export default function GrowthFormPage() {
   return (

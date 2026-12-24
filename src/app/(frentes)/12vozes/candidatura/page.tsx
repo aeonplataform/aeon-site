@@ -1,14 +1,16 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import { Candidatura } from "@/components/12vozes/Candidatura";
 import { img } from "@/components/12vozes/data";
+import { pageMeta } from "@/lib/seo";
 import "../vozes.css";
 
-export const metadata: Metadata = {
-  title: "Candidatura | Chamadas para Mais",
-  description: "Envie sua candidatura para Chamadas para Mais, projeto de coautoria do Movimento 12 Vozes, da AEON. A seleção é feita pela nossa equipe.",
-  alternates: { canonical: "/12vozes/candidatura" },
-};
+export const generateMetadata = () =>
+  pageMeta({
+    title: "Candidatura | Chamadas para Mais",
+    description: "Envie sua candidatura para Chamadas para Mais, projeto de coautoria do Movimento 12 Vozes, da AEON. A seleção é feita pela nossa equipe.",
+    path: "/12vozes/candidatura",
+    image: "/og/12vozes.jpg",
+  });
 
 export default function CandidaturaPage() {
   return (

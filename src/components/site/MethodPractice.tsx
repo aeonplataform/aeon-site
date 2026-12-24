@@ -99,9 +99,9 @@ function MessageMapDoc() {
   return (
     <DocShell title="Mapa da mensagem" tilt={-1}>
       <div className="sm:hidden">
-        <div className="rounded-full px-4 py-5 text-center text-cream" style={{ background: "#5989aa" }}>
-          <p className="text-[0.6rem] tracking-[0.16em] uppercase opacity-80">Mensagem central</p>
-          <p className="serif mt-1 text-[1.05rem] leading-tight">Deus trabalha no tempo da espera</p>
+        <div className="rounded-full px-4 py-5 text-center text-cream" style={{ background: "#44729a" }}>
+          <p className="text-[0.6rem] tracking-[0.16em] uppercase">Mensagem central</p>
+          <p className="serif mt-1 text-[1.05rem] leading-tight text-cream">Deus trabalha no tempo da espera</p>
         </div>
         <dl className="mt-5 grid grid-cols-2 gap-4 text-[0.78rem] leading-snug">
           {nodes.map(([k, v]) => (
@@ -114,9 +114,9 @@ function MessageMapDoc() {
       </div>
       <div className="relative mx-auto hidden aspect-square max-w-[340px] items-center justify-center sm:flex">
         <div aria-hidden className="absolute inset-[12%] rounded-full border border-dashed border-pale" />
-        <div className="relative z-10 w-[46%] rounded-full bg-sky px-3 py-6 text-center text-cream" style={{ background: "#5989aa" }}>
-          <p className="text-[0.6rem] tracking-[0.16em] uppercase opacity-80">Mensagem central</p>
-          <p className="serif mt-1 text-[1.05rem] leading-tight">Deus trabalha no tempo da espera</p>
+        <div className="relative z-10 w-[46%] rounded-full bg-sky px-3 py-6 text-center text-cream" style={{ background: "#44729a" }}>
+          <p className="text-[0.6rem] tracking-[0.16em] uppercase">Mensagem central</p>
+          <p className="serif mt-1 text-[1.05rem] leading-tight text-cream">Deus trabalha no tempo da espera</p>
         </div>
         {nodes.map(([k, v], i) => (
           <div

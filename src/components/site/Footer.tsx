@@ -17,34 +17,34 @@ export function Footer({ settings }: { settings: Settings }) {
           </p>
         </div>
         <nav aria-label="Rodapé" className="grid grid-cols-2 gap-10 text-sm md:col-span-5 lg:grid-cols-3 lg:gap-8">
-          <ul className="space-y-3">
-            <li><Link className="hover:text-cream" href="/sobre">Sobre a AEON</Link></li>
-            <li><Link className="hover:text-cream" href="/metodo">Método AEON</Link></li>
-            <li><Link className="hover:text-cream" href="/ecossistema">Ecossistema</Link></li>
-            <li><Link className="hover:text-cream" href="/livros">Obras</Link></li>
-            <li><Link className="hover:text-cream" href="/publique">Apresentar meu projeto</Link></li>
-            <li><a className="hover:text-cream" href="/diagnostico">Diagnóstico AEON</a></li>
-            <li><Link className="hover:text-cream" href="/contato">Contato</Link></li>
+          <ul className="space-y-1">
+            <li><Link className="inline-block py-1.5 hover:text-cream" href="/sobre">Sobre a AEON</Link></li>
+            <li><Link className="inline-block py-1.5 hover:text-cream" href="/metodo">Método AEON</Link></li>
+            <li><Link className="inline-block py-1.5 hover:text-cream" href="/ecossistema">Ecossistema</Link></li>
+            <li><Link className="inline-block py-1.5 hover:text-cream" href="/livros">Obras</Link></li>
+            <li><Link className="inline-block py-1.5 hover:text-cream" href="/publique">Apresentar meu projeto</Link></li>
+            <li><a className="inline-block py-1.5 hover:text-cream" href="/diagnostico">Diagnóstico AEON</a></li>
+            <li><Link className="inline-block py-1.5 hover:text-cream" href="/contato">Contato</Link></li>
           </ul>
-          <ul className="space-y-3">
+          <ul className="space-y-1">
             {AREAS.map((a) => (
-              <li key={a.key}><Link className="hover:text-cream" href={a.path}>{a.name}</Link></li>
+              <li key={a.key}><Link className="inline-block py-1.5 hover:text-cream" href={a.path}>{a.name}</Link></li>
             ))}
           </ul>
         </nav>
-        <div className="space-y-3 text-sm md:col-span-3">
+        <div className="space-y-1 text-sm md:col-span-3">
           <p className="eyebrow text-sand">Atendimento</p>
           <WhatsAppLink
             number={settings.whatsapp}
             message={settings.wa_msg_home}
             origin="rodape"
-            className="block hover:text-cream"
+            className="block py-1.5 hover:text-cream"
           >
             WhatsApp
           </WhatsAppLink>
           {settings.instagram && (
             <a
-              className="block hover:text-cream"
+              className="block py-1.5 hover:text-cream"
               href={`https://www.instagram.com/${settings.instagram.replace(/^@/, "")}/`}
               target="_blank"
               rel="noopener noreferrer"
@@ -53,7 +53,7 @@ export function Footer({ settings }: { settings: Settings }) {
             </a>
           )}
           {settings.email && (
-            <a className="block hover:text-cream" href={`mailto:${settings.email}`}>
+            <a className="block py-1.5 hover:text-cream" href={`mailto:${settings.email}`}>
               {settings.email}
             </a>
           )}

@@ -1,14 +1,15 @@
-import type { Metadata } from "next";
 import { PageHero } from "@/components/site/ui";
 import { getSettings } from "@/lib/data";
+import { pageMeta } from "@/lib/seo";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: "Política de Privacidade",
-  description: "Como a AEON trata os dados pessoais recebidos pelo site, de acordo com a LGPD.",
-  alternates: { canonical: "/privacidade" },
-};
+export const generateMetadata = () =>
+  pageMeta({
+    title: "Política de Privacidade",
+    description: "Como a AEON trata os dados pessoais recebidos pelo site, de acordo com a LGPD.",
+    path: "/privacidade",
+  });
 
 export default async function Privacidade() {
   const s = await getSettings();
