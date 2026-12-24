@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ContactButton } from "@/components/flow/ContactButton";
 import { CtaLink } from "@/components/flow/CtaLink";
 import { AiPreview } from "@/components/presence/AiPreview";
 import { ContentLab } from "@/components/presence/ContentLab";
@@ -8,6 +9,7 @@ import { Organize } from "@/components/presence/Organize";
 import { Paths } from "@/components/presence/Paths";
 import { Pillars } from "@/components/presence/Pillars";
 import { Team } from "@/components/presence/Team";
+import { getSettings } from "@/lib/data";
 import "./move.css";
 
 const title = "AEON Move: posicionamento e gestão estratégica de presença digital";
@@ -24,7 +26,10 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description, images: ["/images/move/og.jpg"] },
 };
 
-export default function Move() {
+const TALK = "Olá! Estou na página do AEON Move e gostaria de conversar com a equipe sobre a minha presença digital.";
+
+export default async function Move() {
+  const { whatsapp } = await getSettings();
   return (
     <div className="pr">
       <Hero />
@@ -33,7 +38,13 @@ export default function Move() {
       <ContentLab />
       <Journey />
       <Team />
-      <Paths />
+      <Paths
+        talk={
+          <ContactButton product="presence" place="move_modalidades" number={whatsapp} message={TALK} className="btn btn-ghost">
+            Conversar pelo WhatsApp
+          </ContactButton>
+        }
+      />
       <AiPreview />
       <section className="pr-final" aria-labelledby="presence-final">
         <div className="wrap reveal">
@@ -44,9 +55,14 @@ export default function Move() {
             Queremos conhecer seu perfil, compreender seus desafios e identificar as oportunidades que existem na sua comunicação.
           </p>
           <p>Faça nosso diagnóstico e descubra como podemos ajudar você a desenvolver sua presença digital.</p>
-          <CtaLink product="presence" place="final" className="btn btn-light">
-            Quero fazer meu diagnóstico
-          </CtaLink>
+          <div className="pr-final-actions">
+            <CtaLink product="presence" place="final" className="btn btn-light">
+              Quero fazer meu diagnóstico
+            </CtaLink>
+            <ContactButton product="presence" place="move_final" number={whatsapp} message={TALK} className="btn btn-ghost-light">
+              Conversar pelo WhatsApp
+            </ContactButton>
+          </div>
         </div>
       </section>
     </div>

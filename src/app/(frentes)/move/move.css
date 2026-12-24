@@ -1300,6 +1300,26 @@
 .pr-compare .is-no {
   opacity: 0.45;
 }
+.pr-talk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.1rem 2rem;
+  margin-top: 2.5rem;
+  font-size: 1.12rem;
+  color: var(--color-ink);
+}
+.pr-talk strong {
+  display: block;
+  font-weight: 700;
+}
+@media (max-width: 640px) {
+  .pr-talk .btn,
+  .pr-final-actions .btn {
+    width: 100%;
+  }
+}
 .pr-plans-note {
   display: grid;
   gap: 0.9rem;
@@ -1553,7 +1573,11 @@
 .pr-final h2 + p {
   margin-top: 2.2rem;
 }
-.pr-final .btn {
+.pr-final-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
   margin-top: 2.6rem;
 }
 
