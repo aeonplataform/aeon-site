@@ -491,6 +491,15 @@
   margin-top: 3.25rem;
   line-height: 1.6;
 }
+.st-conversar {
+  display: inline-block;
+  margin-top: 1.25rem;
+  padding-block: 0.35rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
 @media (min-width: 600px) {
   .st-propostas .btn,
   .st-preco .btn {
@@ -770,7 +779,7 @@
 .st-final p + p {
   margin-top: 1rem;
 }
-.st-final .btn {
+.st-final .st-botoes {
   margin-top: 2rem;
 }
 @media (min-width: 900px) {
