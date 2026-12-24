@@ -40,5 +40,7 @@ export type Flow = {
   /** Texto da concordância. "Política de Privacidade" vira link. */
   consent: string;
   submit?: string;
+  /** Quando a modalidade é uma pergunta: o clique da página já vem marcado, e a resposta final vale mais que o clique. */
+  interest?: { answer: (key: string) => Answers; key: (a: Answers) => string | undefined };
   steps: readonly Step[];
 };

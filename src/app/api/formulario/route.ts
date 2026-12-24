@@ -42,7 +42,7 @@ export async function POST(req: Request) {
     .filter((s) => answers[s.id] !== undefined)
     .map((s) => ({ id: s.id, q: s.title, a: readable(answers[s.id]!) }));
   // Contexto que a pessoa não digita: a oferta em que clicou e o projeto da frente.
-  const interest = interestOf(product, body.interest);
+  const interest = interestOf(product, flow.interest ? flow.interest.key(answers) : body.interest);
   if (interest) {
     answers.interesse = interest;
     view.unshift({ id: "interesse", q: product.interestLabel ?? "Interesse", a: interest });

@@ -117,16 +117,18 @@ export function StepForm({ product, onDone, success, initial, className = "" }: 
     // Oferta em que a pessoa clicou agora; sem clique novo, vale a do rascunho.
     const clicked = new URLSearchParams(location.search).get("interesse") ?? undefined;
     interest.current = interestOf(PRODUCTS[product], clicked) ? clicked : from?.interest;
+    const marked = clicked && interest.current === clicked ? flow.interest?.answer(clicked) : undefined;
     track("form_start", { section: product });
     if (from) {
-      const { answers: kept, added } = interest.current === from.interest ? { answers: from.answers, added: undefined } : withInitial(flow, from.answers, initial);
+      const { answers: base, added } = interest.current === from.interest ? { answers: from.answers, added: undefined } : withInitial(flow, from.answers, initial);
+      const kept = { ...base, ...marked };
       const list = visibleSteps(flow, kept);
       // Um serviço novo entra no rascunho. Se a pergunta já tinha passado, volta a ela para a pessoa conferir.
       const limit = added ? list.findIndex((s) => s.id === added) : list.length;
       setAnswers(kept);
       go(Math.min(Math.max(from.at, 0), limit));
     } else {
-      setAnswers(initial ?? {});
+      setAnswers({ ...initial, ...marked });
       go(0);
     }
     setDraft(null);
