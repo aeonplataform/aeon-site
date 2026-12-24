@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { ContactButton } from "@/components/flow/ContactButton";
 import { CtaLink } from "@/components/flow/CtaLink";
 import {
   ACOMPANHAMENTO,
@@ -13,9 +14,10 @@ import {
   type Oferta,
 } from "@/components/studio/dados";
 import { Vitrine } from "@/components/studio/Vitrine";
+import { getSettings } from "@/lib/data";
 import "./studio.css";
 
-export const revalidate = 3600;
+export const revalidate = 60;
 
 const DESCRICAO = "Criamos sites, páginas de vendas e plataformas personalizadas para transformar suas ideias em experiências digitais que comunicam, conectam e geram novas oportunidades.";
 
@@ -35,7 +37,10 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", images: ["/images/studio/og.jpg"] },
 };
 
-export default function Studio() {
+const MENSAGEM = "Olá! Conheci a AEON Studio pelo site e gostaria de conversar sobre um projeto.";
+
+export default async function Studio() {
+  const { whatsapp } = await getSettings();
   return (
     <div className="studio">
       <section className="st-hero">
@@ -173,6 +178,9 @@ export default function Studio() {
             Os investimentos são personalizados de acordo com a complexidade, as funcionalidades e os objetivos de cada projeto. Domínio, hospedagem,
             ferramentas externas e funcionalidades adicionais serão considerados na proposta, quando necessários.
           </p>
+          <ContactButton product="studio" place="ofertas_whatsapp" number={whatsapp} message={MENSAGEM} className="st-conversar">
+            Prefere conversar antes? Fale com a nossa equipe pelo WhatsApp
+          </ContactButton>
         </div>
       </section>
 
@@ -265,9 +273,14 @@ export default function Studio() {
               precisa para crescer.
             </p>
             <p>Conte com a nossa equipe para transformar sua visão em uma experiência digital.</p>
-            <CtaLink product="studio" place="final" className="btn btn-light">
-              Quero iniciar meu projeto
-            </CtaLink>
+            <div className="st-botoes">
+              <CtaLink product="studio" place="final" className="btn btn-light">
+                Quero iniciar meu projeto
+              </CtaLink>
+              <ContactButton product="studio" place="final_whatsapp" number={whatsapp} message={MENSAGEM} className="btn btn-ghost-light">
+                Conversar pelo WhatsApp
+              </ContactButton>
+            </div>
           </div>
         </div>
       </section>
