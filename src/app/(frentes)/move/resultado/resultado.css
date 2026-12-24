@@ -7,11 +7,33 @@
   font-weight: 400;
 }
 .prr-demo {
-  padding: 0.6rem 1rem;
-  font-size: 0.85rem;
-  text-align: center;
+  padding-block: 0.9rem;
+  font-size: 0.92rem;
   color: var(--color-ink);
   background: var(--color-sand);
+}
+.prr-demo nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block: 0.7rem;
+}
+.prr-demo nav a {
+  padding: 0.55rem 0.9rem;
+  font-weight: 600;
+  border: 1px solid var(--color-ink);
+}
+.prr-demo nav a[aria-current] {
+  color: var(--color-cream);
+  background: var(--color-ink);
+}
+.prr-demo summary {
+  padding-block: 0.35rem;
+  cursor: pointer;
+}
+.prr-demo ul {
+  margin: 0.4rem 0 0.4rem 1.1rem;
+  list-style: disc;
 }
 .prr-actions {
   display: flex;
@@ -81,36 +103,55 @@
 }
 
 /* Abertura */
-.prr-head {
-  padding-block: 3rem 3.5rem;
+.prr-cover {
+  color: var(--color-cream);
+  background:
+    linear-gradient(90deg, rgb(23 60 86 / 0.92), rgb(23 60 86 / 0.55)),
+    url("/images/marca/waves.webp") center / cover,
+    var(--color-ink);
 }
-.prr-head .display {
-  margin: 1.1rem 0 2rem;
-  font-size: clamp(2.6rem, 1.6rem + 4.6vw, 5.6rem);
-  line-height: 0.98;
+.prr-cover .wrap {
+  padding-block: 3.5rem 4rem;
+}
+.prr-brand {
+  font-family: var(--font-title);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-sand);
+}
+.prr-cover .display {
+  max-width: 15ch;
+  margin: 1.2rem 0 1.4rem;
+  font-size: clamp(2.5rem, 1.6rem + 4vw, 5rem);
+  line-height: 1;
+  color: inherit;
   overflow-wrap: anywhere;
 }
-.prr-head .display em {
-  display: block;
+.prr-cover p:last-child {
+  font-size: 1.15rem;
 }
 .prr-lead {
-  max-width: 46rem;
-  font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.45rem);
+  font-size: clamp(1.12rem, 1.05rem + 0.4vw, 1.35rem);
   line-height: 1.6;
   color: var(--color-ink);
 }
 
 /* Dimensões */
 .prr-map {
-  padding-block: 2rem 5rem;
+  padding-block: 4rem;
 }
-.prr-map .display {
+.prr-map-text .prr-lead {
+  margin-top: 1.4rem;
+}
+.prr-map .display,
+.prr-chances .display {
   font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.6rem);
   line-height: 1.08;
 }
 .prr-map-fig {
   max-width: 460px;
-  margin: 0 auto 2.5rem;
+  margin: 2.5rem auto 1.5rem;
 }
 .pr-rings-fig {
   width: 100%;
@@ -191,93 +232,94 @@
 
 /* Pontos fortes */
 .prr-strong {
-  color: var(--color-cream);
-  background:
-    linear-gradient(90deg, rgb(23 60 86 / 0.94), rgb(23 60 86 / 0.72)),
-    url("/images/marca/waves.webp") center / cover,
-    var(--color-ink);
+  color: var(--color-ink);
+  background: #dbe6ee;
 }
 .prr-strong .wrap {
-  padding-block: 4.5rem;
+  padding-block: 3.5rem;
 }
-.prr-strong h2 {
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: var(--color-sand);
+.prr-strong h2,
+.prr-focus h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
 }
 .prr-strong ul {
   display: grid;
-  gap: 2.5rem;
-  margin: 1.5rem 0 0;
+  gap: 2rem;
+  margin: 1.2rem 0 0;
   padding: 0;
   list-style: none;
 }
 .prr-strong h3 {
-  max-width: 18ch;
-  font-size: clamp(1.8rem, 1.4rem + 1.6vw, 2.7rem);
-  line-height: 1.12;
-  color: inherit;
+  max-width: 20ch;
+  font-size: clamp(1.7rem, 1.35rem + 1.3vw, 2.4rem);
+  line-height: 1.14;
 }
 .prr-strong li p {
   max-width: 32rem;
-  margin-top: 0.9rem;
+  margin-top: 0.7rem;
   line-height: 1.6;
 }
 
-/* Gargalos e oportunidades */
-.prr-two {
+/* Ponto de atenção e primeiro passo: o centro da devolutiva */
+.prr-focus {
+  color: var(--color-ink);
+  background: linear-gradient(180deg, #f1e6d9, var(--color-sand));
+}
+.prr-focus .wrap {
   display: grid;
-  gap: 3.5rem;
-  padding-block: 5rem;
+  gap: 2.5rem;
+  padding-block: 4rem;
 }
-.prr-list .display {
-  font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.6rem);
-  line-height: 1.08;
+.prr-focus .display {
+  max-width: 15ch;
+  margin: 1rem 0 1.3rem;
+  font-size: clamp(2.2rem, 1.6rem + 2.6vw, 3.8rem);
+  line-height: 1.02;
+  text-wrap: balance;
 }
-.prr-list ul {
-  margin: 1.5rem 0 0;
+.prr-focus p:not(.display) {
+  max-width: 38rem;
+  font-size: 1.1rem;
+  line-height: 1.65;
+}
+.prr-first {
+  padding: 1.7rem 1.5rem;
+  background: #fffdfb;
+}
+.prr-first h3 {
+  margin-bottom: 0.8rem;
+  font-size: 1.7rem;
+  line-height: 1.15;
+}
+
+/* Oportunidades */
+.prr-chances {
+  padding-block: 4rem;
+}
+.prr-chances ul {
+  display: grid;
+  gap: 1.75rem;
+  margin: 1.75rem 0 0;
   padding: 0;
   list-style: none;
 }
-.prr-list li {
-  padding: 1.3rem 0 1.3rem 1.4rem;
-  border-left: 3px solid var(--color-sand);
+.prr-chances li {
+  padding-top: 1.2rem;
+  border-top: 3px solid var(--color-sky);
 }
-.prr-list li + li {
-  margin-top: 0.75rem;
-}
-.prr-list.is-oportunidades li {
-  border-color: var(--color-sky);
-}
-.prr-list h3 {
-  font-size: 1.15rem;
+.prr-chances h3 {
+  font-size: 1.25rem;
   font-weight: 700;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
   color: var(--color-ink);
 }
-.prr-list li p {
-  margin-top: 0.4rem;
+.prr-chances li p {
+  max-width: 34rem;
+  margin-top: 0.6rem;
   line-height: 1.6;
-}
-
-/* Direcionamento */
-.prr-dir {
-  background: linear-gradient(180deg, #f1e6d9, var(--color-sand));
-}
-.prr-dir .wrap {
-  display: grid;
-  gap: 1.5rem;
-  padding-block: 5rem;
-}
-.prr-dir .display {
-  font-size: clamp(2.2rem, 1.6rem + 2.8vw, 4rem);
-  line-height: 1;
-}
-.prr-dir p {
-  max-width: 44rem;
-  font-size: clamp(1.1rem, 1.02rem + 0.4vw, 1.3rem);
-  line-height: 1.65;
-  color: var(--color-ink);
 }
 
 /* Próximo passo */
@@ -287,9 +329,9 @@
 }
 .prr-next .wrap {
   display: grid;
-  gap: 3rem;
+  gap: 2rem;
   align-items: end;
-  padding-block: 5.5rem;
+  padding-block: 4.5rem;
 }
 .prr-next .display {
   max-width: 16ch;
@@ -297,10 +339,13 @@
   line-height: 1.03;
   color: inherit;
 }
-.prr-next .display + p {
-  max-width: 36rem;
-  margin-top: 1.5rem;
+.prr-next p {
+  max-width: 34rem;
+  font-size: 1.1rem;
   line-height: 1.65;
+}
+.prr-next .display + p {
+  margin-top: 1.5rem;
 }
 .prr-save {
   color: inherit;
@@ -309,29 +354,10 @@
 .prr-save:hover {
   background: rgb(255 246 246 / 0.12);
 }
-.prr-path {
-  padding: 1.8rem;
-  color: var(--color-ink);
-  background: #fffdfb;
-  box-shadow: 0 40px 60px -30px rgb(18 44 64 / 0.7);
-}
-.prr-path p:first-child {
-  font-size: 0.9rem;
-  color: var(--color-muted);
-}
-.prr-path h3 {
-  margin: 0.35rem 0 0.9rem;
-  font-size: 1.9rem;
-  line-height: 1.1;
-}
-.prr-path p {
-  line-height: 1.6;
-}
-
 /* Fontes e limites */
 .prr-notes {
   display: grid;
-  gap: 2rem;
+  gap: 0.8rem 2rem;
   padding-block: 3.5rem;
   font-size: 0.95rem;
   line-height: 1.6;
@@ -343,10 +369,6 @@
 }
 .prr-notes p + p {
   margin-top: 0.6rem;
-}
-.prr-notes ul {
-  padding-left: 1.1rem;
-  list-style: disc;
 }
 
 @media (max-width: 640px) {
@@ -362,36 +384,57 @@
   .prr-notice {
     grid-template-columns: 1.15fr 1fr;
   }
+  .prr-cover .wrap {
+    padding-block: 5.5rem;
+  }
   .prr-map {
     display: grid;
-    grid-template-columns: 5fr 7fr;
-    gap: 5rem;
-    align-items: start;
+    grid-template-columns: 7fr 5fr;
+    grid-template-rows: auto 1fr;
+    gap: 2.5rem 5rem;
+    padding-block: 6rem;
   }
   .prr-map-fig {
+    grid-column: 2;
+    grid-row: 1 / 3;
     position: sticky;
     top: 7rem;
+    align-self: start;
     width: 100%;
+    margin: 0;
   }
-  .prr-strong ul,
-  .prr-two,
-  .prr-notes {
+  .prr-map dl {
+    grid-column: 1;
+  }
+  .prr-strong ul {
     grid-template-columns: 1fr 1fr;
-  }
-  .prr-strong ul,
-  .prr-two {
     gap: 5rem;
   }
-  .prr-two .is-oportunidades {
-    margin-top: 5rem;
-  }
-  .prr-dir .wrap {
-    grid-template-columns: 5fr 7fr;
+  .prr-focus .wrap {
+    grid-template-columns: 7fr 5fr;
     gap: 5rem;
+    align-items: end;
+    padding-block: 6rem;
+  }
+  .prr-first {
+    padding: 2.4rem;
+  }
+  .prr-chances {
+    padding-block: 6rem;
+  }
+  .prr-chances ul {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    margin-top: 2.5rem;
   }
   .prr-next .wrap {
     grid-template-columns: 7fr 5fr;
     gap: 5rem;
+    padding-block: 6rem;
+  }
+  .prr-notes {
+    grid-template-columns: 4fr 8fr;
   }
 }
 

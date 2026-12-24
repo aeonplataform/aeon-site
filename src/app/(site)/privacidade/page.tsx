@@ -58,7 +58,7 @@ export default async function Privacidade() {
           <div>
             <h2>4. Análise com inteligência artificial</h2>
             <p>
-              As devolutivas do diagnóstico Move e da análise Growth são geradas com apoio de inteligência artificial, a partir das
+              As devolutivas do diagnóstico Move e da análise Growth podem ser geradas com apoio de inteligência artificial, a partir das
               respostas e das imagens que você enviar. WhatsApp e e-mail não são enviados para essa análise. É uma leitura
               inicial: nenhuma contratação, recusa ou seleção é decidida de forma automática, e você pode pedir que uma pessoa da equipe
               revise o resultado. As candidaturas do 12 Vozes são avaliadas pela equipe. A devolutiva só abre com um acesso individual,

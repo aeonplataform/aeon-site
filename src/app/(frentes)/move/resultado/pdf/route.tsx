@@ -1,6 +1,6 @@
 import path from "node:path";
 import { Document, Font, Image, Page, Path, renderToBuffer, StyleSheet, Svg, Text, View } from "@react-pdf/renderer";
-import { arc, DIMENSION_LABEL, INITIAL_NOTE, LEVEL_LABEL, levelSteps, longDate, PATH_LABEL, type Reading, readingOf } from "@/components/presence/reading";
+import { arc, DIMENSION_LABEL, INVITE, LEVEL_LABEL, levelSteps, longDate, METHOD_NOTE, type Reading, readingOf, SECTOR, sourceNote } from "@/components/presence/reading";
 import { sample } from "@/components/presence/sample";
 import { noStore } from "@/lib/request";
 import { type ProductResult, readResult } from "@/lib/result";
@@ -62,25 +62,26 @@ function Devolutiva({ found, r }: { found: ProductResult; r: Reading }) {
           <Image src={path.join(process.cwd(), "public/images/aeon-logo-branco.png")} style={s.logo} />
           <View style={s.row}>
             <View style={{ width: 330 }}>
-              <Text style={s.kicker}>Diagnóstico AEON Move, {date}</Text>
+              <Text style={s.kicker}>AEON Move, {date}</Text>
               <Text style={s.h1}>
-                {found.firstName}, este é o <Text style={s.em}>seu momento.</Text>
+                Seu diagnóstico <Text style={s.em}>estratégico</Text>
               </Text>
+              <Text style={{ marginTop: 14, fontSize: 11 }}>{found.firstName}, uma nova perspectiva sobre sua presença digital.</Text>
             </View>
             <Svg viewBox="0 0 200 200" style={{ width: 130, height: 130 }}>
               {r.dimensoes.flatMap((d, i) =>
                 [44, 64, 84].map((radius, n) => (
-                  <Path key={`${d.id}${n}`} d={arc(100, 100, radius, i * 60 + 3, i * 60 + 57)} fill="none" stroke={n < levelSteps(d.nivel) ? CREAM : "#3A5F79"} strokeWidth={14} />
+                  <Path key={`${d.id}${n}`} d={arc(100, 100, radius, i * SECTOR + 3, (i + 1) * SECTOR - 3)} fill="none" stroke={n < levelSteps(d.nivel) ? CREAM : "#3A5F79"} strokeWidth={14} />
                 )),
               )}
             </Svg>
           </View>
         </View>
-        <Text style={s.lead}>{r.resumo}</Text>
+        <Text style={s.lead}>{r.percepcao}</Text>
 
         <View style={{ marginTop: 18 }}>
           <Text style={s.h2} minPresenceAhead={60}>
-            Seis dimensões da sua presença
+            O que identificamos na sua comunicação
           </Text>
           {r.dimensoes.map((d) => (
             <View key={d.id} style={s.dim} wrap={false}>
@@ -99,54 +100,34 @@ function Devolutiva({ found, r }: { found: ProductResult; r: Reading }) {
         </View>
 
         <View break>
-          <Text style={s.h2} minPresenceAhead={60}>
-            O que já sustenta você
-          </Text>
+          <Text style={s.h2}>O que já fortalece você</Text>
           {r.fortes.map((i) => (
             <Item key={i.titulo} {...i} color={INK} />
           ))}
         </View>
-        <View style={{ marginTop: 10 }}>
-          <Text style={s.h2} minPresenceAhead={60}>
-            O que está segurando
-          </Text>
-          {r.gargalos.map((i) => (
-            <Item key={i.titulo} {...i} color="#E1CCB3" />
-          ))}
+        <View style={s.box} wrap={false}>
+          <Text style={s.h3}>Seu principal ponto de atenção</Text>
+          <Text style={[s.h2, { marginTop: 5 }]}>{r.gargalo.titulo}</Text>
+          <Text>{r.gargalo.texto}</Text>
+          <Text style={[s.h3, { marginTop: 10 }]}>Por onde começar</Text>
+          <Text>{r.recomendacao}</Text>
         </View>
-        <View style={{ marginTop: 10 }}>
-          <Text style={s.h2} minPresenceAhead={60}>
-            O que pode se desenvolver
-          </Text>
+        <View style={{ marginTop: 18 }}>
+          <Text style={s.h2}>{r.oportunidades.length > 1 ? "Oportunidades identificadas" : "Oportunidade identificada"}</Text>
           {r.oportunidades.map((i) => (
             <Item key={i.titulo} {...i} color={SKY} />
           ))}
         </View>
-
-        <View style={s.box} wrap={false}>
-          <Text style={s.h2}>Por onde começar</Text>
-          <Text>{r.direcionamento}</Text>
+        <View style={[s.box, { marginTop: 12, backgroundColor: INK, color: CREAM }]} wrap={false}>
+          <Text style={[s.h2, { color: CREAM }]}>Existe mais potencial na sua mensagem.</Text>
+          <Text>{INVITE[r.caminho]}</Text>
+          <Text style={{ marginTop: 6 }}>aeonplataform.com.br</Text>
         </View>
-        <View style={[s.box, { marginTop: 0, backgroundColor: INK, color: CREAM }]} wrap={false}>
-          <Text style={{ fontSize: 9.5, color: "#C9D8E4" }}>Nossa recomendação de próximo passo</Text>
-          <Text style={[s.h2, { color: CREAM, marginTop: 3, marginBottom: 6 }]}>{PATH_LABEL[r.recomendacao.caminho]}</Text>
-          <Text>{r.recomendacao.texto}</Text>
-        </View>
-
-        <View style={{ marginTop: 10, fontSize: 9 }} wrap={false}>
+        <View style={{ marginTop: 14, fontSize: 9 }} wrap={false}>
           <Text style={s.h3}>Como esta análise foi feita</Text>
-          <Text>{INITIAL_NOTE}</Text>
-          <Text>Fontes usadas: {found.sources.join(", ").toLowerCase()}.</Text>
-          {r.confirmar.length > 0 && (
-            <>
-              <Text style={[s.h3, { marginTop: 8 }]}>O que a nossa equipe ainda precisa confirmar</Text>
-              {r.confirmar.map((c) => (
-                <Text key={c}>{c}</Text>
-              ))}
-            </>
-          )}
+          <Text>{METHOD_NOTE}</Text>
+          <Text>{sourceNote(r)}</Text>
         </View>
-
       </Page>
     </Document>
   );
@@ -163,7 +144,7 @@ export async function GET(req: Request) {
     headers: {
       ...noStore,
       "Content-Type": "application/pdf",
-      "Content-Disposition": 'attachment; filename="diagnostico-aeon-presence.pdf"',
+      "Content-Disposition": 'attachment; filename="diagnostico-aeon-move.pdf"',
       "X-Robots-Tag": "noindex, nofollow",
     },
   });

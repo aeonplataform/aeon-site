@@ -1,8 +1,8 @@
-import { arc, DIMENSION_LABEL, levelSteps, type Reading } from "./reading";
+import { arc, DIMENSION_LABEL, levelSteps, type Reading, SECTOR } from "./reading";
 
 const RADII = [70, 98, 126];
 
-/** Seis setores ao redor da mensagem. Cada um avança um, dois ou três arcos, conforme a classificação. */
+/** Cinco setores ao redor da mensagem. Cada um avança um, dois ou três arcos, conforme a classificação. */
 export function Rings({ items }: { items: Reading["dimensoes"] }) {
   return (
     <svg viewBox="0 0 400 400" aria-hidden className="pr-rings-fig">
@@ -14,8 +14,8 @@ export function Rings({ items }: { items: Reading["dimensoes"] }) {
         mensagem
       </text>
       {items.map((d, i) => {
-        const from = i * 60 + 3;
-        const to = from + 54;
+        const from = i * SECTOR + 3;
+        const to = from + SECTOR - 6;
         // Os rótulos da metade de baixo correm no sentido contrário para não ficarem de cabeça para baixo.
         const under = Math.cos((((from + to) / 2) * Math.PI) / 180) < -0.1;
         const label = under ? arc(200, 200, 166, to, from).replace("0 0 1", "0 0 0") : arc(200, 200, 154, from, to);
