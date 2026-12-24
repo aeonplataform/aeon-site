@@ -17,6 +17,11 @@
 .pr-diag-form {
   --flow-line: #7d91a1;
 }
+/* Ao trocar de pergunta, o nome do diagnóstico continua inteiro abaixo do cabeçalho. */
+.pr-diag-form.flow,
+.pr-diag-form .flow {
+  scroll-margin-top: 8.5rem;
+}
 @media (max-width: 1099px) {
   .pr-diag-art {
     display: none;
