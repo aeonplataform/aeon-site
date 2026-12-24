@@ -70,6 +70,7 @@ export function StepForm({ product, onDone, success, initial, className = "" }: 
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
   const [draft, setDraft] = useState<Draft | null>(null);
   const [back, setBack] = useState(false);
+  const sending = useRef(false);
   const requestKey = useRef("");
   const interest = useRef<string>(undefined);
   const honey = useRef<HTMLInputElement>(null);
@@ -163,8 +164,18 @@ export function StepForm({ product, onDone, success, initial, className = "" }: 
     advance.current = setTimeout(() => next(value), 320);
   };
 
+  // Dois toques no mesmo instante chegam antes de a tela mudar: a trava garante um pedido só.
   const submit = async () => {
-    if (state === "sending") return;
+    if (sending.current || state === "sending") return;
+    sending.current = true;
+    try {
+      await send();
+    } finally {
+      sending.current = false;
+    }
+  };
+
+  const send = async () => {
     if (!consent) {
       setError("Para enviar, é preciso autorizar o uso dos dados.");
       return;
