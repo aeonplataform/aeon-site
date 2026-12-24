@@ -1,15 +1,18 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import { StepForm } from "@/components/flow/StepForm";
+import { pageMeta } from "@/lib/seo";
 import "./diagnostico.css";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: { absolute: "Diagnóstico AEON Move" },
-  description: "Em poucos minutos, conte sobre sua atuação, seu momento e a maneira como você tem se comunicado.",
-  alternates: { canonical: "/move/diagnostico" },
-};
+export const generateMetadata = () =>
+  pageMeta({
+    title: "Diagnóstico AEON Move",
+    absolute: true,
+    description: "Em poucos minutos, conte sobre sua atuação, seu momento e a maneira como você tem se comunicado.",
+    path: "/move/diagnostico",
+    image: "/images/move/og.jpg",
+  });
 
 export default function Diagnostico() {
   return (

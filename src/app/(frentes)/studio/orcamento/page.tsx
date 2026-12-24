@@ -1,16 +1,19 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import { ContactButton } from "@/components/flow/ContactButton";
 import { StepForm } from "@/components/flow/StepForm";
 import { getSettings } from "@/lib/data";
 import { SOLUCAO_DO_INTERESSE, SOLUCOES } from "@/lib/flows/studio";
+import { pageMeta } from "@/lib/seo";
 import "../studio.css";
 
-export const metadata: Metadata = {
-  title: { absolute: "Solicitar orçamento | AEON Studio" },
-  description: "Conte o que você deseja construir e receba uma proposta da equipe da AEON Studio.",
-  alternates: { canonical: "/studio/orcamento" },
-};
+export const generateMetadata = () =>
+  pageMeta({
+    title: "Solicitar orçamento | AEON Studio",
+    absolute: true,
+    description: "Conte o que você deseja construir e receba uma proposta da equipe da AEON Studio.",
+    path: "/studio/orcamento",
+    image: "/images/studio/og.jpg",
+  });
 
 export default async function Orcamento({ searchParams }: { searchParams: Promise<{ interesse?: string | string[] }> }) {
   const [s, { interesse }] = await Promise.all([getSettings(), searchParams]);

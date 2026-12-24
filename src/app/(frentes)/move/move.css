@@ -1237,6 +1237,89 @@
 .pr-plan footer p + .btn {
   margin-top: 1.5rem;
 }
+.pr-compare {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: 3.25rem;
+}
+.pr-compare .serif {
+  max-width: 24ch;
+  font-size: clamp(1.7rem, 1.25rem + 1.6vw, 2.6rem);
+  line-height: 1.14;
+  text-wrap: balance;
+}
+.pr-compare table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--color-ink);
+}
+.pr-compare th,
+.pr-compare td {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgb(23 60 86 / 0.16);
+}
+.pr-compare tbody th {
+  padding-right: 0.75rem;
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: left;
+}
+.pr-compare thead th {
+  width: 5.6rem;
+  font-family: var(--font-title);
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  vertical-align: bottom;
+}
+.pr-compare thead small {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.pr-compare td {
+  text-align: center;
+}
+.pr-compare tr > :last-child {
+  color: var(--color-cream);
+  background: var(--studio-deep);
+  border-bottom-color: rgb(255 246 246 / 0.18);
+}
+.pr-compare svg {
+  display: inline-block;
+  width: 1.55rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pr-compare .is-no {
+  opacity: 0.45;
+}
+.pr-talk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.1rem 2rem;
+  margin-top: 2.5rem;
+  font-size: 1.12rem;
+  color: var(--color-ink);
+}
+.pr-talk strong {
+  display: block;
+  font-weight: 700;
+}
+@media (max-width: 640px) {
+  .pr-talk .btn,
+  .pr-final-actions .btn {
+    width: 100%;
+  }
+}
 .pr-plans-note {
   display: grid;
   gap: 0.9rem;
@@ -1296,6 +1379,19 @@
     flex-direction: column;
     justify-content: flex-end;
     padding-block: 2rem 2.6rem;
+  }
+  .pr-compare {
+    grid-template-columns: 5fr 7fr;
+    gap: 4rem;
+    align-items: center;
+    margin-top: 5rem;
+  }
+  .pr-compare thead th {
+    width: 9.5rem;
+    font-size: 1.3rem;
+  }
+  .pr-compare thead small {
+    font-size: 0.95rem;
   }
   .pr-plans-note {
     grid-template-columns: 1fr 1fr;
@@ -1477,7 +1573,11 @@
 .pr-final h2 + p {
   margin-top: 2.2rem;
 }
-.pr-final .btn {
+.pr-final-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
   margin-top: 2.6rem;
 }
 

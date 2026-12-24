@@ -1,14 +1,15 @@
-import type { Metadata } from "next";
 import { PageHero } from "@/components/site/ui";
 import { getSettings } from "@/lib/data";
+import { pageMeta } from "@/lib/seo";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: "Política de Privacidade",
-  description: "Como a AEON trata os dados pessoais recebidos pelo site, de acordo com a LGPD.",
-  alternates: { canonical: "/privacidade" },
-};
+export const generateMetadata = () =>
+  pageMeta({
+    title: "Política de Privacidade",
+    description: "Como a AEON trata os dados pessoais recebidos pelo site, de acordo com a LGPD.",
+    path: "/privacidade",
+  });
 
 export default async function Privacidade() {
   const s = await getSettings();
@@ -57,7 +58,7 @@ export default async function Privacidade() {
           <div>
             <h2>4. Análise com inteligência artificial</h2>
             <p>
-              As devolutivas do diagnóstico Move e da análise Growth são geradas com apoio de inteligência artificial, a partir das
+              As devolutivas do diagnóstico Move e da análise Growth podem ser geradas com apoio de inteligência artificial, a partir das
               respostas e das imagens que você enviar. WhatsApp e e-mail não são enviados para essa análise. É uma leitura
               inicial: nenhuma contratação, recusa ou seleção é decidida de forma automática, e você pode pedir que uma pessoa da equipe
               revise o resultado. As candidaturas do 12 Vozes são avaliadas pela equipe. A devolutiva só abre com um acesso individual,

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { AreaLinks, AreasMenu } from "./AreasMenu";
 import { Logo } from "./Logo";
 
 export const NAV = [
@@ -54,18 +55,31 @@ export function Header() {
           <Logo light={light} className="h-7 w-auto md:h-8" />
         </Link>
 
-        <nav aria-label="Principal" className="hidden items-center gap-9 lg:flex">
-          {NAV.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`text-[0.8rem] tracking-[0.12em] uppercase transition-colors hover:text-blue ${
-                light ? "text-cream hover:text-cream/70" : pathname?.startsWith(item.href) ? "text-blue" : "text-ink"
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
+        <nav aria-label="Principal" className="hidden items-center gap-6 lg:flex xl:gap-9">
+          {NAV.map((item) => {
+            const look = `text-[0.8rem] tracking-[0.12em] uppercase transition-colors hover:text-blue ${
+              light ? "text-cream hover:text-cream/70" : pathname?.startsWith(item.href) ? "text-blue" : "text-ink"
+            }`;
+            return item.href === "/ecossistema" ? (
+              <AreasMenu
+                key={item.href}
+                place="menu"
+                className={look}
+                panelClassName="-left-5"
+                footer={(close) => (
+                  <Link href="/ecossistema" onClick={close} className="mt-2 block border-t border-line px-5 pt-4 pb-3 text-[0.9rem] text-ink hover:text-blue">
+                    Ver todo o ecossistema
+                  </Link>
+                )}
+              >
+                {item.label}
+              </AreasMenu>
+            ) : (
+              <Link key={item.href} href={item.href} className={look}>
+                {item.label}
+              </Link>
+            );
+          })}
           {/* Página independente (fora do app): link comum */}
           <a
             href="/diagnostico"
@@ -111,6 +125,11 @@ export function Header() {
                   <span className="font-sans text-[0.7rem] tracking-[0.2em] text-blue">0{i + 1}</span>
                   {item.label}
                 </Link>
+                {item.href === "/ecossistema" && (
+                  <div className="border-b border-line py-3 pl-9">
+                    <AreaLinks place="menu_celular" onPick={() => setOpen(false)} />
+                  </div>
+                )}
               </li>
             ))}
             <li>

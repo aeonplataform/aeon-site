@@ -185,11 +185,11 @@ export default async function Home() {
               </h2>
             </div>
             <p className="lead text-cream/80 lg:col-span-5 lg:col-start-8 lg:self-end">
-              Uma mesma mensagem pode virar livro, conteúdo, curso ou projeto autoral. A AEON acompanha cada desdobramento com a
-              frente certa para o momento.
+              Uma mesma mensagem pode virar livro, presença digital, metodologia, plataforma ou obra coletiva. São cinco frentes, e
+              cada uma cuida de um desdobramento.
             </p>
           </div>
-          <EcosystemOrbit fronts={fronts} whatsapp={settings.whatsapp} />
+          <EcosystemOrbit />
           <Link href="/ecossistema" className="link-line mt-10 inline-block text-sm tracking-[0.12em] text-cream uppercase">
             Conhecer o ecossistema
           </Link>
