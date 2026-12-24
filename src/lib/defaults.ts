@@ -1,4 +1,5 @@
 import type { Book, Coauthorship, Settings } from "./types";
+import { WA_AEON, WA_EDITORA, type SiteMessages } from "./whatsapp-messages";
 
 export const FOUNDER_BIO = `Autora, comunicadora, mentora e idealizadora de projetos que conectam propósito, desenvolvimento e materialização de mensagens.
 
@@ -46,12 +47,14 @@ export const DEFAULT_SETTINGS: Settings = {
   gtm_id: "",
   google_ads_id: "",
   google_ads_label: "",
-  wa_msg_home: "Olá! Conheci a AEON pelo site e gostaria de conversar sobre meu projeto editorial.",
-  wa_msg_publicacao: "Olá! Tenho interesse em desenvolver e publicar meu livro com a AEON.",
+  wa_msg_home: WA_AEON,
+  wa_msg_publicacao: WA_EDITORA,
   wa_msg_coautoria: "Olá! Gostaria de receber informações sobre o próximo projeto de coautoria da AEON.",
   faq: [],
   fronts: {},
 };
+
+export const siteMessages = (s: Settings): SiteMessages => ({ home: s.wa_msg_home, publicacao: s.wa_msg_publicacao, coautoria: s.wa_msg_coautoria });
 
 const b = (
   slug: string,

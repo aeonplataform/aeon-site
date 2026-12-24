@@ -38,7 +38,7 @@ export function Vitrine() {
           <Seta />
         </button>
       </div>
-      <ol className="st-vitrine" ref={faixa} onScroll={aoRolar}>
+      <ol data-wa-zone className="st-vitrine" ref={faixa} onScroll={aoRolar}>
         {VITRINE.map((v) => (
           <li key={v.interesse}>
             <CtaLink product="studio" place={`vitrine_${v.interesse}`} interest={v.interesse}>

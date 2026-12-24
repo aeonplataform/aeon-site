@@ -53,6 +53,10 @@ export const studio: Flow = {
   },
   consent: CONSENT_PLAIN,
   submit: "Enviar meu projeto",
+  topic: (a) => {
+    const list = Array.isArray(a.solucoes) ? a.solucoes.filter((s) => typeof s === "string" && s !== SOLUCOES["ainda-nao-sei"]) : [];
+    return list.length ? `Serviço de interesse: ${list.join(", ")}.` : undefined;
+  },
   steps: [
     { id: "nome", kind: "name", title: "Qual é o seu nome completo?" },
     { id: "whatsapp", kind: "phone", title: "Qual é o seu melhor WhatsApp?" },

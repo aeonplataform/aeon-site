@@ -8,6 +8,7 @@ import { Rings } from "@/components/presence/Rings";
 import { isSample, sample, SAMPLES } from "@/components/presence/sample";
 import { getSettings } from "@/lib/data";
 import { type ProductResult, readResult } from "@/lib/result";
+import { WA_PRODUCT, WA_SENT } from "@/lib/whatsapp-messages";
 import "./resultado.css";
 
 export const metadata: Metadata = {
@@ -15,15 +16,13 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const TALK = "Olá! Fiz o diagnóstico de presença digital da AEON e quero conversar com um especialista.";
-
 export default async function Resultado({ searchParams }: { searchParams: Promise<{ exemplo?: string }> }) {
   const { exemplo } = await searchParams;
   const demo = sample(exemplo);
   const [found, settings] = await Promise.all([demo ?? readResult("presence"), getSettings()]);
   const reading = found && readingOf(found);
   const talk = (label: string, className?: string) => (
-    <ContactButton product="presence" number={settings.whatsapp} message={TALK} className={className}>
+    <ContactButton product="presence" number={settings.whatsapp} message={found ? WA_SENT.presence : WA_PRODUCT.presence} withTopic className={className}>
       {label}
     </ContactButton>
   );

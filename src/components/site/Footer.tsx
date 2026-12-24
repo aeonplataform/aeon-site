@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { AREAS } from "@/lib/areas";
+import { siteMessages } from "@/lib/defaults";
 import type { Settings } from "@/lib/types";
 import { CookiePreferencesButton } from "./Consent";
 import { Logo } from "./Logo";
-import { WhatsAppLink } from "./WhatsAppLink";
+import { FooterWhatsApp } from "./FooterWhatsApp";
 
 export function Footer({ settings }: { settings: Settings }) {
   const year = new Date().getFullYear();
@@ -34,14 +35,7 @@ export function Footer({ settings }: { settings: Settings }) {
         </nav>
         <div className="space-y-1 text-sm md:col-span-3">
           <p className="eyebrow text-sand">Atendimento</p>
-          <WhatsAppLink
-            number={settings.whatsapp}
-            message={settings.wa_msg_home}
-            origin="rodape"
-            className="block py-1.5 hover:text-cream"
-          >
-            WhatsApp
-          </WhatsAppLink>
+          <FooterWhatsApp number={settings.whatsapp} messages={siteMessages(settings)} className="block py-1.5 hover:text-cream" />
           {settings.instagram && (
             <a
               className="block py-1.5 hover:text-cream"

@@ -4,6 +4,7 @@ import { StepForm } from "@/components/flow/StepForm";
 import { getSettings } from "@/lib/data";
 import { SOLUCAO_DO_INTERESSE, SOLUCOES } from "@/lib/flows/studio";
 import { pageMeta } from "@/lib/seo";
+import { WA_PRODUCT, WA_SENT } from "@/lib/whatsapp-messages";
 import "../studio.css";
 
 export const generateMetadata = () =>
@@ -27,6 +28,11 @@ export default async function Orcamento({ searchParams }: { searchParams: Promis
         <StepForm
           product="studio"
           initial={solucao ? { solucoes: [solucao] } : undefined}
+          contact={
+            <ContactButton product="studio" place="formulario_studio" number={s.whatsapp} message={WA_PRODUCT.studio} className="flow-link inline-flex! items-center">
+              Prefiro conversar pelo WhatsApp
+            </ContactButton>
+          }
           success={
             <>
               <h1 className="flow-title flow-title--intro">Recebemos seu projeto!</h1>
@@ -35,7 +41,7 @@ export default async function Orcamento({ searchParams }: { searchParams: Promis
               </p>
               <p className="flow-text">Se preferir, você já pode começar a conversa.</p>
               <div className="flow-actions mt-8!">
-                <ContactButton product="studio" place="pos_envio" number={s.whatsapp} message="Olá! Acabei de enviar meu projeto para a AEON Studio e gostaria de conversar sobre o meu projeto.">
+                <ContactButton product="studio" place="pos_envio" number={s.whatsapp} message={WA_SENT.studio} withTopic>
                   Conversar com a equipe
                 </ContactButton>
               </div>

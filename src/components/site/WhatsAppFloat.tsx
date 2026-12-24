@@ -2,25 +2,27 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { productFromPath } from "@/lib/products";
+import { messageForPath, type SiteMessages } from "@/lib/whatsapp-messages";
 import { WhatsAppLink } from "./WhatsAppLink";
 
-type Props = { number: string; messages: { home: string; publicacao: string; coautoria: string } };
+type Props = { number: string; messages: SiteMessages };
 
 /**
  * Botão flutuante discreto. Só aparece depois da primeira dobra e se recolhe
  * quando a tela já mostra outro convite para o WhatsApp (marcado com data-wa-zone),
- * para nunca cobrir textos, imagens ou botões.
+ * para nunca cobrir textos, imagens ou botões. Nas frentes, fica só na página de venda: formulário e devolutiva têm o próprio convite.
  */
 export function WhatsAppFloat({ number, messages }: Props) {
   const pathname = usePathname() || "/";
   const [visible, setVisible] = useState(false);
-  const [message, origin] = pathname.startsWith("/coautoria")
-    ? [messages.coautoria, "flutuante_coautoria"]
-    : pathname.startsWith("/publique")
-      ? [messages.publicacao, "flutuante_publique"]
-      : [messages.home, "flutuante"];
+  const { message, place } = messageForPath(pathname, messages);
+  const product = productFromPath(pathname);
+  const front = !!product;
+  const off = !!product && pathname !== product.path;
 
   useEffect(() => {
+    if (off) return;
     const zones = new Set<Element>();
     let past = false;
     const update = () => setVisible(past && zones.size === 0);
@@ -40,21 +42,24 @@ export function WhatsAppFloat({ number, messages }: Props) {
       },
       { rootMargin: "0px 0px -6% 0px" },
     );
-    document.querySelectorAll("[data-wa-zone], footer").forEach((el) => io.observe(el));
+    // Nas frentes, também dá lugar às chamadas da página: o formulário é o caminho principal.
+    const zonesOf = front ? "[data-wa-zone], main .btn, main .vz-btn, main .st-conversar, footer" : "[data-wa-zone], footer";
+    document.querySelectorAll(zonesOf).forEach((el) => io.observe(el));
     return () => {
       window.removeEventListener("scroll", onScroll);
       io.disconnect();
     };
-  }, [pathname]);
+  }, [pathname, front, off]);
 
+  if (off) return null;
   return (
     <WhatsAppLink
       number={number}
       message={message}
-      origin={origin}
+      origin={place ? `flutuante_${place}` : "flutuante"}
       ariaLabel="Conversar com a AEON pelo WhatsApp"
       hidden={!visible}
-      className={`group fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex h-12 w-12 items-center justify-center rounded-full bg-ink text-cream shadow-[0_14px_34px_-14px_rgba(23,60,86,0.65)] ring-1 ring-cream/25 transition-[opacity,transform,background-color] duration-500 hover:bg-deep md:right-6 md:bottom-6 md:h-13 md:w-13 ${
+      className={`group fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex h-12 w-12 items-center justify-center rounded-full text-cream shadow-[0_14px_34px_-14px_rgba(23,60,86,0.65)] ring-1 ring-cream/25 transition-[opacity,transform,background-color] duration-500 md:right-6 md:bottom-6 md:h-13 md:w-13 ${product?.key === "12vozes" ? "bg-[#2a1021] hover:bg-[#4a1d3a]" : "bg-ink hover:bg-deep"} ${
         visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
       }`}
     >

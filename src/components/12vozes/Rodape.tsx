@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CookiePreferencesButton } from "@/components/site/Consent";
 import { WhatsAppLink } from "@/components/site/WhatsAppLink";
 import type { Settings } from "@/lib/types";
+import { WA_PRODUCT } from "@/lib/whatsapp-messages";
 
 const LINK = "inline-flex min-h-11 items-center underline-offset-4 hover:underline";
 
@@ -16,7 +17,7 @@ export function Rodape({ settings }: { settings: Settings }) {
         <nav aria-label="Rodapé" className="mt-9 border-t border-[#d8bd94]/30 pt-5 text-[0.9rem]">
           <ul className="grid grid-cols-2 gap-x-7 sm:flex sm:flex-wrap">
             <li>
-              <WhatsAppLink number={settings.whatsapp} message="Olá! Gostaria de saber mais sobre o Movimento 12 Vozes." origin="rodape_12vozes" className={LINK}>
+              <WhatsAppLink number={settings.whatsapp} message={WA_PRODUCT["12vozes"]} origin="rodape_12vozes" className={LINK}>
                 Contato
               </WhatsAppLink>
             </li>

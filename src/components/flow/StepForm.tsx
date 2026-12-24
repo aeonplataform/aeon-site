@@ -22,6 +22,8 @@ type Props = {
   success?: React.ReactNode;
   /** Respostas já marcadas ao começar (exemplo: a oferta em que a pessoa clicou). A pergunta continua aparecendo. */
   initial?: Answers;
+  /** Atendimento direto, na tela inicial, para quem prefere conversar antes de responder. */
+  contact?: React.ReactNode;
   className?: string;
 };
 
@@ -58,7 +60,7 @@ function withInitial(flow: Flow, answers: Answers, initial: Answers = {}) {
   return { answers: merged, added };
 }
 
-export function StepForm({ product, onDone, success, initial, className = "" }: Props) {
+export function StepForm({ product, onDone, success, initial, contact, className = "" }: Props) {
   const flow = FLOWS[product];
   const router = useRouter();
   // -1 é a tela inicial; depois das perguntas vem a concordância.
@@ -235,6 +237,7 @@ export function StepForm({ product, onDone, success, initial, className = "" }: 
     try {
       sessionStorage.removeItem(draftKey(product));
       if (ref) sessionStorage.setItem(`aeon_envio_${product}`, ref);
+      sessionStorage.setItem(`aeon_assunto_${product}`, flow.topic?.(answers) ?? "");
     } catch {}
     if (ref) {
       track("form_submit", { section: product });
@@ -280,6 +283,7 @@ export function StepForm({ product, onDone, success, initial, className = "" }: 
           <p className="flow-small">
             Leva cerca de {flow.minutes} {flow.minutes === 1 ? "minuto" : "minutos"}.
           </p>
+          {contact && <p className="flow-small">{contact}</p>}
         </div>
       </div>
     );
